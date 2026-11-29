@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-fYi+l2h8WossgSKEoYIwsvVS3+46ybBl8EUtB3GPNEo=' 'sha256-SMBUF+pnK3MVvRYfjPZW5IoKv7tCfbPm6xqItlmjtvU=' 'sha256-z2hZ7ZN3DRD85CMB08JvvoS8sSKSkJ0eSzcbkoESqu4='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; font-src 'self' data:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com https://api.wheretheiss.at https://api.adsbdb.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://maps.google.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-9JVvIgYOypEYfGLdBtJ+iq3Wy8ALuEpRwC9kD49YbrM=' 'sha256-SMBUF+pnK3MVvRYfjPZW5IoKv7tCfbPm6xqItlmjtvU=' 'sha256-LuluhJr47ZmtXTTZDqcnw6duuar5xJrdACsfkVWtPTM='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; font-src 'self' data:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com https://api.wheretheiss.at https://api.adsbdb.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://maps.google.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06090d">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1906,6 +1906,15 @@ html.standalone .wp-news ul { margin: 0 0 12px; padding-left: 18px; font-size: 1
 html.standalone .wp-news li { margin: 3px 0; }
 html.standalone .wp-news button { display: block; width: 100%; padding: 9px 0; border-radius: 10px; border: 1px solid rgba(255, 214, 110, 0.5); background: rgba(255, 214, 110, 0.12); color: #ffd66e; font-size: 14px; }
 
+/* 2026-11-29 健檢：電腦上地球那一欄很窄時（交易情境，寬不到 500）圖例整排字壓在地球上、蓋住「地外空間」入口，大時鐘的日期也被搜尋框壓到。
+   窄欄比照手機：圖例平常收起來，右邊多一顆「圖層」按鈕點了才展開（展開時加底色，字才看得清楚）；大時鐘不超過 46px。手機版面（m-phone）不受影響。 */
+.grid:not(.m-phone) .stage.tiny:not(.legend-open) .legend > :not(.sp-open) { position: absolute; visibility: hidden; pointer-events: none; }
+.grid:not(.m-phone) .stage.tiny:not(.insp-on) #btn-layers { display: grid; }
+.grid:not(.m-phone) .stage.tiny.legend-open .legend { padding: 8px 8px 3px; border-radius: 10px; background: rgba(8,13,20,.88); border: 1px solid rgba(255,255,255,.08); z-index: 6; }
+.grid:not(.m-phone) .stage.tiny .bigclock { font-size: clamp(34px, 3.4vw, 46px); }
+/* 2026-11-29 健檢：右上角那排數字（太陽直射點、進行中的戰事、空中航班、太空站位置、最大地震）在舞台不夠高時會被右邊那排按鈕蓋住，數字看不全：整排往左讓開按鈕的寬度。 */
+.hud-tr { right: 64px; }
+
 </style>
 </head>
 <body>
@@ -2357,7 +2366,7 @@ html.standalone .wp-news button { display: block; width: 100%; padding: 9px 0; b
   </section>
 </div>
 
-<script>window.WP_BOOT={"relay": "https://script.google.com/macros/s/AKfycbzLugRpEa9xaAhAai0sY0j411v24-2Lo_toQYWmwdejUd1V7RCBCQRhfgqPhs8PqtKf/exec", "site": true, "build": "a7d3a1316a", "news": {"id": "2026-11-29", "title": "\u9762\u677f\u66f4\u65b0\u4e86", "items": ["\u592a\u7a7a\u7ad9\u8207\u885b\u661f\uff1a\u9ede\u4e86\u6703\u7e5e\u8457\u5730\u7403\u98db\u904e\u53bb\uff0c\u53ef\u4ee5 360 \u5ea6\u62d6\u8457\u770b", "\u6046\u661f\u3001\u822a\u6d77\u5bb6 1 \u865f\u3001\u661f\u7cfb\uff1a\u9ede\u540d\u5b57\u5c31\u80fd\u98db\u5230\u65c1\u908a\u8fd1\u770b", "\u592a\u7a7a\u756b\u9762\u5de6\u4e0b\u89d2\u591a\u4e86\u8aaa\u660e\u5c0f\u5361\uff0c\u53ef\u4ee5\u62c9\u5927\u3001\u7e2e\u6210\u5c0f\u5716\u793a", "\u5f9e\u5730\u7403\u9032\u51fa\u592a\u7a7a\u66f4\u9806\uff0c\u4e0d\u6703\u9813\u4e00\u4e0b"]}, "models": true};</script>
+<script>window.WP_BOOT={"relay": "https://script.google.com/macros/s/AKfycbzLugRpEa9xaAhAai0sY0j411v24-2Lo_toQYWmwdejUd1V7RCBCQRhfgqPhs8PqtKf/exec", "site": true, "build": "77d58aad30", "news": {"id": "2026-11-29", "title": "\u9762\u677f\u66f4\u65b0\u4e86", "items": ["\u592a\u7a7a\u7ad9\u8207\u885b\u661f\uff1a\u9ede\u4e86\u6703\u7e5e\u8457\u5730\u7403\u98db\u904e\u53bb\uff0c\u53ef\u4ee5 360 \u5ea6\u62d6\u8457\u770b", "\u6046\u661f\u3001\u822a\u6d77\u5bb6 1 \u865f\u3001\u661f\u7cfb\uff1a\u9ede\u540d\u5b57\u5c31\u80fd\u98db\u5230\u65c1\u908a\u8fd1\u770b", "\u592a\u7a7a\u756b\u9762\u5de6\u4e0b\u89d2\u591a\u4e86\u8aaa\u660e\u5c0f\u5361\uff0c\u53ef\u4ee5\u62c9\u5927\u3001\u7e2e\u6210\u5c0f\u5716\u793a", "\u5f9e\u5730\u7403\u9032\u51fa\u592a\u7a7a\u66f4\u9806\uff0c\u4e0d\u6703\u9813\u4e00\u4e0b"]}, "models": true};</script>
 <script>
 // 全球面板・手機獨立版：把面板原本向「你的 Mac」要資料的地方，改成在這支手機上完成。
 //   個人資料（持股、均價、買賣紀錄、設定）只存在這支手機的瀏覽器裡（localStorage），不會送出去。
@@ -5370,7 +5379,7 @@ class Galaxy {
     for (const [R] of this.rings || []) place('ring' + R, this._wp(this.starsG, new THREE.Vector3(R * 0.7071, 0, -R * 0.7071)), -2);
     if (this.oGal > 0.03 && this.galLab) for (const id in this.galLab) { const L = this.labels[id]; if (!L) continue; if (compact && !['you', 'gc', 'orion', 'perseus', 'sagittarius'].includes(id)) { this._lbSet(L, 0); continue; } place(id, _w.copy(this.galLab[id]).multiplyScalar(this.galG.scale.x).applyQuaternion(this.galG.quaternion).add(this.galG.position), id === 'gc' ? 26 : id === 'you' ? -20 : 10); }
     if (this.oStars > 0.03 && this.u > 1.8 && this.u < 5.4) for (const id in this.labels) { const L = this.labels[id]; if (L.star === undefined) continue; if (compact && L.prio < 8.55) { this._lbSet(L, 0); continue; } place(id, this._wp(this.starsG, this.starV[L.star]), undefined, [-24, 30]); }       // 恆星的名字被別的名字擋到時：先試放到光點上面、再試更下面，不要整個不見（2026-11-29 使用者：南門二沒有資訊——它的名字剛好被天狼星的擠掉，畫面上找不到）
-    if (this.cosmos && this.cosmos.built) for (const e of this.cosmos.labelEntries()) { const L = this.labels[e.id]; if (!L) continue; if (compact && L.prio < 8.1) { this._lbSet(L, 0); continue; } place(e.id, e.world(_w), e.dy, [-22, 30]); }       // 星系與結構的名字被擋到時，也先試上面、再試更下面
+    if (this.cosmos && this.cosmos.built) for (const e of this.cosmos.labelEntries()) { const L = this.labels[e.id]; if (!L) continue; if (compact && L.prio < 8.1) { this._lbSet(L, 0); continue; } place(e.id, e.world(_w), e.dy, [-22, 30, -40, 48]); }       // 2026-11-29 健檢：手機上拉尼亞凱亞、沙普利、史隆長城三個擠在一起，某些鐘點史隆長城兩個備用位置都被佔走就整個不見：再多給兩層       // 星系與結構的名字被擋到時，也先試上面、再試更下面
     // 名字太擠就只留重要的：不會疊在一起看不清
     cand.sort((a, b) => b.prio - a.prio); const taken = [];
     const hits = (b) => taken.some((t) => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]);
@@ -7153,11 +7162,13 @@ class Space {
     const lb0 = t ? gx.pickLabel(x, y, (k, L) => k === 'voyager' || (L.star !== undefined && !!far(L.star))) : null, lbOther = lb0 && (lb0 === 'voyager' || t.sun || gx.labels[lb0].star !== t.i);       // 點在別顆恆星的名字上：光點要「正正」點到（5 px 內）才算光點，不然算名字（南門二的名字旁邊就是卡普坦星）
     if (t && t.d < (lbOther ? 5 : this.compact() ? 16 : 10) && (t.sun || STARS[t.i][0])) return t.sun ? null : far(t.i);       // 正正點在有名字的恆星的光點上：直接飛過去近看（使用者 2026-11-28：只選起來的話，大家以為沒有近看的功能就滑過去了）；點太陽照舊是選起來看卡片       // 正正點在太陽或某顆有名字的恆星的光點上：照原本的選起來（別顆的名字剛好蓋在它上面時，以光點為準）；已經選起來的那顆再點一次才飛。名字底下剛好壓著一顆沒名字的小星時，以名字為準
     if (this.cosmos && this.cosmos.built && this.u >= 6.2) {       // 星系、星系群／團、超星系團、長城、空洞：點名字（不是點它的小點）就飛；點小點只是選起來（卡片有「靠近看」），已經選起來的再點一次也飛
-      const ce = this.cosmos.pick(x + r.left, y + r.top), lid = gx.pickLabel(x, y, (k) => k.startsWith('c-') && !!farCosInfo(k.slice(2)));
-      if (ce && farCosInfo(ce.id)) {       // 點它的小點或名字都直接飛（同上，使用者 2026-11-28）；點在「別的」星系的名字上時以名字為準（手機上大小麥哲倫雲、銀河系、天龍座矮星系的名字擠在一起）
-        if (lid && lid !== 'c-' + ce.id) { this.cosmos.worldOf(ce, _v).project(this.camera); if (!(_v.z < 1 && Math.hypot((_v.x * 0.5 + 0.5) * this.W - x, (1 - (_v.y * 0.5 + 0.5)) * this.H - y) < 5)) return lid; }       // 名字是清楚的字，小點很小：點在別的名字上就以名字為準——除非正正點在小點上（5 px 內；2026-11-29 自檢：某些鐘點 IC 10 的名字剛好蓋在三角座星系的小點上）
-        return 'c-' + ce.id;
-      }
+      const ce = this.cosmos.pick(x + r.left, y + r.top), lidAny = gx.pickLabel(x, y, (k) => k.startsWith('c-')), lid = lidAny && farCosInfo(lidAny.slice(2)) ? lidAny : null;
+      // 點在「別的」名字上時以名字為準（手機上大小麥哲倫雲、銀河系、天龍座矮星系的名字擠在一起）：名字是清楚的字，小點很小。
+      // 例外：正正點在小點上（5 px 內）而且那個小點自己的名字看得見（某些鐘點 IC 10 的名字剛好蓋在三角座星系的小點上）。
+      // 2026-11-29 健檢（模擬 24 個鐘點）：不能近看的名字（銀河系）也算名字——點「銀河系」不可以飛去底下壓著的人馬座矮星系；小點沒標名字（獅子座 II）時點名字就是名字
+      if (lidAny && (!ce || 'c-' + ce.id !== lidAny)) { let onDot = false; if (ce) { this.cosmos.worldOf(ce, _v).project(this.camera); onDot = _v.z < 1 && Math.hypot((_v.x * 0.5 + 0.5) * this.W - x, (1 - (_v.y * 0.5 + 0.5)) * this.H - y) < 5 && (gx.labels['c-' + ce.id] || {}).o > 0.3; }
+        if (!onDot) return lid; }
+      if (ce && farCosInfo(ce.id)) return 'c-' + ce.id;       // 點它的小點或名字都直接飛（使用者 2026-11-28）
       if (lid && (!ce || 'c-' + ce.id === lid)) { const ent = this.cosmos.named.find((q) => 'c-' + q.id === lid); if (ent) { this.cosmos.worldOf(ent, _v).project(this.camera); if (!(_v.z < 1 && Math.hypot((_v.x * 0.5 + 0.5) * this.W - x, (1 - (_v.y * 0.5 + 0.5)) * this.H - y) < 9)) return lid; } }
     }
     const id = gx.pickLabel(x, y, (k, L) => k === 'voyager' || (L.star !== undefined && !!far(L.star))); if (id) return id === 'voyager' ? 'voyager' : far(gx.labels[id].star);
