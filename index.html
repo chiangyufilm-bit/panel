@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-2o33EFoyzq/ymkMhYOc09hRama6s3Y06BgZA7pkX5oM=' 'sha256-P3llWxfHiNtvrpRme4yaUm3Jp2v/pNk5QwyAQNMvGqY=' 'sha256-SAhPcVkSqPFwojqogZGeXFi1o3OY6UoMlZB5/rtFGOc='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; font-src 'self' data:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com https://api.wheretheiss.at https://api.adsbdb.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://maps.google.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-rZANFOCtGCZC54qIe0AkmqWCWGqczOT4lSTx+EwnCko=' 'sha256-P3llWxfHiNtvrpRme4yaUm3Jp2v/pNk5QwyAQNMvGqY=' 'sha256-+p9dr42PRObEM/QoicOZTrdK93P4UQ1C0zld+Ka2EUk='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; font-src 'self' data:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com https://api.wheretheiss.at https://api.adsbdb.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://maps.google.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06090d">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2467,7 +2467,7 @@ html.lang-en .stage.sp-compact.sp-cardover .spnote { transform: translateY(9px) 
   </section>
 </div>
 
-<script>window.WP_BOOT={"relay": "https://script.google.com/macros/s/AKfycbzLugRpEa9xaAhAai0sY0j411v24-2Lo_toQYWmwdejUd1V7RCBCQRhfgqPhs8PqtKf/exec", "site": true, "build": "bd0ea7e919", "news": {"id": "2026-12-01b", "title": "", "items": ["\u5b87\u5b99\u4e4b\u5916\u662f\uff1f"], "style": "center"}, "models": true};</script>
+<script>window.WP_BOOT={"relay": "https://script.google.com/macros/s/AKfycbzLugRpEa9xaAhAai0sY0j411v24-2Lo_toQYWmwdejUd1V7RCBCQRhfgqPhs8PqtKf/exec", "site": true, "build": "dc06b18221", "news": {"id": "2026-12-01b", "title": "", "items": ["\u5b87\u5b99\u4e4b\u5916\u662f\uff1f"], "style": "center"}, "models": true};</script>
 <script>
 // 全球面板・手機獨立版：把面板原本向「你的 Mac」要資料的地方，改成在這支手機上完成。
 //   個人資料（持股、均價、買賣紀錄、設定）只存在這支手機的瀏覽器裡（localStorage），不會送出去。
@@ -7693,23 +7693,20 @@ function sayMode(lang) { return srv && srv[lang] ? 'mac:' + srv[lang] : S ? 'dev
 const _ready = () => askSrv() || Promise.resolve();
 const _test = { get: () => srv, set: (v) => { srv = v; } };       // 只給自動測試用：切換兩種念法
 
-// ── 裝置內建的聲音：挑最好聽的那個（高級＞增強＞一般＞精簡），不用 Mac 那些搞笑聲音、不用要連網的聲音 ──
-const FUNNY = /speech\.synthesis\.voice\.|^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Deranged|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Zarvox|Fred|Junior|Ralph|Kathy|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/i;
-const grade = (v) => { const s = (v.voiceURI || '') + ' ' + v.name; return /premium|高級|高品質|高音質/i.test(s) ? 3 : /enhanced|增強|優化/i.test(s) ? 2 : /super-compact/i.test(s) ? 0 : /compact|精簡/i.test(s) ? 0.5 : 1; };
-function voiceFor(lang) {
-  const vs = (S.getVoices() || []).filter((x) => x.localService !== false), pref = lang === 'en' ? [/^en[-_]US/i, /^en[-_]GB/i, /^en/i] : [/^zh[-_]TW/i, /^zh[-_](HK|Hant)/i, /^zh/i];
-  for (const re of pref) {
-    const c = vs.filter((x) => re.test(x.lang)); if (!c.length) continue;
-    const ok = c.filter((x) => !FUNNY.test(x.name) && !FUNNY.test(x.voiceURI || '')), pool = ok.length ? ok : c;
-    return pool.slice().sort((a, b) => grade(b) - grade(a) || (b.default ? 1 : 0) - (a.default ? 1 : 0) || (/Meijia|美佳|Samantha|Ava/i.test(b.name) ? 1 : 0) - (/Meijia|美佳|Samantha|Ava/i.test(a.name) ? 1 : 0))[0];
-  }
-  return null;
-}
-function voiceInfo(lang) { if (!S) return null; const v = voiceFor(lang); return v ? { name: v.name, grade: grade(v) } : null; }
-
+// ── 裝置內建的聲音：只告訴系統「用哪一種語言」，由系統用它那個語言的預設聲音念 ──
+// 不自己從清單裡挑聲音（2026-12-02）：iPhone 的清單裡有些聲音選了會沒聲音（沒下載完的、個人聲音…），
+// 而且第一次拿清單很慢。系統的預設聲音一定有，使用者在「設定 → 輔助使用 → 朗讀內容」換過聲音也會跟著用。
 // 切成一段一段：第一段短一點（標題＋第一句），按下去很快就有聲音；之後每段不超過約 140 字
 function pieces(text, firstShort) {
-  const raw = String(text).replace(/\s+/g, ' ').split(/(?<=[。！？；!?;])\s*|(?<=\.)\s+(?=[A-Z0-9“"(])/), out = [];
+  // 不可以用「往回看」的正規表示式（(?<=…)）：iOS 16.4 之前的 Safari 不認得，整個面板會打不開（朋友版是整包一個檔）
+  const str = String(text).replace(/\s+/g, ' ').trim(), raw = []; let a = 0;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i], nx = str[i + 1] || '';
+    const cut = '。！？；!?;'.includes(ch) || (ch === '.' && nx === ' ' && /[A-Z0-9“"(]/.test(str[i + 2] || ''));
+    if (cut) { raw.push(str.slice(a, i + 1)); a = i + 1; }
+  }
+  if (a < str.length) raw.push(str.slice(a));
+  const out = [];
   for (const p of raw) {
     const t = p.trim(); if (!t) continue; const last = out[out.length - 1], cap = firstShort && out.length === 1 ? 40 : 140;
     if (last != null && last.length + t.length < cap) out[out.length - 1] += (/[　-鿿＀-￯]$/.test(last) ? '' : ' ') + t; else out.push(t);
@@ -7736,10 +7733,12 @@ function playSrv(me, parts, lang) {
 }
 function playDevice(me, parts, lang) {
   if (!S) { if (cur === me) { cur = null; tell(); } return; }
-  const v = voiceFor(lang), done = () => { if (cur === me) { cur = null; tell(); } };
+  const done = () => { if (cur === me) { cur = null; tell(); } };
+  me.us = [];       // 留住每一句：iOS Safari 會把還在排隊的句子回收掉，念到一半就沒了
+  try { if (S.paused) S.resume(); } catch (_) {}       // 上次念到一半切到背景，iOS 會停在「暫停」，之後怎麼按都沒聲音
   parts.forEach((p, i) => {
-    const u = new SpeechSynthesisUtterance(p); u.lang = lang === 'en' ? 'en-US' : 'zh-TW'; if (v) u.voice = v; u.rate = lang === 'en' ? 0.98 : 1;
-    if (i === parts.length - 1) u.onend = done; u.onerror = done; S.speak(u);
+    const u = new SpeechSynthesisUtterance(p); u.lang = lang === 'en' ? 'en-US' : 'zh-TW'; u.rate = lang === 'en' ? 0.98 : 1;
+    if (i === parts.length - 1) u.onend = done; u.onerror = done; me.us.push(u); S.speak(u);
   });
 }
 function say(id, text, lang) {
@@ -7755,11 +7754,10 @@ function stop(quiet) {
   if (S && (was || S.speaking || S.pending)) S.cancel();
   if (was && !quiet) tell();
 }
-if (S) { try { S.getVoices(); if (S.addEventListener) S.addEventListener('voiceschanged', () => {}); } catch (_) {} }
 if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 if (typeof window !== 'undefined') setTimeout(askSrv, 1500);       // 面板打開後問一次（不搶開機那幾秒）
 
-return { canSay, onSay, sayingId, sayMode, _ready, _test, voiceInfo, say, stop };
+return { canSay, onSay, sayingId, sayMode, _ready, _test, say, stop };
 })();
 // ── space.js ──
 const __m_space_js = (() => {
