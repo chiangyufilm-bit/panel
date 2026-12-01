@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-acKlXSl8LRwsCARm6iHjkpJoqMAJYP4jLT2tOi89Pag=' 'sha256-SMBUF+pnK3MVvRYfjPZW5IoKv7tCfbPm6xqItlmjtvU=' 'sha256-rzvpoieVJ3igvxPZd7bKOtbBRZ9HZa+KaSokdNTdT90='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; font-src 'self' data:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com https://api.wheretheiss.at https://api.adsbdb.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://maps.google.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-p8pAvU/ypIeCtaAjXRHgU2Y/EI1It8JPwp9g6fs9dlM=' 'sha256-P3llWxfHiNtvrpRme4yaUm3Jp2v/pNk5QwyAQNMvGqY=' 'sha256-HqoRdoVEAjV1thQK35Dd9eAVQgH/BmyMYcwOMY3/HZc='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; font-src 'self' data:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com https://api.wheretheiss.at https://api.adsbdb.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://maps.google.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06090d">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -964,7 +964,8 @@ html.lowpower .si-main img { animation: none; }
 .stage.tiny .flight, .stage.tiny .stage-note, .stage.tiny .sat { top: 176px; }
 .grid.m-phone .si-main { top: 180px; }
 /* 待機：只留時鐘、地球、新聞條 */
-body.flag-standby .legend, body.flag-standby .hud-tr, body.flag-standby .stage-hint { display: none !important; }
+body.flag-standby .hud-tr, body.flag-standby .stage-hint, body.flag-standby #btn-layers { display: none !important; }
+body.flag-standby .legend > :not(.sp-open) { display: none !important; }       /* 圖例收掉，但「地外空間」入口要留著（使用者 2026-11-30） */
 body.flag-standby .grid.m-tall .stage { height: calc(100vh - 64px); }
 body.flag-standby .grid.m-tall .stage { height: calc(100dvh - 64px); }      /* iOS Safari 的 100vh 含網址列：待機情境地球底部會被工具列蓋住。支援 dvh 的瀏覽器用這行 */
 /* 創作：自選股只留總資產那一塊 */
@@ -1029,6 +1030,34 @@ body.palette #results { top: 58px; padding: 6px; border-radius: 14px; }
 body.palette .res { padding: 9px 10px; grid-template-columns: 48px minmax(0, 1fr); }
 body.palette .res b { font-size: 14px; }
 .res i { white-space: nowrap; }
+
+/* ───────── 手機搜尋模式與觸控裝置的輸入框（工作表 10） ───────── */
+/* iPhone：輸入框的字小於 16px，點進去整頁會自動放大（地球又把兩指縮放吃掉、縮不回去）。觸控裝置上所有打字／選單的格子一律 16px；滑鼠的電腦版不套用。
+   html.wp-touch 由 app.js 依 (pointer: coarse) 加上（橫放手機、平板也算）。 */
+html.wp-touch .search input, html.wp-touch .hold-row input, html.wp-touch #hold-paste, html.wp-touch .al-rule input, html.wp-touch .al-tgt input, html.wp-touch .al-tgt select,
+html.wp-touch .sf input, html.wp-touch .pf-search input, html.wp-touch .pf-row input, html.wp-touch .pf-add input { font-size: 16px; }
+html.wp-touch #wps-text { font-size: 16px !important; }       /* 朋友版設定裡的備份文字框：字級寫在元素上 */
+.q-clear, .q-cancel { display: none; flex: none; -webkit-tap-highlight-color: transparent; }
+body.pal-touch #search { top: calc(var(--pal-ot, 0px) + max(8px, var(--sat, env(safe-area-inset-top, 0px)))); left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px));
+  width: auto !important; transform: none; height: 46px; padding: 0 4px 0 14px; gap: 8px; transition: none; }
+body.pal-touch #search kbd { display: none; }
+body.pal-touch #q { font-size: 16px; text-overflow: ellipsis; }
+body.pal-touch .q-clear.on { display: flex; align-items: center; justify-content: center; width: 34px; height: 44px; font-size: 20px; line-height: 1; color: var(--ink-3); }
+body.pal-touch .q-cancel { display: block; height: 44px; padding: 0 10px; font-size: 15px; color: var(--accent); white-space: nowrap; }
+body.pal-touch #results { top: 52px; padding: 6px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; }
+body.pal-touch .pal-back { touch-action: none; }
+body.pal-touch .res { min-height: 46px; padding: 5px 10px; grid-template-columns: 52px minmax(0, 1fr); align-items: center; -webkit-tap-highlight-color: transparent; }
+body.pal-touch .res i { font-size: 10.5px; }
+body.pal-touch .res b { font-size: 15px; }
+body.pal-touch .res small { font-size: 12px; }
+body.pal-touch .res:hover { background: none; }
+body.pal-touch .res.on { background: rgba(127,227,242,.07); }
+body.pal-touch .res.press { background: rgba(127,227,242,.24); }
+body.pal-touch .res-empty { padding: 12px 10px; font-size: 14px; }
+.res i.k4 { letter-spacing: 0; }       /* 「持股新聞」四個字：字距收掉才放得進左邊那一欄 */
+/* 搜尋選了視窗裡的某一筆（早報段落、天象、持股新聞…）：那一筆閃兩下 */
+.q-hit { animation: qhit 1.3s ease-in-out 2; border-radius: 6px; }
+@keyframes qhit { 0%, 100% { box-shadow: 0 0 0 0 rgba(127,227,242,0); } 25%, 75% { box-shadow: 0 0 0 2px rgba(127,227,242,.95), 0 0 20px rgba(127,227,242,.45); } }
 
 /* ───────── 動態與質感 ───────── */
 /* 區塊代碼（裝飾）：標題右側的淡色等寬字 */
@@ -1721,7 +1750,8 @@ html.standalone #btn-admin { display: none; }
 .keyp em { font-style: normal; font-size: 11.5px; color: var(--accent); white-space: nowrap; }
 .keyp .off { opacity: .45; }
 .keyp-f { margin: 6px 2px 0; font-size: 10.5px; color: var(--ink-3); }
-.stage.insp-on .key-btn, .stage.insp-on .keyp, body.flag-standby .key-btn { display: none !important; }
+.stage.insp-on .key-btn, .stage.insp-on .keyp, body.flag-standby .key-btn:not(#btn-sp) { display: none !important; }
+body.flag-standby .grid.m-phone #btn-sp { left: 12px; }       /* 手機待機：沒有「圖示說明」，「地外空間」靠到最左下角 */
 
 /* 朋友版：資料停在某一天的標示（staleMarks） */
 html.standalone .stale-mark { margin-left: 8px; font-size: 10.5px; font-weight: 400; letter-spacing: .02em; color: var(--warn); white-space: nowrap; }
@@ -1769,11 +1799,15 @@ html.standalone .stale-mark { margin-left: 8px; font-size: 10.5px; font-weight: 
 .stage.sp-trip .sp-info, .stage.sp-trip .sp-grip { opacity: 0 !important; pointer-events: none !important; }
 .stage.sp-cardover .spnote { opacity: 0 !important; transform: translateX(-50%) translateY(9px) scale(.9); transition: opacity .22s ease, transform .3s ease; }       /* 打開的說明卡蓋到比例尺時，比例尺讓開 */
 .stage.sp-compact .spcard { left: 12px; bottom: 54px; width: 252px; font-size: 11.5px; }
+.spcard.sp-name, .stage.sp-compact .spcard.sp-name { width: max-content; min-width: 128px; }       /* 彩蛋裡三隻貓的小名牌（2026-11-30）：只有名字、置中、字大一點 */
+.spcard.sp-name .sp-sc { display: flex; align-items: center; justify-content: center; padding: 16px 24px; }
+.spcard.sp-name h3 { margin: 0; justify-content: center; text-align: center; white-space: nowrap; font-size: 21px; line-height: 1.3; }
 .grid.m-phone .stage.space-on.sp-gone #btn-sp { left: 12px; }       /* 手機：進太空後其他按鈕收掉，「太陽系」列表按鈕滑到最左下角，旁邊接「i」小方塊 */
 .grid.m-phone #btn-sp { transition: left .25s ease; }
 .spnote { position: absolute; left: 50%; transform: translateX(-50%); bottom: 132px; z-index: 2; font-size: 10px; color: var(--ink-4); letter-spacing: .08em; pointer-events: none; text-align: center; white-space: nowrap; transition: opacity .35s ease .05s, transform .55s cubic-bezier(.34,1.56,.64,1); }       /* 比例尺（畫面寬約多少）：放在正下方中間，不跟左下角的列表按鈕與 i 重疊 */
 .stage:not(.space-on) .spl, .stage:not(.space-on) .spnote { display: none; }
 .stage:not(.space-on) .spcard { visibility: hidden !important; pointer-events: none !important; }
+.stage.space-on { touch-action: pan-y; }       /* 太空舞台裡不讓兩指放大整頁（按鈕、說明卡、名牌上也一樣）；上下滑動照舊 */
 .stage:not(.space-on) .spcard.lc-warm { visibility: visible !important; opacity: .01 !important; }
 .stage.space-on.sp-gone .legend > :not(.sp-open), .stage.space-on.sp-gone .key-btn:not(#btn-sp), .stage.space-on.sp-gone .keyp, .stage.space-on.sp-gone .stage-hint, .stage.space-on.sp-gone .hud-tr, .stage.space-on.sp-gone .flight { display: none !important; }       /* 進太空：舊介面先淡出（sp-fade），0.23 秒後才真正拿掉（sp-gone），不是瞬間消失 */
 .stage.sp-compact .spnote { bottom: 20px; display: none; }
@@ -1905,6 +1939,14 @@ html.standalone .wp-news h3 { margin: 0 0 8px; font-size: 16px; font-weight: 600
 html.standalone .wp-news ul { margin: 0 0 12px; padding-left: 18px; font-size: 13.5px; line-height: 1.55; }
 html.standalone .wp-news li { margin: 3px 0; }
 html.standalone .wp-news button { display: block; width: 100%; padding: 9px 0; border-radius: 10px; border: 1px solid rgba(255, 214, 110, 0.5); background: rgba(255, 214, 110, 0.12); color: #ffd66e; font-size: 14px; }
+/* 置中大通知框（release-notes.json 的 style: "center"；三個版本共用，2026-12-01）：畫面正中央、後面壓暗，不用 backdrop-filter。選擇器都從 .wp-news-back 開始，權重蓋得過朋友版小卡的 html.standalone .wp-news */
+.wp-news-back { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); background: rgba(2, 5, 9, .74); opacity: 0; transition: opacity .38s ease; touch-action: none; }
+.wp-news-back.on { opacity: 1; }
+.wp-news-back .wp-news.center { position: relative; left: auto; bottom: auto; opacity: 1; transform: scale(.95); transition: transform .38s cubic-bezier(.2,.8,.2,1); box-sizing: border-box; width: min(100%, 360px); max-height: 100%; padding: 52px 24px 48px; border-radius: 20px; text-align: center; color: #e8eef4; background: linear-gradient(180deg, #131c27, #0a1017); border: 1px solid rgba(255, 214, 110, .6); box-shadow: 0 24px 60px rgba(0, 0, 0, .7), 0 0 34px rgba(255, 214, 110, .18); }
+.wp-news-back.on .wp-news.center { transform: none; }
+.wp-news-back .wp-news.center p { margin: 0; font-size: 23px; font-weight: 600; letter-spacing: .08em; line-height: 1.6; color: #ffe2a0; text-wrap: balance; }
+.wp-news-back .wp-news.center p + p { margin-top: 10px; }
+.wp-news-back .wp-news.center button.wp-x { position: absolute; right: 8px; top: 8px; width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 12px; background: none; color: #93a3b5; font-size: 24px; line-height: 1; cursor: pointer; }
 
 /* 2026-11-29 健檢：電腦上地球那一欄很窄時（交易情境，寬不到 500）圖例整排字壓在地球上、蓋住「地外空間」入口，大時鐘的日期也被搜尋框壓到。
    窄欄比照手機：圖例平常收起來，右邊多一顆「圖層」按鈕點了才展開（展開時加底色，字才看得清楚）；大時鐘不超過 46px。手機版面（m-phone）不受影響。 */
@@ -1914,6 +1956,14 @@ html.standalone .wp-news button { display: block; width: 100%; padding: 9px 0; b
 .grid:not(.m-phone) .stage.tiny .bigclock { font-size: clamp(34px, 3.4vw, 46px); }
 /* 2026-11-29 健檢：右上角那排數字（太陽直射點、進行中的戰事、空中航班、太空站位置、最大地震）在舞台不夠高時會被右邊那排按鈕蓋住，數字看不全：整排往左讓開按鈕的寬度。 */
 .hud-tr { right: 64px; }
+
+/* 舞台放不下時讓一讓（iPad、矮視窗；2026-11-30）：哪幾項要讓由 app.js 的 stageFit 量過才加，放得下的畫面完全不動 */
+.stage.sq-fit .search:not(:focus-within) { width: var(--sq-w); }                                   /* 搜尋框縮窄，不壓到情境切換列 */
+.grid:not(.m-phone) .stage.legend-tight:not(.legend-open) .legend > :not(.sp-open) { position: absolute; visibility: hidden; pointer-events: none; }       /* 圖例太長：收起來，右邊「圖層」按鈕點了展開 */
+.grid:not(.m-phone) .stage.legend-tight:not(.insp-on) #btn-layers { display: grid; }
+.grid:not(.m-phone) .stage.legend-tight.legend-open .legend { padding: 8px 8px 3px; border-radius: 10px; background: rgba(8,13,20,.92); border: 1px solid rgba(255,255,255,.08); z-index: 7; max-height: calc(100% - 150px); overflow-y: auto; scrollbar-width: none; }
+.grid:not(.m-phone) .stage.tiny.legend-open .legend { max-height: calc(100% - 150px); overflow-y: auto; scrollbar-width: none; }       /* 矮的窄舞台：展開的圖例超出畫面時改成可捲 */
+.hud-br.wrap { grid-auto-flow: column; }                                                            /* 工具列太高：排成兩三欄 */
 
 /* 中英切換按鈕（2026-11-29）：跟「回地球」對稱，放在地球區塊的右上角；地球畫面與太空舞台都在同一個位置 */
 .lang-btn { position: absolute; z-index: 6; right: 14px; top: 15px; height: 30px; padding: 0 11px; border-radius: 15px; border: 1px solid rgba(255,255,255,.18); background: rgba(10,14,19,.72); color: var(--ink); font-size: 12px; letter-spacing: .04em; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
@@ -1930,7 +1980,7 @@ html.lang-en .spp button { grid-template-columns: 18px auto minmax(0, 1fr) auto;
 html.lang-en .spp button small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-height: 520px) {       /* 很矮的視窗（手機橫放連 Mac）：工具列一路排到頂、搜尋框本來就蓋在它上面——搜尋框留在原位縮窄一點，切換按鈕排在它左邊 */
   .stage:not(.tiny) .search { right: 14px; width: 150px; }
-  .stage:not(.tiny):not(.sp-compact) .lang-btn { right: 172px; }
+  .stage:not(.tiny):not(.sp-compact) .lang-btn, .stage:not(.tiny):not(.space-on) .lang-btn { top: 15px; right: 172px; }       /* 進過太空後 sp-compact 會留著：回地球仍要讓開搜尋框 */
 }
 }
 
@@ -2035,7 +2085,9 @@ html.lang-en .stage.sp-compact.sp-cardover .spnote { transform: translateY(9px) 
 
       <div class="search" id="search">
         <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
-        <input id="q" type="text" placeholder="搜尋航班、城市、股票…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="搜尋">
+        <input id="q" type="text" placeholder="搜尋面板上的任何東西…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="搜尋">
+        <button class="q-clear" id="q-clear" type="button" aria-label="清空">×</button>
+        <button class="q-cancel" id="q-cancel" type="button">取消</button>
         <kbd>/</kbd>
         <div class="results" id="results" hidden></div>
       </div>
@@ -2403,7 +2455,7 @@ html.lang-en .stage.sp-compact.sp-cardover .spnote { transform: translateY(9px) 
   </section>
 </div>
 
-<script>window.WP_BOOT={"relay": "https://script.google.com/macros/s/AKfycbzLugRpEa9xaAhAai0sY0j411v24-2Lo_toQYWmwdejUd1V7RCBCQRhfgqPhs8PqtKf/exec", "site": true, "build": "c4f5d7231b", "news": {"id": "2026-11-29b", "title": "\u9762\u677f\u66f4\u65b0\u4e86", "items": ["\u5730\u7403\u53f3\u4e0a\u89d2\u591a\u4e86\u300c\u4e2d\uff5cEN\u300d\uff1a\u570b\u540d\u3001\u592a\u7a7a\u756b\u9762\u8207\u8aaa\u660e\u5361\u4e00\u6309\u8b8a\u82f1\u6587\uff0c\u518d\u6309\u63db\u56de\u4f86\uff0c\u53ef\u4ee5\u5c0d\u7167\u8457\u5b78", "\u592a\u7a7a\u7ad9\u8207\u885b\u661f\uff1a\u9ede\u4e86\u6703\u7e5e\u8457\u5730\u7403\u98db\u904e\u53bb\uff0c\u53ef\u4ee5 360 \u5ea6\u62d6\u8457\u770b", "\u300c\u5730\u5916\u7a7a\u9593\u300d\u5217\u8868\uff1a\u66f4\u9060\u7684\u5730\u65b9\u6bcf\u4e00\u9805\u53ef\u4ee5\u5c55\u958b\uff0c\u76f4\u63a5\u9ede\u6046\u661f\u6216\u661f\u7cfb\u7684\u540d\u5b57\u98db\u904e\u53bb\u8fd1\u770b", "\u592a\u7a7a\u756b\u9762\u5de6\u4e0b\u89d2\u6709\u8aaa\u660e\u5c0f\u5361\uff0c\u53ef\u4ee5\u62c9\u5927\u3001\u7e2e\u6210\u5c0f\u5716\u793a"]}, "models": true};</script>
+<script>window.WP_BOOT={"relay": "https://script.google.com/macros/s/AKfycbzLugRpEa9xaAhAai0sY0j411v24-2Lo_toQYWmwdejUd1V7RCBCQRhfgqPhs8PqtKf/exec", "site": true, "build": "bd7907d75e", "news": {"id": "2026-12-01b", "title": "", "items": ["\u5b87\u5b99\u4e4b\u5916\u662f\uff1f"], "style": "center"}, "models": true};</script>
 <script>
 // 全球面板・手機獨立版：把面板原本向「你的 Mac」要資料的地方，改成在這支手機上完成。
 //   個人資料（持股、均價、買賣紀錄、設定）只存在這支手機的瀏覽器裡（localStorage），不會送出去。
@@ -2484,7 +2536,7 @@ html.lang-en .stage.sp-compact.sp-cardover .spnote { transform: translateY(9px) 
   function gate(msg) {
     if (!GAS) return;
     if (!gateEl) {
-      gateEl = document.createElement('div');
+      gateEl = document.createElement('div'); gateEl.id = 'wp-gate';
       gateEl.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(6,9,13,.97);display:flex;align-items:center;justify-content:center;padding:24px;font:16px -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;color:#e9eef4';
       gateEl.innerHTML = '<div style="width:min(420px,100%);display:grid;gap:14px"><div style="font-size:11px;letter-spacing:.3em;color:#7fe3f2">GLOBAL PANEL</div><div style="font-size:22px;font-weight:600">輸入啟用碼</div>' +
         '<div style="font-size:14px;line-height:1.7;color:#9ba8b6">啟用碼在邀請信裡，長得像 ABCDE-FGHJK。<br>你的持股資料只會存在這支手機裡。</div>' +
@@ -4935,6 +4987,38 @@ function hiFor(key) { const a = HI[key]; return Array.isArray(a) ? a : []; }
 
 return { NOTES, notesFor, HI, hiFor };
 })();
+// ── egg3d-data.js ──
+const __m_egg3d_data_js = (() => {
+// 三體立體版的模型與擺放（egg.js 用）。
+// 擺放是使用者在 Blender 裡調到滿意的（2026-11-30），**不可以自己改**（使用者要求才改，例如下面 S.nono 放大）。以毛線球球心為原點、球半徑＝1。
+// 這裡留的是 Blender 的原始數值（Z 朝上、鏡頭在 −Y 那一側看過來）：loc＝(x, y, z)、quat＝(w, x, y, z)；換成 three.js 座標在 egg.js 的 fromBlender。
+// 模型在 vendor/gltf/（來源記在 docs/模型來源.md）。
+// **換任何一個模型檔都要把 EGG_VER 加一**：伺服器讓瀏覽器把 vendor/ 的檔案快取 24 小時，檔名一樣的話裝好的面板會繼續用舊模型。
+const EGG_VER = 2;       // 2＝2026-11-30 帶骨架、補好破洞的版本
+const EGG_FILES = { yarn: 'egg-yarn.glb', orange: 'egg-cat-orange.glb', mid: 'egg-cat-mid.glb', right: 'egg-cat-right.glb' };
+const EGG_POSE = {
+  orange: { loc: [-2.2148494720458984, 1.072296142578125, 0.600021243095398], quat: [0.9740214943885803, -0.023353520780801773, -0.0953810065984726, 0.2040567398071289], scale: 1.8999998569488525 },
+  // 精神小波 2026-12-01 使用者要求縮小到九成：以身體中心縮小、朝向不變、沿「牠→球心」靠近 0.068，離球最近的距離跟縮小前一樣（1.648）。
+  // 縮小前：loc [-0.010230675339698792, 2.091278076171875, 1.7531111240386963]、scale 1.7499998807907104
+  mid: { loc: [0.031283, 2.038766, 1.66311], quat: [0.6517311930656433, 0.48477256298065186, 0.44484442472457886, 0.3773002624511719], scale: 1.575 },
+  // S.nono：2026-11-30 放大 1.5 倍、2026-12-01 再縮到九成（＝最初的 1.35 倍）。每次都以身體中心縮放、再沿「球心↔牠」移動，讓離球最近的距離不變（1.186）；朝向不變。
+  // 最初：loc [2.0074119567871094, -0.81103515625, -1.25]、scale 1.7000000476837158（1.5 倍時：loc [2.378056, -1.192189, -2.009336]、scale 2.55）
+  right: { loc: [2.271208, -1.07801, -1.780613], quat: [0.4950738549232483, 0.29487234354019165, 0.7498164176940918, -0.32515761256217957], scale: 2.295 },
+};
+
+// 骨架動作用的三個方向（那隻貓模型座標裡：fwd＝尾巴根→頭、up＝背的方向、side＝身體左右），抄自 docs/三體骨架/cat-*.rig.json 的 three。
+// 骨頭自己的軸每根都不一樣：一律繞這三個軸轉（egg.js 的 _bend）。
+const EGG_AXES = {
+  orange: { fwd: [0.3075, 0.2773, 0.9103], up: [0.205, 0.9148, -0.3479], side: [-0.9292, 0.2936, 0.2245] },
+  mid: { fwd: [-0.95, -0.0592, -0.3066], up: [0.1917, 0.6647, -0.7221], side: [0.2466, -0.7448, -0.6201] },
+  right: { fwd: [-0.4318, -0.7867, 0.4411], up: [-0.8849, 0.2747, -0.3763], side: [0.1748, -0.5528, -0.8148] },
+};
+
+// 三隻貓的介紹卡：只放名字（使用者 2026-11-30）。中文改這裡，英文改 en-data.js 的 EGG_EN
+const EGG_CATS = { orange: { name: '大懶泡' }, mid: { name: '精神小波' }, right: { name: 'S.nono' } };
+
+return { EGG_VER, EGG_FILES, EGG_POSE, EGG_AXES, EGG_CATS };
+})();
 // ── en-data.js ──
 const __m_en_data_js = (() => {
 // 英文版的內容（中英切換用，說明在 i18n.js）。純資料：鍵用各資料檔的代號，中文原文留在原本的檔案裡，這裡只放英文。
@@ -5191,7 +5275,7 @@ const WORD_EN = {
   // 太空畫面上的名字
   "太陽": "Sun", "太陽系": "Solar System", "古柏帶": "Kuiper Belt", "歐特雲（示意）": "Oort Cloud (illustration)", "航海家 1 號（約略位置）": "Voyager 1 (approx. position)", "航海家 1 號": "Voyager 1",
   "你在這裡": "You are here", "銀河中心（人馬座 A*）": "Galactic Center (Sagittarius A*)", "獵戶臂": "Orion Arm", "英仙臂": "Perseus Arm", "人馬臂": "Sagittarius Arm", "盾牌－半人馬臂": "Scutum–Centaurus Arm", "矩尺臂": "Norma Arm",
-  "本星系群": "Local Group", "我們在這裡": "We are here", "看這一整層": "View the whole layer", "彩蛋": "Easter egg", "三體": "Three-Body", "宇宙微波背景（最早的光）": "Cosmic microwave background (the first light)", "可觀測宇宙的邊緣": "Edge of the observable universe",
+  "本星系群": "Local Group", "我們在這裡": "We are here", "看這一整層": "View the whole layer", "三體": "Three-Body", "宇宙微波背景（最早的光）": "Cosmic microwave background (the first light)", "可觀測宇宙的邊緣": "Edge of the observable universe",
   "10 光年": "10 light-years", "25 光年": "25 light-years", "50 光年": "50 light-years", "太陽的大小": "Size of the Sun",
   "國際太空站": "International Space Station", "天宮": "Tiangong", "哈伯": "Hubble", "星鏈": "Starlink", "GPS": "GPS",
   // 途經的站名、列表
@@ -5217,7 +5301,10 @@ const WORD_EN = {
   "地外空間：衛星、月亮、各個行星，一路到銀河系以外（地面尺度以外的東西）": "Outer Space: satellites, the Moon, the planets, all the way beyond the Milky Way", "地外空間：衛星、月亮、各個行星，一路到銀河系以外": "Outer Space: satellites, the Moon, the planets, all the way beyond the Milky Way", "圖示說明：地球上的符號代表什麼": "Legend: what the symbols on the globe mean",
 };
 
-return { COUNTRY_EN, BODY_EN, MODEL_EN, STAR_EN, FARSTAR_EN, COS_EN, CAV_EN, CAVX_EN, HI_EN, WORD_EN };
+// 彩蛋「三體」三隻貓的名字（中文在 egg3d-data.js 的 EGG_CATS）
+const EGG_EN = { orange: { name: 'Dalanpao' }, mid: { name: 'Jingshen Xiaobo' }, right: { name: 'S.nono' } };
+
+return { COUNTRY_EN, BODY_EN, MODEL_EN, STAR_EN, FARSTAR_EN, COS_EN, CAV_EN, CAVX_EN, HI_EN, WORD_EN, EGG_EN };
 })();
 // ── i18n.js ──
 const __m_i18n_js = (() => {
@@ -5231,7 +5318,8 @@ const { STARS } = __m_stars_data_js;
 const { LOCAL_GROUP, NEARBY, WEB_MARKS } = __m_cosmos_data_js;
 const { FAR_STARS, FAR_COS, FAR_COS_CAV } = __m_far_data_js;
 const { HI } = __m_space_notes_js;
-const { COUNTRY_EN, BODY_EN, MODEL_EN, STAR_EN, FARSTAR_EN, COS_EN, CAV_EN, CAVX_EN, HI_EN, WORD_EN } = __m_en_data_js;
+const { EGG_CATS } = __m_egg3d_data_js;
+const { COUNTRY_EN, BODY_EN, MODEL_EN, STAR_EN, FARSTAR_EN, COS_EN, CAV_EN, CAVX_EN, HI_EN, WORD_EN, EGG_EN } = __m_en_data_js;
 const CJK = /[㐀-鿿]/;
 let lang = 'zh', MAP = null; const subs = [];
 try { if (localStorage.getItem('wp.lang') === 'en') lang = 'en'; } catch (_) {}
@@ -5254,6 +5342,7 @@ function build() {
   for (const t in FAR_COS_CAV) put(FAR_COS_CAV[t], CAV_EN[t]);
   for (const k in FAR_COS) if (FAR_COS[k].cav) put(FAR_COS[k].cav, CAVX_EN[k]);
   for (const k in HI) (HI[k] || []).forEach((p, i) => put(p, HI_EN[k] && HI_EN[k][i]));
+  for (const k in EGG_CATS) put(EGG_CATS[k].name, EGG_EN[k] && EGG_EN[k].name);
   return M;
 }
 // 查表：找不到就原樣回傳（畫面上會是中文，tests/lang_test.js 會列出來）
@@ -5294,6 +5383,7 @@ function missing() {
   for (const t in FAR_COS_CAV) if (!CAV_EN[t]) out.push('示意說明 ' + t);
   for (const k in FAR_COS) if (FAR_COS[k].cav && !CAVX_EN[k]) out.push('示意補充 ' + k);
   for (const k in HI) if (!HI_EN[k] || HI_EN[k].length !== HI[k].length) out.push('亮點 ' + k);
+  for (const k in EGG_CATS) if (!EGG_EN[k] || !EGG_EN[k].name) out.push('彩蛋的貓 ' + k);
   return out;
 }
 // 說明卡的標題：中文版「木星 Jupiter」、英文版「Jupiter 木星」（另一種語言放後面的小字，方便對照）。en 沒給就查表；both=false 時中文版不放英文小字（本來就沒有的那幾張）
@@ -6204,7 +6294,7 @@ const sysScale = (u) => u <= 0 ? 1 : Math.exp(camSat(u) - Lof(u));        // 太
 const focusOfU = (u) => u < 0.75 ? 'system' : u < 2.35 ? 'outer' : u < 4.9 ? 'stars' : u < 6.5 ? 'galaxy' : u < 7.55 ? 'neighbors' : u < 8.65 ? 'local' : u < 9.8 ? 'nearby' : u < 11.0 ? 'web' : u < 12.7 ? 'universe' : 'threebody';
 // 角落的比例尺文字
 function frameText(u) {
-  if (u > 12.5) return isEn() ? 'Beyond the universe · Easter egg' : '宇宙之外（這一層是彩蛋）';       // 可觀測宇宙外面沒有「畫面寬約幾光年」這回事
+  if (u > 12.5) return isEn() ? 'Beyond the universe' : '宇宙之外';       // 使用者 2026-11-30：不寫「這一層是彩蛋」，只留宇宙之外       // 可觀測宇宙外面沒有「畫面寬約幾光年」這回事
   if (isEn()) return frameTextEn(u);
   const au = realScaleAU(u); if (au < 6300) { const v = au < 10 ? au.toFixed(1) : au < 1000 ? Math.round(au) : Math.round(au / 10) * 10; return '畫面寬約 ' + Number(v).toLocaleString() + ' 天文單位'; }
   const ly = au / LY; if (ly >= 1e6) return '畫面寬約 ' + (ly >= 1e8 ? Math.round(ly / 1e8).toLocaleString() + ' 億光年' : Math.round(ly / 1e4).toLocaleString() + ' 萬光年');
@@ -6480,22 +6570,103 @@ return { smooth, sizeIn, sizeOut, sizeDim, AU0, LY, KAPPA, GC_LY, U_STATIONS, GA
 })();
 // ── egg.js ──
 const __m_egg_js = (() => {
-// 彩蛋「三體」（使用者 2026-11-29）：可觀測宇宙再往外縮，橘色的宇宙邊緣溶接成一顆橘色毛線球，旁邊是三隻貓。
-// ・毛線球永遠跟宇宙邊緣同圓心（不平移）；交接的那一段同半徑（一起縮小），交接完再慢慢縮到「整張圖放得進畫面」。
-// ・三個小動作跟著縮放走（不是跟著時間）：橘貓的前腳往前、往後撥球（球跟著滾一點）、中間的黑貓抬頭低頭、右邊的黑貓晃尾巴。
-//   做法是在貼圖座標上做柔和的局部位移（不是一格一格的圖），所以沒有 gif 的分段感；進度再用一點時間追上（滾輪一格一格也滑順）。
+// 彩蛋「三體」（使用者 2026-11-29；2026-11-30 換成立體版，工作表 11）：可觀測宇宙再往外縮，橘色的宇宙邊緣溶接成一顆橘色毛線球，旁邊是三隻在太空裡漂浮的貓。
+// 兩種畫法，對外是同一個介面：
+// ・立體版（三個版本都用）：vendor/gltf/egg-*.glb 四個模型，擺放在 egg3d-data.js（使用者調的）。自己一個場景與鏡頭、自己的燈，畫在主場景之上（draw），彼此有前後遮擋。可以拖曳繞著看、靜置時慢慢轉。
+// ・平面圖版（只在立體模型載不到時當後備）：vendor/space-egg-1k.jpg ＋ 去背遮罩 space-egga-1k.png。立體模型載不到就退回這個；平面圖也載不到才 fail（路退回 u=12）。
+// 兩種都一樣：
+// ・毛線球永遠跟宇宙邊緣同圓心（不平移）；交接的那一段同半徑（一起縮小），交接完再慢慢縮到「整組放得進畫面」。
+// ・小動作跟著縮放走（不是跟著時間），進度用一點時間追上（uS）。
 // ・不透明度照專案規則：看它在畫面上的大小（f＝宇宙邊緣半徑／半個畫面寬），不是 u 的固定區間；不動主畫布的透明度。
-// 圖檔：vendor/space-egg-1k.jpg（顏色）＋ vendor/space-egga-1k.png（去背的遮罩），用到才下載（u 超過 10.8）。
 
 const { smooth, Lof, AU0, LY } = __m_galaxy_js;
+const { EGG_FILES, EGG_POSE, EGG_AXES, EGG_VER } = __m_egg3d_data_js;
 const EGG_U0 = 12.0;                    // 這裡以前是路的盡頭（可觀測宇宙縮到最小）；u ≤ 12 的畫面一張都不變
 const EGG_F0 = 0.445;                   // f 比這個大（u ≤ 12.02）時彩蛋完全不介入
-// 圖上的座標（像素，y 往下）：整張 1072×536；毛線球的圓心與半徑；三隻貓加球的外框中心與半寬半高
+// 平面圖上的座標（像素，y 往下）：整張 1072×536；毛線球的圓心與半徑；三隻貓加球的外框中心與半寬半高。BR 同時是「大小的單位」：球在畫面上的半徑＝BR×k（兩種畫法共用）
 const IW = 1072, IH = 536, BALL = [480, 380], BR = 132, GC = [532, 268], GHX = 512, GHY = 250;
 // 依大小決定誰多亮（f 越小＝縮得越遠）：宇宙邊緣的橘點與裡面的網淡出、毛線球先浮現、貓晚一點
 const eggFade = (f) => f >= EGG_F0 ? { dots: 1, web: 1, ball: 0, cats: 0 } : { dots: smooth(0.34, EGG_F0, f), web: smooth(0.355, EGG_F0, f), ball: 1 - smooth(0.368, EGG_F0, f), cats: 1 - smooth(0.33, 0.436, f) };
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const fOf = (u) => 4.3e10 / (AU0 * Math.exp(Lof(u)) / LY / 2);       // 同 cosmos.js 的 f.uni：宇宙邊緣半徑／半個畫面寬
+// 立體版的淡入淡出（使用者 2026-12-01：貓還很大、還在看的時候不可以半透明）：只在貼近交接點的那一小段。一樣照大小（f）算，範圍換成「宇宙邊緣縮到哪麼大」：
+// 球在 u 12.02～12.32、貓在 12.05～12.5 之間淡入（寬度要留 0.4 個 u：彩蛋進度最快每秒 0.8，淡接至少花半秒，才不會像跳接）。宇宙邊緣橘點的淡出仍照 eggFade
+let _B = null;
+const solidFade = (f) => { if (!_B) _B = [fOf(12.32), fOf(12.02), fOf(12.5), fOf(12.05)]; return { ball: 1 - smooth(_B[0], _B[1], f), cats: 1 - smooth(_B[2], _B[3], f) }; };
+
+// ── 立體版用的常數 ──
+const D3 = 28;                                  // 立體版自己的鏡頭離球心幾個球半徑（長焦距，跟 Blender 對照圖的鏡頭相近；遠近感固定，不隨螢幕大小變）
+const TAU = Math.PI * 2, DEG = Math.PI / 180;
+// ── 手感參數（使用者 2026-11-30：動態質感與滑動、縮放的體驗是驗收重點；量法在 tests/egg_feel_test.js） ──
+const AUTO_W = TAU / 75;                        // 靜置自轉：一圈 75 秒
+const AUTO_TAU = 0.6;                           // 從停下回到自轉的緩和時間（約 1.5～2 秒走完），沿用放手時的方向
+const FLING_DECAY = 3.2;                        // 甩出去的衰減，跟其他層同一個數字（space.js 的 spin）
+const HOLD_TAU = 0.15;                          // 手指按住或正在縮放：原本在轉的速度很快但不突然地收掉
+const MOTION_TAU = 0.12, MOTION_CAP = 0.8;      // 跟著縮放的小動作：再緩一次（滾輪一格一格也順），最快跟交接一樣每秒 0.8 個 u
+const PER = { orange: 0.9, mid: 1.3, right: 0.7 }, AMP = { orange: 5, mid: 4, right: 5 };       // 小動作的週期（幾個 u 一次來回）與幅度（度）
+// ── 整組放大與回宇宙（2026-12-01 第五輪） ──
+const U_HOLD = 12.6;                            // 彩蛋「站穩」的下緣：u ≥ 這裡，往內的雙指／滾輪是放大整組（不動主線 u）；12～12.6 是過渡區，手放開一定走到其中一端
+const GROUP_MAX = 0.425;                        // 整組最大放到：毛線球半徑＝舞台短邊的 42.5%
+const GESTURE_GAP = 350;                        // 滾輪／觸控板：停這麼久（毫秒）之後算新的一次手勢
+const EXIT_ACC = 0.85;                          // 已經放到上限後，新的一次手勢再往內累積這麼多才開始回宇宙
+const EXIT_T = 1.8;                             // 回宇宙的過場秒數（先收回原大小、再淡接）
+const SETTLE_WAIT = 250;                        // 在過渡區放手多久後自動走完
+const PAW_CLEAR = 0.009;                        // 腳掌跟毛線球外層線之間留的空隙（球半徑＝1）
+const PAW_T = 2.4;                              // 靜置時橘貓自己撥球的週期（秒）；縮放時改由進度接手（同一個相位累加，所以接手不會跳）
+const GRAB_FADE = 0.3;                          // 貓看得清楚了（約 u 12.18）就可以自己拖著轉；放大到交接點附近貓最大時也能轉
+const FOCUS_W = 7;                              // 點貓拉近／退回的彈簧（臨界阻尼）：約 0.7 秒走到九成五，途中改目標速度也不會跳
+const HIDDEN_MAX = 1 / 3;                       // 拉近時那隻貓被擋住超過這麼多，才順便把視角轉到看得到牠的方向（**不可以把別的東西變透明**：使用者 2026-11-30 不接受）
+const FOCUS_FILL = 0.65;                        // 拉近後那隻貓的外接球佔舞台短邊
+const CARD_X = 93;                              // 中文版說明卡的左緣。英文版「地外空間」按鈕較寬、卡片右移 29 px，版面一律照中文版算（切語言整組大小不可以變）
+const TIGHT = 0.5;                              // 讓出說明卡後整組不到「不讓」的幾倍＝畫面太窄（1440×900 約 0.55，照舊讓）
+const FOCUS_ZOOM = [0.85, 1.8];                 // 拉近之後雙指／滾輪可以再調的大小；縮到比下限小就退回整組
+// 臨界阻尼彈簧走一步：回傳 [新位置, 新速度]（不論 dt 大小都穩定、不過頭）
+const spring = (x, v, to, w, dt) => { const y = x - to, c = v + w * y, e = Math.exp(-w * dt); return [to + (y + c * dt) * e, (v - w * c * dt) * e]; };
+// 模型上第 i 個頂點在世界裡的位置（有骨架的模型要套上骨頭的姿勢；沒有骨架的照舊）
+const vertexAt = (mesh, i, out) => { out.fromBufferAttribute(mesh.geometry.attributes.position, i); if (mesh.isSkinnedMesh) mesh.applyBoneTransform(i, out); return out.applyMatrix4(mesh.matrixWorld); };
+const _X = new THREE.Vector3(1, 0, 0), _Y = new THREE.Vector3(0, 1, 0), _Z = new THREE.Vector3(0, 0, 1);
+const _qa = new THREE.Quaternion(), _qb = new THREE.Quaternion(), _qc = new THREE.Quaternion(), _v5 = new THREE.Vector3(), _v6 = new THREE.Vector3(), _v7 = new THREE.Vector3(), _v8 = new THREE.Vector3();
+const _q1 = new THREE.Quaternion(), _v2 = new THREE.Vector2(), _v3 = new THREE.Vector3(), _v4 = new THREE.Vector3();
+// Blender（Z 朝上）→ three.js（Y 朝上）：位置 (x, y, z) → (x, z, −y)；四元數 (w, x, y, z) → Quaternion(x, z, −y, w)
+const fromBlender = (g, p) => { g.position.set(p.loc[0], p.loc[2], -p.loc[1]); const [w, x, y, z] = p.quat; g.quaternion.set(x, z, -y, w); g.scale.setScalar(p.scale); };
+const noModels = () => !!window.WP_BOOT && !window.WP_BOOT.models;       // 朋友版代管的地方沒放模型時（沒有 WP_BOOT.models）直接用平面圖版；朋友網站有放（2026-12-01 起也用立體版）
+// 毛線球（本體＋外層那些真的線）每個方向最外面有多高：腳掌要停在線的上面，不可以讓線從腳掌穿出來。先取每格最高、往外擴一格、再抹平（查的時候內插，所以連續）
+const MAP_A = 60, MAP_B = 120;
+const yarnMap = (yarn) => {
+  const hi = new Float32Array(MAP_A * MAP_B).fill(1), v = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3();
+  const put = (p) => { const r = p.length(), i = Math.min(MAP_A - 1, Math.floor(Math.acos(clamp(p.y / r, -1, 1)) / Math.PI * MAP_A)), j = Math.min(MAP_B - 1, Math.floor((Math.atan2(p.z, p.x) / TAU + 0.5) * MAP_B)); if (r > hi[i * MAP_B + j]) hi[i * MAP_B + j] = r; };
+  yarn.updateMatrixWorld(true);
+  yarn.traverse((m) => { if (!m.isMesh) return; const pos = m.geometry.attributes.position, idx = m.geometry.index, n = idx ? idx.count : pos.count;
+    for (let t = 0; t < n; t++) { const i0 = idx ? idx.getX(t) : t, k = t - (t % 3) + ((t % 3) + 1) % 3, i1 = idx ? idx.getX(k) : k; a.fromBufferAttribute(pos, i0).applyMatrix4(m.matrixWorld); b.fromBufferAttribute(pos, i1).applyMatrix4(m.matrixWorld); put(a); put(v.copy(a).add(b).multiplyScalar(0.5)); } });       // 頂點與每條邊的中點
+  const pass = (src, f) => { const out = new Float32Array(src.length); for (let i = 0; i < MAP_A; i++) for (let j = 0; j < MAP_B; j++) { const l = []; for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { const ii = clamp(i + di, 0, MAP_A - 1), jj = (j + dj + MAP_B) % MAP_B; l.push(src[ii * MAP_B + jj]); } out[i * MAP_B + j] = f(l); } return out; };
+  return pass(pass(hi, (l) => Math.max(...l)), (l) => l.reduce((x, y) => x + y, 0) / l.length);
+};
+const mapAt = (map, p) => {       // p：毛線球自己座標的點
+  const r = p.length(), fi = clamp(Math.acos(clamp(p.y / r, -1, 1)) / Math.PI * MAP_A - 0.5, 0, MAP_A - 1.001), fj = ((Math.atan2(p.z, p.x) / TAU + 0.5) * MAP_B - 0.5 + MAP_B) % MAP_B;
+  const i = Math.floor(fi), j = Math.floor(fj), u = fi - i, w = fj - j, j1 = (j + 1) % MAP_B;
+  return (map[i * MAP_B + j] * (1 - w) + map[i * MAP_B + j1] * w) * (1 - u) + (map[(i + 1) * MAP_B + j] * (1 - w) + map[(i + 1) * MAP_B + j1] * w) * u;
+};
+// 帶骨架的模型：記下每根骨頭靜止時的角度與它上一節在模型座標裡的朝向（之後每張從靜止姿勢重算，不累加）。沒有骨架的模型回傳 null
+const rigOf = (tree, axes) => {
+  tree.updateMatrixWorld(true); const B = {}; let skinned = false;
+  tree.traverse((o) => { if (o.isSkinnedMesh) skinned = true; if (o.isBone) { const pq = o.parent.getWorldQuaternion(new THREE.Quaternion()); B[o.name] = { b: o, rest: o.quaternion.clone(), pq, pqi: pq.clone().invert(), head: o.getWorldPosition(new THREE.Vector3()) }; } });
+  if (!skinned || !B.root) return null;
+  const ax = {}; for (const k in axes) ax[k] = new THREE.Vector3(...axes[k]).normalize();
+  const rig = { B, ax, pairA: null };
+  if (B.legF1_up && B.legB1_up && B.legB2_up) rig.pairA = B.legF1_up.head.distanceTo(B.legB1_up.head) > B.legF1_up.head.distanceTo(B.legB2_up.head) ? 'legB1' : 'legB2';       // 跟 legF1 同一組的是離它最遠的後腿（對角）
+  return rig;
+};
+// 讓一根骨頭「繞模型座標的軸」轉：rots＝[軸名, 角度（度）]…，以骨頭的頭為支點
+const bend = (rig, name, ...rots) => {
+  const e = rig.B[name]; if (!e) return; _qa.identity(); for (const [a, deg] of rots) _qa.multiply(_qb.setFromAxisAngle(rig.ax[a], deg * DEG));
+  e.b.quaternion.copy(e.pqi).multiply(_qa).multiply(e.pq).multiply(e.rest);
+};
+// 把一棵載進來的模型整個還掉（幾何、材質、貼圖；貼圖的來源影像也關掉）
+function disposeTree(root) {
+  const geos = new Set(), mats = new Set(), texs = new Set();
+  root.traverse((o) => { if (!o.isMesh) return; geos.add(o.geometry); if (o.skeleton) o.skeleton.dispose(); for (const m of [].concat(o.material)) { mats.add(m); for (const v of Object.values(m)) if (v && v.isTexture) texs.add(v); } });
+  for (const g of geos) g.dispose(); for (const t of texs) { try { t.image && t.image.close && t.image.close(); } catch (_) {} t.dispose(); } for (const m of mats) m.dispose();
+}
 
 const VERT = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
 const FRAG = `
@@ -6541,14 +6712,380 @@ void main() {
   gl_FragColor = vec4((col * a + gc * ga * (1.0 - a)) / max(oa, 1e-4), oa);
 }`;
 
+// 面板打開後、閒下來時，把四個模型先抓進瀏覽器快取（使用者 2026-12-01：「希望大家都能看到滑順流暢的觀看體驗」；只有這四個模型是「打開就預載」的例外）。
+// 只抓、不解析、不上傳顯示卡，抓到的內容邊讀邊丟（記憶體不增加）；一個接一個、低優先；開機動畫與啟用碼畫面結束後才開始，使用者在操作時暫停。
+// 省流量模式或 2G 不抓；抓失敗就安靜放棄（走到那一層時照原本的流程下載）。網址要跟 _load3d 用的完全一樣（含 ?v=EGG_VER）快取才命中。
+function preloadEgg(globe, space, delay = 6000) {
+  const st = window.__eggPreload = { state: 'wait', done: [], bytes: 0, t0: 0, ms: 0 }, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const busy = () => document.hidden || document.body.classList.contains('booting') || !!document.getElementById('wp-gate') || globe.dragging || globe.fly || globe.inertia || performance.now() < (globe.activeUntil || 0) || (space.active && (space.fl || space.zl || space.dragging || space.spin));
+  const run = async () => {
+    const c = navigator.connection;
+    if (noModels() || window.__spaceTexFail || (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || '')))) { st.state = 'skip'; return; }
+    try {
+      for (const k in EGG_FILES) {
+        while (busy()) await sleep(600);
+        if (space.egg && (space.egg.ready || space.egg.loading)) { st.state = 'done'; return; }       // 使用者已經走到那一層了：正式的載入在做，不重複
+        st.state = 'loading'; if (!st.t0) st.t0 = performance.now();
+        const url = 'vendor/gltf/' + (window.__eggPreloadFail ? 'missing-' : '') + EGG_FILES[k] + '?v=' + EGG_VER, r = await fetch(url, { priority: 'low' });
+        if (!r.ok) throw new Error('預載讀不到 ' + r.status);
+        if (r.body && r.body.getReader) { const rd = r.body.getReader(); for (;;) { while (busy()) await sleep(250); const { done, value } = await rd.read(); if (done) break; st.bytes += value.byteLength; } }
+        else st.bytes += (await r.arrayBuffer()).byteLength;
+        st.done.push(k); await sleep(300);
+      }
+      st.state = 'done'; st.ms = performance.now() - st.t0;
+    } catch (e) { st.state = 'failed'; }       // 安靜放棄、不重試
+  };
+  setTimeout(run, delay);
+}
+
 class Egg {
-  constructor(sp) { this.sp = sp; this.mesh = null; this.ready = false; this.fail = false; this.loading = false; this.uS = null; this.lay = null; this.on = false; }
-  // 用到才下載（兩張圖都到了才建；載不到就當沒有這個彩蛋，路照樣走得到底）
+  constructor(sp) { this.sp = sp; this.mesh = null; this.ready = false; this.fail = false; this.loading = false; this.uS = null; this.lay = null; this.on = false; this.flat = false; this.gen = 0; this.ride = null; this.settleAt = false; this.gest = null; this.lastZoom = -1e9; this.zoomDir = 1; this.zg = 1; this.zgT = 1; this.zMax = 1; this.parts = null; this.t3 = 0; this.psiT = 0; this.pawRate = 1; this.dir = 1; this.Q = new THREE.Quaternion(); this.turnTo = null; this.turnV = new THREE.Vector3(); this.pivot = new THREE.Vector3(); this.pivotV = new THREE.Vector3(); this.fk = null; this._rest(); }
+  // 看不見的時候把拖出來的角度與速度歸零（下次出現是使用者調好的正面）
+  _rest() { this._shutCard(false); this.zg = 1; this.zgT = 1; const had = this.fk; if (had && this.sp.cardForCat) this.sp.cardForCat(false); this.Q.identity(); this.wy = 0; this.wx = 0; this.uM = null; this._lu = null; this.zoomT = -1e9; this.fk = null; this.phi = 0; this.phiV = 0; this.pivot.set(0, 0, 0); this.pivotV.set(0, 0, 0); this.lnR = 0; this.lnRV = 0; this.fz = 1; this.fzV = 0; this.fzT = 1; this.zoomOutAt = -1e9; this.fx = null; this.turnTo = null; this.turnV.set(0, 0, 0); if (had && this.sp.cardEl) this.sp._cardFill(); }
+  // 用到才下載。先試立體版；載不到退回平面圖版；兩種都載不到才當沒有這個彩蛋（路照樣走得到底）
   load() {
-    if (this.ready || this.loading || this.fail) return; this.loading = true;
+    if (this.ready || this.loading || this.fail) return;
+    if (noModels()) this.flat = true;
+    if (this.flat) this._loadFlat(); else this._load3d();
+  }
+  // ---------- 立體版 ----------
+  _load3d() {
+    this.loading = true; const gen = ++this.gen, got = {}, keys = Object.keys(EGG_FILES), t0 = performance.now(); this.loadT0 = t0;
+    const drop = () => { for (const k in got) disposeTree(got[k]); };
+    const bad = (e) => { drop(); if (gen !== this.gen) return; console.warn('彩蛋的立體模型載不到，改用平面圖', e && e.message || e); this.loading = false; this.flat = true; this._loadFlat(); };
+    import('./vendor/gltf/GLTFLoader.js').then((M) => {
+      const L = new M.GLTFLoader();
+      const next = (i) => {       // 一個接一個載：四個一起解開會擠在同一張畫面
+        if (gen !== this.gen) return drop();
+        if (this.sp.released) { drop(); this.loading = false; return; }
+        if (i === keys.length) { this._build3d(got, gen).catch(bad); return; }
+        const k = keys[i], f = (window.__eggGlbFail ? 'missing-' : '') + EGG_FILES[k];       // __eggGlbFail：測試用，模擬模型載不到
+        L.load('vendor/gltf/' + f + '?v=' + EGG_VER + (window.__eggBust || ''), (g) => { got[k] = g.scene; next(i + 1); }, undefined, bad);
+      };
+      next(0);
+    }).catch(bad);
+  }
+  // 準備模型的工作拆成很多小步、一張畫面做一步（2026-12-01 量到：全擠在一張會卡 0.2 秒——第一次走到宇宙網時頓一下）
+  async _build3d(got, gen) {
+    const frame = () => new Promise((res) => { let done = false; const f = () => { if (!done) { done = true; res(); } }; requestAnimationFrame(() => setTimeout(f, 0)); setTimeout(f, 120); });
+    const stale = () => gen !== this.gen || this.sp.released, quit = () => { disposeTree(scene); for (const k in got) disposeTree(got[k]); if (gen === this.gen) this.loading = false; };
+    await frame(); if (gen !== this.gen) { for (const k in got) disposeTree(got[k]); return; }
+    const sp = this.sp, r = sp.globe.renderer, scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, D3 - 9, D3 + 10); cam.position.set(0, 0, D3);       // 整組離支點最遠不到 9（拉近某隻貓時支點在牠身上）
+    // 燈跟著鏡頭、不跟著貓轉（燈在場景裡不動，轉的是整組）：天光＋主光＋補光＋後方偏冷色的輪廓光（黑貓在很暗的太空裡才看得出輪廓）
+    scene.add(new THREE.HemisphereLight(0xe4ecff, 0x2a2630, 1.15));
+    const lamp = (c, i, x, y, z) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); scene.add(l); };
+    lamp(0xfff0e0, 2.2, -3, 4, 6); lamp(0xdde6ff, 0.8, 5, -0.5, 4); lamp(0x9fc4ff, 2.6, 2.5, 3, -6); lamp(0x86a8e8, 1.3, -5, -1.5, -4);
+    const root = new THREE.Group(), yarn = new THREE.Group(), cats = {}; yarn.add(got.yarn); root.add(yarn); scene.add(root);
+    const lines = yarnMap(got.yarn);       // 要在毛線球還沒轉動前量
+    await frame(); if (stale()) return quit();
+    const rigs = {}; for (const k in EGG_POSE) rigs[k] = rigOf(got[k], EGG_AXES[k]);       // 要在模型還沒擺進場景前量（模型座標）
+    for (const k in EGG_POSE) {
+      const orbit = new THREE.Group(), float = new THREE.Group(), pose = new THREE.Group(); fromBlender(pose, EGG_POSE[k]); pose.add(got[k]); float.add(pose); orbit.add(float); root.add(orbit);       // orbit：繞著球心的小動作；float：飄與晃
+      cats[k] = { orbit, float, pose };
+    }
+    const aniso = Math.min(sp.compact() ? 2 : 4, r.capabilities.getMaxAnisotropy()), ym = [], cm = [], texs = [];
+    const prep = (tree, order, list) => tree.traverse((o) => { if (!o.isMesh) return; o.renderOrder = order; o.frustumCulled = false; for (const m of [].concat(o.material)) { m.depthWrite = true; list.push(m); for (const v of Object.values(m)) if (v && v.isTexture) { v.anisotropy = aniso; texs.push(v); } } });
+    prep(got.yarn, 0, ym); for (const k in cats) { cats[k].mats = []; prep(got[k], 1, cats[k].mats); cm.push(...cats[k].mats); }       // 球一定比貓先畫：交接時貓還很淡、球已經亮，貓掌後面的毛線才不會被擋成黑的
+    // 量每隻貓的中心與外接球、整組的外接範圍（正面構圖，以及繞直軸轉一整圈）、橘貓碰到球的那一點。有沒有骨架都用同一套量法。單位＝球在畫面上的半徑
+    root.updateMatrixWorld(true);
+    const unit = 1 / Math.sqrt(D3 * D3 - 1), ext = { l: 1, r: 1, up: 1, down: 1, all: 1 }, cs = [], sn = []; for (let i = 0; i < 24; i++) { cs.push(Math.cos(i / 24 * TAU)); sn.push(Math.sin(i / 24 * TAU)); }
+    let near = Infinity; const paw = new THREE.Vector3(), v = new THREE.Vector3();
+    const scan = (tree, each) => tree.traverse((o) => { if (!o.isMesh) return; const n = o.geometry.attributes.position.count; for (let i = 0; i < n; i++) { vertexAt(o, i, v); each(v, i); } });
+    const addExt = (p) => { for (let j = 0; j < 24; j++) { const x = p.x * cs[j] + p.z * sn[j], z = -p.x * sn[j] + p.z * cs[j], w = (D3 - z) * unit, px = x / w, py = p.y / w; if (!j) { if (-px > ext.l) ext.l = -px; if (px > ext.r) ext.r = px; } if (Math.abs(px) > ext.all) ext.all = Math.abs(px); if (py > ext.up) ext.up = py; if (-py > ext.down) ext.down = -py; } };
+    scan(yarn, (p, i) => { if (!(i % 4)) addExt(p); });
+    await frame(); if (stale()) return quit();
+    for (const k in cats) {
+      const box = new THREE.Box3(), pts = []; scan(cats[k].pose, (p, i) => { box.expandByPoint(p); if (!(i % 4)) { addExt(p); pts.push(p.x, p.y, p.z); } if (k === 'orange') { const d = p.length(); if (d < near) { near = d; paw.copy(p); } } });
+      const c = cats[k].c = box.getCenter(new THREE.Vector3()); let R = 0; for (let i = 0; i < pts.length; i += 3) R = Math.max(R, Math.hypot(pts[i] - c.x, pts[i + 1] - c.y, pts[i + 2] - c.z)); cats[k].r = R;
+      await frame(); if (stale()) return quit();
+    }
+    // 撥球的軸：橘貓的前腳沿著球面往前推的那個方向（貓繞這條軸小幅來回，球跟著轉）
+    const ph = paw.clone().normalize(), reach = paw.clone().sub(cats.orange.c), tan = reach.addScaledVector(ph, -reach.dot(ph)).normalize(), pawAxis = ph.clone().cross(tan).normalize();
+    const arm = cats.orange.c.clone().sub(paw), rock = arm.clone().cross(_Y).normalize();       // 橘貓飄的時候以前腳碰球的那一點為支點（腳不離開球、也不插進去）
+    // 橘貓搭球的那隻腳掌：記幾十個腳掌上的頂點，之後跟著它們算腳掌尖在哪（球跟著它滾、整隻貓微調讓腳一直貼著球）
+    const pawPts = []; cats.orange.pose.traverse((o) => { if (!o.isMesh) return; const n = o.geometry.attributes.position.count; for (let i = 0; i < n; i++) { vertexAt(o, i, v); if (v.distanceTo(paw) < 0.13) pawPts.push([o, i]); } });
+    const step = Math.max(1, Math.floor(pawPts.length / 40)), track = pawPts.filter((_, i) => i % step === 0), pad = pawPts.filter(([m, i]) => root.worldToLocal(vertexAt(m, i, v)).length() < 1.13);       // pad：腳掌上靠近球的那一面（跟線比高低用）
+    this.parts = { scene, cam, root, yarn, cats, ym, cm, paw, pawAxis, arm: arm.length(), armDir: arm.normalize(), rock, ext, pawGap: near, rigs, track, pad, lines, tip0: new THREE.Vector3(), soft0: 0 };
+    { const P = this.parts; P.soft0 = this._pawAt(P.tip0); }
+    // 先把貼圖、幾何與繪圖程式準備好（不透明、半透明兩種版本都做）：浮現與「變回不透明」的那幾張畫面不要頓。一張畫面做一張貼圖、一個物件
+    try {
+      for (const t of texs) { r.initTexture(t); await frame(); if (stale()) return quit(); }
+      if (!sp._rt) { sp._rt = new THREE.WebGLRenderTarget(8, 8); sp._rt.isXRRenderTarget = true; sp._rt.texture.colorSpace = r.outputColorSpace; }
+      const groups = [yarn, cats.orange.orbit, cats.mid.orbit, cats.right.orbit];
+      for (const tr of [true, false]) {
+        for (const m of [...ym, ...cm]) { m.transparent = tr; m.needsUpdate = true; }
+        for (const one of groups) { for (const o of groups) o.visible = o === one; const old = r.getRenderTarget(); try { r.setRenderTarget(sp._rt); r.render(scene, cam); } finally { r.setRenderTarget(old); } await frame(); if (stale()) return quit(); }
+      }
+      for (const o of groups) o.visible = true;
+    } catch (_) { try { r.setRenderTarget(null); } catch (e) {} }
+    this.mesh = root; root.visible = false; this.ready = true; this.loading = false; this.loadMs = performance.now() - this.loadT0; sp.globe._kick && sp.globe._kick();       // loadMs：從開始要模型到準備好（測試與紀錄用）
+  }
+  // 拖曳：看得到貓（剛交接完）之後＝繞著毛線球（拉近時繞著那隻貓）轉。用四元數累積的軌跡球：左右繞畫面的上方軸、上下繞畫面的右方軸，翻過頂、翻過底都不卡
+  grabbing() { return !this.flat && this.on && !!this.parts && this.sp.u > EGG_U0 && !this.sp.fc; }       // 拖曳：彩蛋看得到就由它接手（過渡區也是，才不會變成轉背後的宇宙）
+  tappable() { return this.grabbing() && !!this.alpha && this.alpha.cats >= GRAB_FADE; }       // 點貓：要看得清楚才算
+  // ---------- 整組放大（支線倍率 zg，不動主線 u）與回宇宙 ----------
+  // 太空舞台每次縮放先問這裡（f > 1 是縮小）：回傳 null＝這一下用掉了；回傳數字＝剩下的倍率照原本主線走
+  zoom(f) {
+    const sp = this.sp, now = performance.now();
+    if (this.flat || !this.parts || sp.fc) return f;
+    const gap = now - this.lastZoom, key = sp.pinchKey ? sp.pinchKey() : null;       // 兩指：同一次捏合不管中間停多久都算同一次手勢
+    if (this.ride && this.ride.kind === 'exit' && (key != null ? this.ride.key === key : this.ride.key == null && gap <= GESTURE_GAP)) { this.lastZoom = now; return null; }       // 開始回宇宙的那一次手勢還沒結束：不打斷
+    this.zoomDir = f > 1 ? 1 : -1; this.ride = null;       // 過場中再出手（新的一次）：打斷、接手
+    if (this.fk || now - this.zoomOutAt < 400) return this.zoomFocus(f) ? null : f;       // 拉近看某隻貓：只調牠的大小
+    this.lastZoom = now; this.settleAt = true;
+    if (!this.on || sp.u < U_HOLD - 0.002) return f;       // 過渡區與宇宙那邊：照主線走（放手後自動走完）
+    this.zgT = Math.min(this.zgT, this.zMax || 1);       // 使用者真的出手縮放了，才以現在的上限為準（才不會有捏了沒反應的一段）
+    if (!this.gest || (key != null ? this.gest.key !== key : this.gest.key != null || gap > GESTURE_GAP)) this.gest = { key, full: this.zgT >= this.zMax * 0.99, acc: 1 };
+    if (f < 1) {
+      if (this.gest.full) { this.gest.acc *= f; if (this.gest.acc < EXIT_ACC) this._startExit(key); return null; }       // 已在上限、又是新的一次放大：回宇宙
+      this.zgT = Math.min(this.zMax || 1, this.zgT / f); sp.holdUntil = now + 6000; return null;       // 放大到上限就停住（同一次手勢再怎麼捏都不會滑進過渡）
+    }
+    this.gest.full = false;
+    if (this.zgT > 1.0005) { const z = this.zgT / f; if (z >= 1) { this.zgT = z; return null; } const rest = f / this.zgT; this.zgT = 1; return rest; }       // 縮小：先回原大小，再接主線
+    return f;
+  }
+  _startExit(key) { const sp = this.sp, now = performance.now(); if (this.ride) return; this.unfocus(); this.ride = { kind: 'exit', key, t0: now, u0: sp.u, to: EGG_U0, z0: this.zg, T: EXIT_T }; this.settleAt = false; this.gest = null; sp.globe.activeUntil = now + 2200; sp.globe._kick && sp.globe._kick(); }
+  // 手指按下：打斷過場；放開（touchEnd）後若停在過渡區再接著走完
+  touchStart() { if (this.ride) { this.ride = null; this.settleAt = true; } }
+  touchEnd() { if (this.sp.u > EGG_U0 + 0.001 && this.sp.u < U_HOLD - 0.002) { this.settleAt = true; this.lastZoom = Math.max(this.lastZoom, performance.now() - SETTLE_WAIT + 80); } }
+  // 太空舞台每張畫面在算 u 之前叫：過渡區不停留
+  rideStep(now) {
+    const sp = this.sp; if (this.flat || !this.parts) return;
+    if (this.ride && (sp.fl || sp.zl || sp.fc)) this.ride = null;
+    if (this.settleAt && !this.ride) {
+      if (sp.fl || sp.zl || sp.fc) this.settleAt = false;
+      else if (now - this.lastZoom > SETTLE_WAIT && !sp.dragging && !(sp.globe._wq && sp.globe._wq.left)) {
+        this.settleAt = false; const u = Math.log(sp.dist / sp.dS);
+        if (u > EGG_U0 + 0.001 && u < U_HOLD - 0.002) { const to = (this.zoomDir > 0 ? u < EGG_U0 + 0.1 : u < U_HOLD - 0.1) ? EGG_U0 : U_HOLD; this.ride = { kind: 'settle', t0: now, u0: u, to, T: 0.35 + Math.abs(to - u) * 0.8 }; }       // 看方向與位置決定哪一端
+      } else sp.globe.activeUntil = Math.max(sp.globe.activeUntil, now + 100);
+    }
+    const r = this.ride; if (!r) return;
+    const p = clamp((now - r.t0) / (r.T * 1000), 0, 1), s = p * p * (3 - 2 * p), u = r.u0 + (r.to - r.u0) * s;
+    sp.dist = sp.dS * Math.exp(u); sp.holdUntil = now + 6000; sp.globe.activeUntil = now + 400;
+    if (r.kind === 'exit') { const sH = clamp((r.u0 - U_HOLD + 0.1) / (r.u0 - EGG_U0), 0.05, 1); this.zg = Math.exp(Math.log(r.z0) * (1 - smooth(0, sH, s))); this.zgT = this.zg; }       // 先收回原大小（走到 12.5 剛好是 1：交接那一段還沒開始，之後跟宇宙邊緣同半徑），再淡接
+    if (p >= 1) this.ride = null;
+  }
+  // 一像素轉幾弧度：跟畫面上看到的大小走，但有上下限（球很小時也不會一拖就轉好幾圈）
+  _dragK() { const sp = this.sp, big = FOCUS_FILL / 2 * Math.min(sp.W, sp.H) * 1.8 * (this.phi || 0); return 1 / clamp(Math.max((this.k || 0.4) * (this.zg || 1) * BR * 3.4, big), 160, 320); }
+  _turn(ax, ay) { if (ay) this.Q.premultiply(_q1.setFromAxisAngle(_Y, ay)); if (ax) this.Q.premultiply(_q1.setFromAxisAngle(_X, ax)); this.Q.normalize(); }
+  grab(dx, dy) {
+    if (!this.grabbing()) return false;
+    const k = this._dragK(); this._turn(dy * k, dx * k);       // 往右拖＝整組往右轉；往上拖＝往上翻
+    this.sp.holdUntil = performance.now() + 6000; return true;
+  }
+  // 放手（space.js 的 _flick 先問這裡）：用最後 0.12 秒的手速當慣性；手指停住才放開就不甩。回傳 true＝歸彩蛋
+  fling(d) {
+    if (!this.grabbing()) return false;
+    const h = d && d.hist, now = performance.now(); let vx = 0, vy = 0;
+    if (h && h.length >= 2) { const a = h[0], b = h[h.length - 1], T = b[0] - a[0]; if (T >= 8 && now - b[0] <= 70) { vx = (b[1] - a[1]) / T * 1000; vy = (b[2] - a[2]) / T * 1000; const v = Math.hypot(vx, vy); if (v > 3200) { vx *= 3200 / v; vy *= 3200 / v; } } }
+    const k = this._dragK(); this.wy = vx * k; this.wx = vy * k; if (Math.abs(vx) > 40) this.dir = Math.sign(vx);       // 之後回到自轉，沿用放手時的方向
+    this.sp.globe.activeUntil = now + 400; return true;
+  }
+  // 點到畫面上的 (x, y)（畫布座標）是哪一隻貓：沒有就是 null（毛線球或空白）。淡掉讓路的東西不算
+  pick(x, y) {
+    const P = this.parts; if (!P) return null;
+    const ray = this._ray || (this._ray = new THREE.Raycaster()); P.scene.updateMatrixWorld(true); P.cam.updateMatrixWorld(true);
+    ray.setFromCamera(_v2.set(x / this.sp.W * 2 - 1, 1 - y / this.sp.H * 2), P.cam);
+    let best = null, bd = Infinity;
+    for (const k of ['yarn', 'orange', 'mid', 'right']) {
+      const o = k === 'yarn' ? P.yarn : P.cats[k].pose;
+      o.traverse((m) => { if (m.isSkinnedMesh) m.boundingSphere = null; });
+      const hit = ray.intersectObject(o, true)[0]; if (hit && hit.distance < bd) { bd = hit.distance; best = k; }
+    }
+    return best === 'yarn' ? null : best;
+  }
+  // 輕觸（沒有拖動）：點到貓＝拉近那隻；點毛線球或空白＝回到整組。回傳 true＝這一下歸彩蛋
+  tap(x, y) {
+    if (!this.tappable()) return false;
+    const k = this.pick(x, y); if (k) { if (k !== this.fk) this.focusCat(k); else if (!this.sp._cardIsOpen()) { this.sp.cardForCat(true); this._focusChanged(); } } else if (this.fk) this.unfocus();       // 再點同一隻：名牌收掉的話再叫出來
+    return true;
+  }
+  focusCat(k) { if (!this.parts || !this.parts.cats[k]) return; this.fk = k; this.fzT = 1; if (this.phi < 0.001) { this.lnR = Math.log(this.parts.cats[k].r); this.lnRV = 0; this.fz = 1; this.fzV = 0; } this._turnToSee(k); this.sp.cardForCat(true); this._focusChanged(); }
+  // 拉近的那隻貓現在被擋住超過三分之一：跟著拉近的同一段緩動，把視角轉到牠的外側（從球心往牠看出去的方向）。沒被擋到就不轉
+  _turnToSee(k) {
+    const P = this.parts; if (this._hidden(k, this.turnTo || this.Q) <= HIDDEN_MAX) return;
+    const from = this.turnTo || this.Q, d = P.cats[k].c.clone().normalize().applyQuaternion(from), base = new THREE.Quaternion();
+    if (d.z < -0.999) base.setFromAxisAngle(_Y, Math.PI); else base.setFromUnitVectors(d, _Z); base.multiply(from);
+    // 正外側如果還是被別隻貓擋住，往旁邊偏一點找看得到的角度
+    let best = null, bh = 9; for (const [ax, deg] of [[_X, 0], [_Y, 35], [_Y, -35], [_X, 35], [_X, -35]]) { const q = new THREE.Quaternion().setFromAxisAngle(ax, deg * DEG).multiply(base), h = this._hidden(k, q); if (h < bh) { bh = h; best = q; } if (h <= HIDDEN_MAX) break; }
+    if (!this.turnTo) { this.turnV.set(this.wx, this.wy, 0); this.wx = 0; this.wy = 0; }       // 原本在轉的速度接過去（不跳）
+    this.turnTo = best;
+  }
+  // 從角度 q 看第 k 隻貓，牠被別的東西擋住幾成（把牠單獨畫一次、再畫一次「別人先擋在前面」的，比兩次畫出來的面積）
+  _hidden(k, q) {
+    const P = this.parts, r = this.sp.globe.renderer, N = 128;
+    if (!this._rt) { this._rt = new THREE.WebGLRenderTarget(N, N); this._rt.isXRRenderTarget = true; this._rt.texture.colorSpace = r.outputColorSpace; this._ort = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 40); this._ort.position.set(0, 0, 20); this._px = new Uint8Array(N * N * 4); }
+    const root = P.root, q0 = root.quaternion.clone(), p0 = root.position.clone(), c = P.cats[k].c, R = P.cats[k].r, cam = this._ort;
+    cam.left = cam.bottom = -R; cam.right = cam.top = R; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    root.quaternion.copy(q); root.position.copy(c).applyQuaternion(q).negate();
+    const groups = { yarn: P.yarn, orange: P.cats.orange.orbit, mid: P.cats.mid.orbit, right: P.cats.right.orbit }, mats = { yarn: P.ym, orange: P.cats.orange.mats, mid: P.cats.mid.mats, right: P.cats.right.mats };
+    const was = {}; for (const g in groups) was[g] = groups[g].visible; const old = r.getRenderTarget(), ac = r.autoClear;
+    const only = (set) => { for (const g in groups) groups[g].visible = set(g); };
+    const count = () => { r.readRenderTargetPixels(this._rt, 0, 0, N, N, this._px); let n = 0; for (let i = 3; i < this._px.length; i += 4) if (this._px[i] > 127) n++; return n; };
+    let all = 0, seen = 0;
+    try {
+      r.setRenderTarget(this._rt); r.autoClear = false;
+      only((g) => g === k); r.clear(); r.render(P.scene, cam); all = count();
+      r.clear(); only((g) => g !== k); for (const g in mats) if (g !== k) for (const m of mats[g]) m.colorWrite = false; r.render(P.scene, cam); only((g) => g === k); r.render(P.scene, cam); seen = count();
+    } finally {
+      for (const g in mats) for (const m of mats[g]) m.colorWrite = true; for (const g in groups) groups[g].visible = was[g];
+      r.setRenderTarget(old); r.autoClear = ac; root.quaternion.copy(q0); root.position.copy(p0); root.updateMatrixWorld(true);
+    }
+    return all ? 1 - seen / all : 0;
+  }
+  unfocus() { if (!this.fk) return; this.fk = null; this.fzT = 1; this.sp.cardForCat(false); this._focusChanged(); }
+  _focusChanged() { const sp = this.sp; sp._cardFill(); sp.holdUntil = performance.now() + 6000; sp.globe.activeUntil = performance.now() + 1200; sp.globe._kick && sp.globe._kick(); }
+  // 雙指／滾輪（space.js 的 zoomBy 先問這裡；f > 1 是縮小）：拉近時只調那隻貓的大小，縮小超過一點就退回整組。主線的距離不動
+  zoomFocus(f) {
+    const now = performance.now();
+    if (!this.fk) return now - this.zoomOutAt < 400 && (this.zoomOutAt = now, true);       // 剛退回整組的那一串手勢不要接著把宇宙也縮掉
+    const z = this.fzT / f; if (z < FOCUS_ZOOM[0]) { this.zoomOutAt = now; this.unfocus(); return true; }
+    this.fzT = Math.min(z, FOCUS_ZOOM[1]); this.sp.holdUntil = now + 6000; this.sp.globe.activeUntil = now + 800; return true;
+  }
+  // 立體版每張畫面：角度、拉近、鏡頭（整組時球心在 (sx, sy)、球半徑 rpx 像素；拉近時那隻貓在畫面中間）、小動作與漂浮
+  _pose3d(u, uS, fd, sx, sy, rpx, dt) {
+    const sp = this.sp, P = this.parts, W = sp.W, H = sp.H, cam = P.cam, now = performance.now(), step = Math.min(dt, 0.1);
+    // 小動作的進度 uM：跟著 uS，再緩一次（速度也連續）
+    if (this.uM == null) this.uM = uS; else this.uM += clamp((uS - this.uM) * (1 - Math.exp(-step / MOTION_TAU)), -MOTION_CAP * step, MOTION_CAP * step);
+    if (Math.abs(uS - this.uM) > 0.002) sp.globe.activeUntil = now + 200;
+    // 拉近／退回：飛行、別的近看開始、退到宇宙那邊時自動回整組
+    if (this.fk && (sp.fl || sp.zl || sp.fc || u <= EGG_U0)) this.unfocus();
+    const fk = this.fk, to = fk ? 1 : 0, c = fk ? P.cats[fk].c : null;
+    [this.phi, this.phiV] = spring(this.phi, this.phiV, to, FOCUS_W, step);
+    for (const a of ['x', 'y', 'z']) [this.pivot[a], this.pivotV[a]] = spring(this.pivot[a], this.pivotV[a], fk ? c[a] : 0, FOCUS_W, step);
+    if (fk) [this.lnR, this.lnRV] = spring(this.lnR, this.lnRV, Math.log(P.cats[fk].r), FOCUS_W, step);
+    [this.fz, this.fzV] = spring(this.fz, this.fzV, this.fzT, FOCUS_W * 1.6, step);
+    if (Math.abs(this.phi - to) > 0.001 || Math.abs(this.fz - this.fzT) > 0.002) sp.globe.activeUntil = now + 200;
+    const phi = clamp(this.phi, 0, 1);
+    // 轉動：放手的慣性 → 緩緩併入自轉（同一個方向，固定繞畫面的上方軸）；手指按住或正在縮放時收掉（縮放優先，縮放途中不自轉）
+    if (this._lu != null && Math.abs(u - this._lu) > 1e-5) this.zoomT = now; this._lu = u;
+    if (this.turnTo && sp.dragging) { this.wx = this.turnV.x; this.wy = this.turnV.y; this.turnTo = null; }       // 手一拖就交給使用者（之後擋到就擋到，不干預）
+    if (this.uFix == null && this.turnTo) {
+      // 轉到看得到牠的方向：跟拉近同一個彈簧（同樣約 0.7 秒到位、速度連續）
+      const n = Math.max(1, Math.ceil(step * 120)), h = step / n;
+      for (let i = 0; i < n; i++) {
+        _qa.copy(this.Q).invert().premultiply(this.turnTo); if (_qa.w < 0) _qa.set(-_qa.x, -_qa.y, -_qa.z, -_qa.w);
+        const sn = Math.hypot(_qa.x, _qa.y, _qa.z), ang = 2 * Math.atan2(sn, _qa.w); _v5.set(_qa.x, _qa.y, _qa.z).multiplyScalar(sn > 1e-9 ? ang / sn : 0);
+        this.turnV.addScaledVector(_v5, FOCUS_W * FOCUS_W * h).addScaledVector(this.turnV, -2 * FOCUS_W * h);
+        const w = this.turnV.length(); if (w > 1e-9) this.Q.premultiply(_qb.setFromAxisAngle(_v6.copy(this.turnV).divideScalar(w), w * h)).normalize();
+        if (ang < 0.002 && w < 0.02) { this.turnTo = null; this.turnV.set(0, 0, 0); break; }
+      }
+      this.t3 += step; sp.globe.activeUntil = now + 200;
+    } else if (this.uFix == null) {
+      if (sp.dragging || sp.zl || sp.fl || now - this.zoomT < 250) { const f = Math.exp(-step / HOLD_TAU); this.wy *= f; this.wx *= f; }
+      else {
+        const tgt = this.noAuto ? 0 : this.dir * AUTO_W * Math.max(smooth(12.4, 12.8, uS), phi), fast = this.wy * this.dir > 0 && Math.abs(this.wy) > Math.abs(tgt);
+        this.wy = tgt + (this.wy - tgt) * Math.exp(-step * (fast ? FLING_DECAY : 1 / AUTO_TAU)); this.wx *= Math.exp(-step * FLING_DECAY);
+        if (Math.abs(this.wy) > AUTO_W * 2 || Math.abs(this.wx) > AUTO_W) sp.globe.activeUntil = now + 200;       // 甩出去的那一段全速畫；慢慢自轉照平常（不一直全速）
+      }
+      this._turn(this.wx * step, this.wy * step); this.t3 += step;       // t3：漂浮與毛線球自轉的時鐘
+    }
+    // 整組繞著支點轉（支點在球心＝看整組；在某隻貓身上＝繞著牠看）
+    P.root.quaternion.copy(this.Q); P.root.position.copy(this.pivot).applyQuaternion(this.Q).negate();
+    // 鏡頭：球的輪廓半徑（像素）＝F × tan(asin(1／D3))；拉近時換成那隻貓的外接球佔短邊 65%，兩者之間照比例（對數）過去
+    const F0 = rpx * Math.sqrt(D3 * D3 - 1);
+    let F = F0, ax = sx, ay = sy;
+    if (phi > 0) {
+      const R = Math.exp(this.lnR), tr = FOCUS_FILL / 2 * Math.min(W, H) * this.fz, F1 = tr * Math.sqrt(D3 * D3 - R * R) / R, fr = this._free();
+      // 畫面中間；電腦上說明卡開著時往右讓一點。讓多少只看「拉近的原本大小」（不看雙指調過的大小，調大小時貓不左右移）；退回整組途中不再改
+      const tr0 = FOCUS_FILL / 2 * Math.min(W, H);
+      if (fk || this.fx == null) { const want = clamp(W / 2, Math.min(fr.l + tr0, fr.r - tr0), Math.max(fr.l + tr0, fr.r - tr0));
+        if (this.fx == null) { this.fx = want; this.fxV = 0; } else [this.fx, this.fxV] = spring(this.fx, this.fxV, want, FOCUS_W, step);       // 卡片換大小時（小名牌 ↔ 大卡）讓位的量也緩緩變，不可以跳
+        if (Math.abs(this.fx - want) > 0.3) sp.globe.activeUntil = now + 200; }
+      F = Math.exp(Math.log(F0) + (Math.log(F1) - Math.log(F0)) * phi); ax = sx + (this.fx - sx) * phi; ay = sy + (H / 2 - sy) * phi;
+    }
+    if (phi < 0.001 && !fk) this.fx = null;
+    cam.fov = 2 * Math.atan(H / 2 / F) / DEG; cam.aspect = W / H; cam.setViewOffset(W, H, W / 2 - ax, H / 2 - ay, W, H); cam.updateProjectionMatrix();
+    this.anchorX = ax; this.anchorY = ay;
+    // 擺動作：參數是進度 uA、漂浮權重 w、時鐘 t、撥球相位的時間部分 psiT
+    const uA = this.uFix != null ? this.uFix : this.uM, w = this.uFix != null ? 0 : smooth(12.3, 12.8, uA);
+    if (this.uFix == null) { const busy = now - this.zoomT < 250 || sp.zl || sp.fl || Math.abs(uS - this.uM) > 0.002; this.pawRate += ((busy ? 0 : 1) - this.pawRate) * (1 - Math.exp(-step / 0.3)); this.psiT += step * TAU / PAW_T * this.pawRate; }       // 撥球：縮放中時間那部分緩緩停下（由進度接手），停手後緩緩接著走——兩個加起來，永遠連續
+    this._animate(uA, w, this.t3, this.psiT);
+    const C = P.cats;
+    // 淡入：球先亮、貓晚一點。到 1 之後改回不透明（才有正確的深度）
+    // 半透明只在交接的淡入淡出（fd）時出現；到 1 就改回不透明。別的任何時候（拉近、被擋住…）都不可以讓東西變透明
+    const op = (list, a) => { for (const mm of list) { const t2 = a < 0.999; if (mm.transparent !== t2) { mm.transparent = t2; mm.needsUpdate = true; } mm.opacity = t2 ? a : 1; } };
+    const a = this.alpha = solidFade(fOf(Math.max(uS, 0))); op(P.ym, a.ball); P.yarn.visible = a.ball > 0.003; for (const k in C) { op(C[k].mats, a.cats); C[k].orbit.visible = a.cats > 0.003; }
+  }
+  // 整組在「進度 uA、漂浮權重 w、時鐘 t、撥球時間相位 psiT」時的姿勢（只跟這四個數有關：測試可以叫出任何時刻來量有沒有穿插）
+  _animate(uA, w, t, psiT) {
+    const P = this.parts;
+    // 小動作（跟縮放進度走）＋漂浮（失重：一直在漂，振幅小、三隻週期不同）。都繞著球心或繞前腳那一點，球不移位、前腳不離開球
+    const s = uA - 12.05, env = smooth(12.05, 12.4, uA);
+    const sw = (T) => env * Math.sin(TAU * s / T);
+    const m = this.motion = { orange: AMP.orange * DEG * sw(PER.orange), mid: AMP.mid * DEG * sw(PER.mid), right: AMP.right * DEG * sw(PER.right), yarn: 0, psi: 0 };
+    const psi = m.psi = TAU * s / PER.orange + psiT;
+    const C = P.cats;
+    C.orange.orbit.quaternion.setFromAxisAngle(P.pawAxis, m.orange); C.mid.orbit.quaternion.setFromAxisAngle(_Y, m.mid); C.right.orbit.quaternion.setFromAxisAngle(_Z, m.right);
+    // 橘貓：以前腳那一點為支點上下擺（身體大約 ±0.05 個球半徑）、繞著手臂方向輕晃
+    { const f = C.orange.float, q = f.quaternion.setFromAxisAngle(P.rock, w * (0.05 / P.arm) * Math.sin(t * TAU / 6.2)).multiply(_q1.setFromAxisAngle(P.armDir, w * 2.2 * DEG * Math.sin(t * TAU / 4.7 + 1)));
+      f.position.copy(P.paw).sub(_v3.copy(P.paw).applyQuaternion(q)); }
+    // 兩隻黑貓：沿著「牠到球心」的方向飄（±0.05）、繞自己的中心輕晃（±2.5 度）
+    for (const [k, T, T2, ph, axis] of [['mid', 5.4, 4.3, 2.1, _Z], ['right', 7.1, 5.1, 4.2, _X]]) {
+      const cc = C[k], f = cc.float, q = f.quaternion.setFromAxisAngle(axis, w * 2.5 * DEG * Math.sin(t * TAU / T2 + ph));
+      f.position.copy(cc.c).sub(_v3.copy(cc.c).applyQuaternion(q)).addScaledVector(_v3.copy(cc.c).normalize(), w * 0.05 * Math.sin(t * TAU / T + ph));
+    }
+    this._bones(env, t, psi);
+    // 腳掌尖一直貼著球：骨頭擺好後量腳掌尖在哪，沿「到球心」的方向把整隻貓微調回原本的距離；毛線球照腳掌尖在球面上走的位移滾（所以手往哪推、球面就往哪走）
+    { const tip = _v5, soft = this._pawAt(tip), dir = _v8.copy(tip).normalize(), fix = P.soft0 - soft;
+      C.orange.float.position.addScaledVector(_v7.copy(dir).applyQuaternion(_qc.copy(C.orange.orbit.quaternion).invert()), fix); tip.addScaledVector(dir, fix);
+      const p0 = _v6.copy(P.tip0).normalize(), d = tip.sub(P.tip0); d.addScaledVector(p0, -d.dot(p0)); const ang = d.length() / P.tip0.length();
+      P.yarn.quaternion.setFromAxisAngle(p0, t * TAU / 45);       // 球自己慢慢轉：繞「穿過腳掌那一點」的軸，接觸點不受影響
+      if (ang > 1e-6) { const axis = _v7.copy(p0).cross(d.normalize()).normalize(); P.yarn.quaternion.premultiply(_qc.setFromAxisAngle(axis, ang)); m.yarn = ang * (axis.dot(P.pawAxis) >= 0 ? 1 : -1); }
+      // 腳掌停在外層那些線的上面：這個角度下腳掌底下的線有多高，不夠就把整隻貓沿同一個方向再抬一點（線從腳掌穿出來＝穿模）
+      P.root.updateMatrixWorld(true); const iq = _qc.copy(P.yarn.quaternion).invert(); let lift = -9;
+      for (const [mesh, i] of P.pad) { const q = P.root.worldToLocal(vertexAt(mesh, i, _v4)), r = q.length(), n = mapAt(P.lines, q.applyQuaternion(iq)) + PAW_CLEAR - r; if (n > lift) lift = n; }
+      const up = P.pad.length ? 0.5 * (lift + Math.sqrt(lift * lift + 0.000025)) : 0;       // 只往外抬（接近 0 時圓滑過去）
+      C.orange.float.position.addScaledVector(_v7.copy(dir).applyQuaternion(_qc.copy(C.orange.orbit.quaternion).invert()), up); }
+  }
+  // 腳掌跟毛線球最外層的線最近差多少（球半徑＝1；負的＝線從腳掌穿出來了）。測試用
+  pawClear() {
+    const P = this.parts; if (!P || !P.pad.length) return 0; P.root.updateMatrixWorld(true); const iq = _qc.copy(P.yarn.quaternion).invert(); let mn = 9;
+    for (const [mesh, i] of P.pad) { const q = P.root.worldToLocal(vertexAt(mesh, i, _v4)), r = q.length(); mn = Math.min(mn, r - mapAt(P.lines, q.applyQuaternion(iq))); }
+    return mn;
+  }
+  // 腳掌尖現在在哪（整組自己的座標）寫進 tip；回傳腳掌到球心的「柔和最小距離」（哪個頂點最近換來換去時也連續）
+  _pawAt(tip) {
+    const P = this.parts; P.root.updateMatrixWorld(true); let mn = Infinity; const d = [];
+    tip.set(0, 0, 0);
+    for (const [mesh, i] of P.track) { const v = P.root.worldToLocal(vertexAt(mesh, i, _v4)); tip.add(v); const r = v.length(); d.push(r); if (r < mn) mn = r; }
+    tip.multiplyScalar(1 / P.track.length); let sum = 0; for (const r of d) sum += Math.exp(-120 * (r - mn));
+    return mn - Math.log(sum) / 120;
+  }
+  // 三隻貓自己的動作（規格：工作表 11「第二輪第 4 項」）。沒有骨架的模型就什麼都不做
+  _bones(env, t, psi) {
+    const R = this.parts.rigs, S = (T, ph = 0) => Math.sin(t * TAU / T + ph), a = env;
+    if (R.orange) { const g = R.orange;       // 橘貓：撥球的手跟球同一個相位（手腕慢四分之一拍）、其他腳與尾巴慢慢晃、眼睛跟著球
+      bend(g, 'legF1_up', ['side', a * 7 * Math.sin(psi)]); bend(g, 'legF1_low', ['side', a * 9 * Math.sin(psi - Math.PI / 2)]);
+      for (const [leg, amp, T, ph] of [['legF2', 4.5, 3.9, 0.8], ['legB1', 5, 4.6, 2.2], ['legB2', 4, 5.0, 4.0]]) { bend(g, leg + '_up', ['side', a * amp * S(T, ph)]); bend(g, leg + '_low', ['side', a * amp * 0.8 * S(T, ph - Math.PI / 2)]); }
+      for (let i = 1; i <= 3; i++) bend(g, 'tail' + i, ['up', a * 6 * S(4.1, -0.7 * i)]);
+      bend(g, 'head', ['side', a * 3 * Math.sin(psi)]);
+    }
+    if (R.mid) { const g = R.mid;       // 中間黑貓：點頭加一點歪頭、四條腿像在水裡慢慢走（對角同相位）、尾巴波浪
+      bend(g, 'head', ['side', a * 7 * S(3.2)], ['fwd', a * 2.5 * S(4.37, 1.3)]);
+      const back = g.pairA || 'legB2', other = back === 'legB1' ? 'legB2' : 'legB1';
+      for (const [leg, ph] of [['legF1', 0], [back, 0], ['legF2', Math.PI], [other, Math.PI]]) { bend(g, leg + '_up', ['side', a * 9 * S(2.6, ph)]); bend(g, leg + '_low', ['side', a * 7 * S(2.6, ph - Math.PI / 2)]); }
+      for (let i = 1; i <= 3; i++) bend(g, 'tail' + i, ['side', a * 6 * S(3.7, -0.7 * i)], ['up', a * 3.5 * S(3.7, 1.6 - 0.7 * i)]);
+    }
+    if (R.right) { const g = R.right;       // 右邊黑貓：舌頭一陣一陣地舔（快舔幾下→停一拍）、尾巴與四肢像在水裡划
+      const burst = smooth(0, 0.55, S(2.8)); bend(g, 'tongue', ['side', a * 22 * burst * S(0.46)]);
+      for (let i = 1; i <= 3; i++) bend(g, 'tail' + i, ['up', a * 6 * S(4.4, -0.7 * i)]);
+      for (const [leg, ph] of [['legF1', 0], ['legF2', Math.PI], ['legB1', Math.PI / 2], ['legB2', Math.PI * 1.5]]) { bend(g, leg + '_up', ['side', a * 6 * S(3.0, ph)]); bend(g, leg + '_low', ['side', a * 6 * S(3.0, ph - Math.PI / 2)]); }
+      bend(g, 'head', ['side', a * 2.5 * S(7.3, 0.5)]);
+    }
+  }
+  // 主場景畫完之後再畫立體版（清掉深度：不會被宇宙層的東西擋住；用自己的鏡頭）
+  draw() {
+    if (this.flat || !this.on || !this.parts) return;
+    const r = this.sp.globe.renderer, ac = r.autoClear;
+    try { r.autoClear = false; r.clearDepth(); r.render(this.parts.scene, this.parts.cam); } finally { r.autoClear = ac; }
+  }
+  // ---------- 平面圖版（後備） ----------
+  _loadFlat() {
+    this.loading = true; const gen = ++this.gen;
     const L = new THREE.TextureLoader(), got = {}; let bad = false;
     const done = () => {
-      if (bad || !got.c || !got.a) return; this.loading = false;
+      if (bad || !got.c || !got.a) return; if (gen !== this.gen) { got.c.dispose(); got.a.dispose(); return; } this.loading = false;
       if (this.sp.released) { got.c.dispose(); got.a.dispose(); return; }
       for (const t of [got.c, got.a]) { t.colorSpace = THREE.NoColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; }
       const U = { uMap: { value: got.c }, uAlpha: { value: got.a } }; for (const k of ['uBall', 'uCats', 'uGlow', 'uPaw', 'uLift', 'uRot', 'uRoll', 'uNod', 'uTail', 'uTailA']) U[k] = { value: 0 };
@@ -6557,9 +7094,10 @@ class Egg {
       const r = this.sp.globe.renderer; try { r.initTexture(got.c); r.initTexture(got.a); this.mesh.visible = true; r.compile(this.sp.scene, this.sp.camera); } catch (_) {} this.mesh.visible = false;       // 先把貼圖與繪圖程式準備好：浮現的那一張畫面不要頓
       this.ready = true; this.sp.globe._kick && this.sp.globe._kick();
     };
-    const err = () => { if (bad) return; bad = true; this.loading = false; this.fail = true; for (const k in got) got[k].dispose(); };
-    L.load('vendor/space-egg-1k.jpg', (t) => { got.c = t; done(); }, undefined, err);
-    L.load('vendor/space-egga-1k.png', (t) => { got.a = t; done(); }, undefined, err);
+    const err = () => { if (bad || gen !== this.gen) return; bad = true; this.loading = false; this.fail = true; for (const k in got) got[k].dispose(); };
+    const pre = window.__eggFlatFail ? 'vendor/missing-' : 'vendor/';       // 測試用：模擬平面圖也載不到
+    L.load(pre + 'space-egg-1k.jpg', (t) => { got.c = t; done(); }, undefined, err);
+    L.load(pre + 'space-egga-1k.png', (t) => { got.a = t; done(); }, undefined, err);
   }
   // 彩蛋自己的進度 uS：u ≤ 12 時就是 u；過了 12 用一點時間追（最快每秒 0.8 個 u）。
   // 使用者 2026-11-29：正常速度一滑就過去，交接像跳接——所以交接、移位、小動作全部看 uS，手指再快，溶接也要花零點幾秒走完。圖還沒到之前停在 12（橘點先不淡，圖到了才開始接）。
@@ -6574,49 +7112,88 @@ class Egg {
   // 沒被按鈕與說明卡擋住的那一塊（整張圖最後要放進這裡）
   _free() {
     const sp = this.sp, W = sp.W, H = sp.H, ph = sp.compact(); let l = 10, r = W - 10, t = ph ? 54 : 30, b = H - (ph ? 62 : 46);
-    if (!ph) { r = W - 58; const c = sp.cardEl; if (c && !c.hidden && sp._cardIsOpen()) { const cr = c.getBoundingClientRect(), sr = sp.globe.canvas.getBoundingClientRect(); if (cr.width > 60) l = Math.max(l, cr.right - sr.left + 14); } }
+    if (!ph) { r = W - 58; const c = sp.cardEl; if (c && !c.hidden && sp._cardIsOpen() && (this.fk || !this.tight)) { const cr = c.getBoundingClientRect(), sr = sp.globe.canvas.getBoundingClientRect(); let cw = cr.width; const key = W + 'x' + H + ':' + (sp._csOpen || 1);       // 英文字多、卡片會自動縮小一點：沿用中文版量到的寬度
+      if (!document.documentElement.classList.contains('lang-en')) { if (!this.fk && !c.classList.contains('sp-name') && cr.width > 60) this.zhW = [key, cw]; } else if (this.zhW && this.zhW[0] === key && !this.fk) cw = this.zhW[1];
+      if (cr.width > 60) l = Math.max(l, Math.min(cr.left - sr.left, CARD_X) + cw + 14); } }
     if (r - l < W * 0.45) l = r - W * 0.45;
     return { l, r, t, b };
+  }
+  // 窄一點的畫面（平板直拿、窄視窗）：版面硬要讓出說明卡的位置，整組會被擠成一小撮（2026-12-01 總檢：820×1180、1100×900 時球半徑只剩 16 px）。
+  // 讓了會比不讓小很多（不到 TIGHT 倍）＝太擠：版面不讓它（跟手機一樣）；使用者沒自己選過開合的話，這一層的說明卡預設收成 i
+  _tight(sx, sy, EXT) {
+    const sp = this.sp, c = sp.cardEl;
+    if (sp.compact()) this.tight = false;
+    else if (c && !this.fk && !sp._csDrag) {
+      const right = Math.min(sp._ibX != null ? sp._ibX : CARD_X, CARD_X) + 264 * (sp._csOpen || 1) + 14,       // 264＝卡片寬（style.css .spcard）；不量當下寬度：名牌換回大卡時寬度是漸變的
+        fit = (l) => Math.min((sx - l) / EXT[0], (sp.W - 58 - sx) / EXT[1], (sy - 30) / EXT[2], (sp.H - 46 - sy) / EXT[3]);
+      this.tight = fit(right) < TIGHT * fit(10);
+    }
+    this._shutCard(!!this.tight && sp.focus === 'threebody');
+  }
+  _shutCard(shut) { if (shut === !!this.cardShut) return; this.cardShut = shut; const sp = this.sp; if (sp._cardSync) { sp._cs = null; sp._cardSync(true); } }
+  // 立體版的外框（左、右、上、下，單位換成跟平面圖一樣的 BR）
+  _ext3() {
+    const E = this.parts.ext, spin = E.all * 0.85;
+    return [this.sp.compact() ? Math.max(E.l, spin) + 0.1 : E.l * 0.94, Math.max(E.r, spin) + 0.1, E.up + 0.15, E.down + 0.15].map((e) => e * BR);
   }
   // 每張畫面：u、f（宇宙邊緣半徑／半個畫面寬）、宇宙邊緣那顆球的世界座標中心與半徑
   update(u, f, center, Rw, dt) {
     const sp = this.sp, g = sp.globe;
     if (u > 9.8 && !this.ready) this.load();
     const fd = this.fade || eggFade(f), uS = this.uS == null ? Math.min(u, EGG_U0) : this.uS; this.on = false;
-    if (!this.ready || fd.ball <= 0.003 || !(Rw > 0)) { if (this.mesh) this.mesh.visible = false; this.lay = null; return; }
-    const cam = sp.camera, W = sp.W, H = sp.H, U = this.mesh.material.uniforms;
+    if (!this.ready || fd.ball <= 0.003 || !(Rw > 0)) { if (this.mesh) this.mesh.visible = false; this.lay = null; this._rest(); return; }
+    const cam = sp.camera, W = sp.W, H = sp.H;
     // 宇宙邊緣在畫面上的圓心與半徑（透視下球的輪廓半徑）
     const v = Egg._v.copy(center).project(cam), sx = (v.x * 0.5 + 0.5) * W, sy = (1 - (v.y * 0.5 + 0.5)) * H;
     const dist = cam.position.distanceTo(center), foc = (H / 2) / Math.tan(cam.fov * Math.PI / 360), rLock = foc * Math.tan(Math.asin(clamp(Rw / dist, 0, 0.99)));
-    // 交接完之後：慢慢從「球對齊宇宙邊緣」移到「整張圖放進畫面」（只會越來越小，不會放大回去）
-    // 使用者 2026-11-30 驗收：縮到看見全圖時「中心有移位」——球要一直留在宇宙邊緣的圓心（照片本來就是以球為左右的正中間拍的），只縮小、不平移。
-    // 縮到多小：以球為中心，左右上下四邊都放得進沒被擋住的那一塊（電腦上說明卡開著時，橘貓尾巴尖可以伸到卡片底下一點，不然整張會太小）
-    const fr = this._free(), EXT = sp.compact() ? [462, 572, 366, 142] : [400, 572, 366, 142];
+    // 交接完之後：慢慢從「球對齊宇宙邊緣」縮到「整組放進畫面」（只會越來越小，不會放大回去）
+    // 使用者 2026-11-30 驗收：縮到看見全圖時「中心有移位」——球要一直留在宇宙邊緣的圓心，只縮小、不平移。
+    // 縮到多小：以球為中心，左右上下四邊都放得進沒被擋住的那一塊。立體版以正面構圖為準，左右再留旋轉的餘裕（轉一整圈最寬處的 85%：只有尾巴尖偶爾會出界）。
+    // 電腦上說明卡開著時，左邊橘貓的尾巴尖可以伸到卡片底下一點（不然整組會太小）
+    const EXT = this.flat ? (sp.compact() ? [462, 572, 366, 142] : [400, 572, 366, 142]) : this._ext3(); this._tight(sx, sy, EXT);
+    const fr = this._free();
     const kFit = Math.max(0.12, Math.min((sx - fr.l) / EXT[0], (fr.r - sx) / EXT[1], (sy - fr.t) / EXT[2], (fr.b - sy) / EXT[3]));
     let tl = this.lay; const tgt = { k: kFit, x: sx, y: sy };
     if (!tl) tl = this.lay = tgt; else { const a = 1 - Math.exp(-dt / 0.22); tl.k += (tgt.k - tl.k) * a; tl.x += (tgt.x - tl.x) * a; tl.y += (tgt.y - tl.y) * a; if (Math.abs(tgt.k - tl.k) > 0.0008) g.activeUntil = performance.now() + 200; }       // 說明卡開合時大小不要跳
     const wB = smooth(12.8, 13.75, uS), kLock = rLock / BR, k = Math.exp(Math.log(kLock) + (Math.log(Math.min(tl.k, kLock)) - Math.log(kLock)) * wB);
     const bx = sx, by = sy;
-    // 放進場景：一張正對鏡頭的平面，放在看得到的深度，大小換算成畫面上的像素
+    this.k = k; this.bx = bx; this.by = by; this.rLock = rLock; this.sx = sx; this.sy = sy; this.on = true; this.mesh.visible = true;
+    if (!this.flat) {
+      // 整組放大倍率 zg：上限讓毛線球半徑到短邊的 42.5%；不在站穩的範圍（飛行、過渡區）就回到 1（交接時跟宇宙邊緣同半徑）
+      this.zMax = Math.max(1, GROUP_MAX * Math.min(W, H) / (BR * k));
+      // 上限只套用在畫面上的值（zg），不改掉使用者放到的倍率（zgT）：點貓時說明卡換成小名牌、上限會暫時變小，退回整組要回到原來的大小
+      if (!this.ride) { if (u < U_HOLD - 0.02 || sp.fl || sp.zl || sp.fc) this.zgT = 1; const want = Math.min(this.zgT, this.zMax);
+        this.zg = Math.exp(Math.log(this.zg) + (Math.log(want) - Math.log(this.zg)) * (1 - Math.exp(-dt / (sp.fl || sp.zl ? 0.22 : 0.06)))); if (Math.abs(this.zg / want - 1) < 0.0005) this.zg = want; else { this.zoomT = performance.now(); g.activeUntil = performance.now() + 200; } }
+      else this.zoomT = performance.now();
+      this._pose3d(u, uS, fd, bx, by, BR * k * this.zg, dt); return;
+    }
+    // 平面圖版：一張正對鏡頭的平面，放在看得到的深度，大小換算成畫面上的像素
+    const U = this.mesh.material.uniforms;
     const cx = bx + (IW / 2 - BALL[0]) * k, cy = by + (IH / 2 - BALL[1]) * k;
     const p0 = Egg._a.set(cx / W * 2 - 1, 1 - cy / H * 2, v.z).unproject(cam), p1 = Egg._b.set((cx + 100) / W * 2 - 1, 1 - cy / H * 2, v.z).unproject(cam), wpp = p0.distanceTo(p1) / 100;
-    this.mesh.position.copy(p0); this.mesh.quaternion.copy(cam.quaternion); this.mesh.scale.set(IW * k * wpp, IH * k * wpp, 1); this.mesh.visible = true; this.on = true;
+    this.mesh.position.copy(p0); this.mesh.quaternion.copy(cam.quaternion); this.mesh.scale.set(IW * k * wpp, IH * k * wpp, 1);
     U.uBall.value = fd.ball; U.uCats.value = fd.cats; U.uGlow.value = 0.5;
     // 三個小動作：進度跟著 u（用一點時間追上，滾輪一格一格也滑順），三個各走各的週期才不像機器
     const uA = this.uFix != null ? this.uFix : uS;       // uFix：測試用，把小動作定在某個進度（畫面位置不變，方便逐張比對）
     // 使用者 2026-11-30 驗收：貓一出現就要有動作（原本等交接完才動，看起來定格了一下）。前腳、頭、尾巴、球原地轉：跟著貓浮現一起長出來；只有「球往旁邊滾」等橘點淡完才開始（交接時球要留在宇宙邊緣上）
-    const s = uA - 12.05, env = smooth(12.05, 12.4, uA), envR = smooth(12.8, 13.25, uA), TAU = Math.PI * 2;
+    const s = uA - 12.05, env = smooth(12.05, 12.4, uA), envR = smooth(12.8, 13.25, uA);
     const p1a = TAU * s / 0.52, pw = Math.sin(p1a);
     U.uPaw.value = env * 16 * pw; U.uLift.value = env * 6 * Math.cos(p1a); U.uRot.value = env * 0.1 * Math.sin(p1a - 0.55); U.uRoll.value = envR * BR * 0.1 * Math.sin(p1a - 0.55);
     U.uNod.value = env * 13 * Math.sin(TAU * s / 0.83 + 0.7);
     U.uTail.value = TAU * s / 0.41; U.uTailA.value = env * 24;
-    this.k = k; this.bx = bx; this.by = by; this.rLock = rLock; this.sx = sx; this.sy = sy;
   }
-  dispose() { if (!this.mesh) return; const m = this.mesh.material; m.uniforms.uMap.value.dispose(); m.uniforms.uAlpha.value.dispose(); m.dispose(); this.mesh.geometry.dispose(); this.mesh.parent && this.mesh.parent.remove(this.mesh); this.mesh = null; this.ready = false; this.lay = null; this.uS = null; }
+  dispose() {
+    this.gen++; this.loading = false; if (this._rt) { this._rt.dispose(); this._rt = null; }
+    if (this.mesh) {
+      if (this.parts) disposeTree(this.parts.root);
+      else { const m = this.mesh.material; m.uniforms.uMap.value.dispose(); m.uniforms.uAlpha.value.dispose(); m.dispose(); this.mesh.geometry.dispose(); this.mesh.parent && this.mesh.parent.remove(this.mesh); }
+    }
+    this.alpha = null; this.mesh = null; this.parts = null; this.flat = false; this.ready = false; this.on = false; this.lay = null; this.uS = null; this._rest();
+  }
 }
 Egg._v = new THREE.Vector3(); Egg._a = new THREE.Vector3(); Egg._b = new THREE.Vector3();
 
-return { EGG_U0, EGG_F0, eggFade, Egg };
+return { EGG_U0, EGG_F0, eggFade, preloadEgg, Egg };
 })();
 // ── cosmos.js ──
 const __m_cosmos_js = (() => {
@@ -7086,6 +7663,7 @@ const { BODIES, BODY, helio, moonEcl, moonSub, viewDist, gmstDeg } = __m_space_d
 const { MODEL_INFO, REAL_MODELS } = __m_sat_models_js;
 const { NearEarth, NEAR } = __m_near_js;
 const { Egg, eggFade } = __m_egg_js;
+const { EGG_CATS } = __m_egg3d_data_js;
 const { Galaxy, GAL, U_UNI, U_MAX, U_NEAR_MAX, U_STATIONS, Lof, camSat, sysScale, focusOfU, smooth, frameText, eqToScene, realScaleAU, LY } = __m_galaxy_js;
 const { STARS } = __m_stars_data_js;
 const { notesFor, hiFor } = __m_space_notes_js;
@@ -7273,16 +7851,17 @@ class Space {
       if (!dg || e.pointerId !== dg.id) return; const moved = dg.moved; dg = null; this._csDrag = false; const m = this._cm;
       if (!moved) this._cardOpenSet(!this._cardIsOpen());
       else if (m && this._cs < m.smin + 0.3) this._cardOpenSet(false);       // 縮得夠小：放手就收成 i 小方塊
-      else { this._csOpen = this._cs; try { localStorage.setItem('wp.spcard.s', String(Math.round(this._cs * 1000) / 1000)); } catch (_) {} this._cardOpenSet(true); }
+      else { if (this._cardForce == null) { this._csOpen = this._cs; try { localStorage.setItem('wp.spcard.s', String(Math.round(this._cs * 1000) / 1000)); } catch (_) {} } else this._csForce = this._cs; this._cardOpenSet(true); }       // 貓的名牌：大小只在這次拉近有效，不改掉一般說明卡的大小
     };
     hd.addEventListener('pointerup', up); hd.addEventListener('pointercancel', up);
     let o = null, os = null; try { o = localStorage.getItem('wp.spcard'); os = parseFloat(localStorage.getItem('wp.spcard.s')); } catch (_) {}
     this._cardOpen = o === '1' ? true : o === '0' ? false : null;       // 使用者上次選的（打開／收成小方塊）；沒選過：電腦預設打開、手機預設收起來（觀賞優先）
     this._csOpen = os > 0.2 && os < 2 ? os : 1; this._cs = null;       // 打開時的大小（1＝原本大小）；_cs 是現在畫面上的大小
-    const x = this.exitEl = document.createElement('button'); x.className = 'sp-exit'; x.type = 'button'; x.textContent = LL('‹ 回地球', '‹ Earth'); x.addEventListener('click', (e) => { e.stopPropagation(); this.exit(); }); st.appendChild(x);
+    const x = this.exitEl = document.createElement('button'); x.className = 'sp-exit'; x.type = 'button'; x.textContent = LL('‹ 回地球', '‹ Earth'); x.addEventListener('click', (e) => { e.stopPropagation(); if (this.egg && this.egg.fk) this.egg.unfocus(); else this.exit(); }); st.appendChild(x);       // 彩蛋裡拉近看某隻貓時：第一下先回到整組
     const tn = this.tripEl = document.createElement('div'); tn.className = 'sp-trip-name'; st.appendChild(tn);       // 自動飛行經過每一站時，在上方輕輕顯示那一站的名字
     const n = this.noteEl = document.createElement('div'); n.className = 'spnote'; n.textContent = tr('距離與大小經過調整，方便觀看'); st.appendChild(n);
     onLang(() => this._langSync());
+    window.addEventListener('scroll', () => { if (this.active && this._cardForce != null) this._cardSync(true); }, { passive: true });       // 拉近看貓時捲動頁面：名牌跟著留在看得到的地方
   }
   // 中英切換：太空舞台上所有的字原地換一種語言（名字、回地球、比例尺、途經站名、說明卡）；鏡頭與縮放都不動
   _langSync() {
@@ -7303,7 +7882,8 @@ class Space {
     else if (f === 'local') h = H3('仙女座與本星系群', 'Andromeda and the Local Group', '', false) + '<p class="sp-b">' + LL('銀河系、仙女座星系、三角座星系，加上幾十個小星系，用重力綁成「本星系群」，直徑約 1,000 萬光年。仙女座正朝我們靠近，大約 40 億年後會跟銀河系合在一起。', 'The Milky Way, the Andromeda Galaxy, the Triangulum Galaxy and dozens of small galaxies are bound by gravity into the Local Group, about 10 million light-years across. Andromeda is heading our way and will merge with the Milky Way in about 4 billion years.') + '</p><p class="sp-f">' + LL('畫面寬度大約 1,200 萬光年。位置大概對，星系的樣子是示意。', 'The view is about 12 million light-years wide. Positions are roughly right; the look of each galaxy is illustrative.') + '</p>';
     else if (f === 'nearby') h = H3('鄰近的星系', 'Nearby Galaxies', '', false) + '<p class="sp-b">' + LL('再拉遠，每一個光點都是一個星系。它們聚成一團一團的星系團，中間隔著空洞。左右那條空空的帶子，是被我們自己銀河的盤面擋住、看不到的方向。', 'Pull back farther and every dot of light is a galaxy. They gather into clusters, with empty voids in between. The empty band running left to right is the direction hidden from us by the disk of our own Milky Way.') + '</p><p class="sp-f">' + LL('畫面寬度大約 3 億光年。依觀測資料畫的示意圖。', 'The view is about 300 million light-years wide. An illustration based on observations.') + '</p>';
     else if (f === 'web') h = H3('宇宙網', 'Cosmic Web', '', false) + '<p class="sp-b">' + LL('在這個尺度，星系排成長長的絲和牆，交會的地方是巨大的星系團，絲與絲之間是幾乎什麼都沒有的空洞，整體像一張立體的網。', 'At this scale, galaxies line up in long threads and walls. Giant galaxy clusters sit where they cross, and between the threads are voids with almost nothing in them. Together they look like a three-dimensional web.') + '</p><p class="sp-f">' + LL('畫面寬度大約 40 億光年。依大尺度結構的樣子畫的示意圖，不是真實的每一個星系。', 'The view is about 4 billion light-years wide. An illustration of what large-scale structure looks like, not every real galaxy.') + '</p>';
-    else if (f === 'threebody') h = H3('三體', 'Three-Body', '彩蛋', false) + '<p class="sp-b">' + LL('宇宙的外面，是三隻貓在玩一顆毛線球。三個天體用重力互相拉扯時，運動沒有通用的公式可以解，起點差一點點，後來就完全不同——這就是物理學有名的難題「三體問題」。', 'Outside the universe, three cats are playing with a ball of yarn. When three bodies pull on one another with gravity, no general formula can solve their motion, and the tiniest difference at the start leads somewhere completely different. That is the famous three-body problem of physics.') + '</p><p class="sp-f">' + LL('這一層是彩蛋，不是天文資料。', 'This layer is an Easter egg, not astronomy.') + '</p>';
+    else if (f === 'threebody' && this.egg && this.egg.fk) h = '<h3>' + tr(EGG_CATS[this.egg.fk].name) + '</h3>';       // 彩蛋裡拉近看某隻貓：只放名字（使用者 2026-11-30；文字在 egg3d-data.js／en-data.js）
+    else if (f === 'threebody') h = H3('三體', 'Three-Body', '', false) + '<p class="sp-b">' + LL('宇宙的外面，是三隻貓在玩一顆毛線球。三個天體用重力互相拉扯時，運動沒有通用的公式可以解，起點差一點點，後來就完全不同——這就是物理學有名的難題「三體問題」。', 'Outside the universe, three cats are playing with a ball of yarn. When three bodies pull on one another with gravity, no general formula can solve their motion, and the tiniest difference at the start leads somewhere completely different. That is the famous three-body problem of physics.') + '</p>';
     else if (f === 'universe') h = H3('可觀測宇宙', 'Observable Universe', '', false) + '<p class="sp-b">' + LL('我們在正中間，最外面那一層是宇宙微波背景——宇宙大約 38 萬歲時發出的光，現在才到我們這裡。可觀測的範圍半徑約 465 億光年，裡面大約有 2 兆個星系。', 'We are at the very center. The outermost layer is the cosmic microwave background: light released when the universe was about 380,000 years old, only now reaching us. The observable universe reaches about 46.5 billion light-years in every direction and holds roughly 2 trillion galaxies.') + '</p><p class="sp-f">' + LL('宇宙年齡 138 億年，但空間一直在膨脹，所以範圍比 138 億光年大得多。我們在正中間，只是因為「看得到的範圍」本來就以觀察者為中心。示意圖。', 'The universe is 13.8 billion years old, but space keeps expanding, so the range is far larger than 13.8 billion light-years. We are at the center only because “what can be seen” is always centered on the observer. An illustration.') + '</p>';
     else if (f === 'stars' && this.starPick && this.gx && this.gx.built) h = this._starCard(this.starPick, false);
     else if (f === 'stars') h = H3('鄰近的恆星', 'Nearby Stars', '', false) + '<p class="sp-b">' + LL('太陽在正中間，周圍是離我們最近的 200 顆左右的恆星，位置是真實的。光從最近的那一顆走到我們這裡要 4 年多。', 'The Sun is at the very center, surrounded by about 200 of the stars closest to us, at their true positions. Light from the nearest one takes more than 4 years to get here.') + '</p><p class="sp-f">' + LL('星表：HYG（CC BY-SA 4.0）', 'Star catalog: HYG (CC BY-SA 4.0)') + '</p>';
@@ -7315,13 +7895,20 @@ class Space {
   // ---------- 說明卡（圓角方框；可以收成「太陽系」按鈕旁邊的小圖示，想看再點開） ----------
   // 每個項目的「介紹文字」鍵：行星、衛星、各站、恆星、星系都對得到 space-notes.js（找不到就只顯示原本的短說明）
   _cardKey(f) {
+    if (f === 'threebody' && this.egg && this.egg.fk) return 'egg-' + this.egg.fk;
     if (this.fc) return this.fc.key;
     if (this.cosPick && this.cosmos && this.cosmos.built && ['neighbors', 'local', 'nearby', 'web', 'universe'].includes(f)) return 'c-' + this.cosPick.id;
     if (f === 'stars' && this.starPick && this.gx && this.gx.built) return this.starPick.sun ? 'sun' : 'star:' + STARS[this.starPick.i][1];
     return f;
   }
-  _cardIsOpen() { return this._cardOpen == null ? !this.compact() : this._cardOpen; }
-  _cardOpenSet(on) { this._cardOpen = !!on; try { localStorage.setItem('wp.spcard', on ? '1' : '0'); } catch (_) {} this._cs = null; this._cardSync(true); }
+  _cardIsOpen() { return this._cardForce != null ? this._cardForce : this._cardOpen == null ? !this.compact() && !(this.egg && this.egg.cardShut) : this._cardOpen; }
+  // _cardForce：彩蛋裡拉近看某隻貓時名牌一定自己展開（使用者 2026-11-30：手機預設收成 i，被當成「名牌跳不出來」）。這段期間收起／打開只算這一次，不改使用者對一般說明卡的偏好
+  _cardOpenSet(on) {
+    if (this._cardForce != null) this._cardForce = !!on; else { this._cardOpen = !!on; try { localStorage.setItem('wp.spcard', on ? '1' : '0'); } catch (_) {} }
+    this._cs = null; this._cardSync(true);
+  }
+  // 彩蛋叫：on＝拉近某隻貓（展開名牌）；off＝回到整組（回到拉近之前的開合）
+  cardForCat(on) { this._cardForce = on ? true : null; this._csForce = 1; this._cs = null; }
   // 卡片最高多高、「i」小方塊的位置（貼在「太陽系」按鈕右邊）。resize() 很常被呼叫：大小沒變就不重量
   _cardSync(force) {
     const c = this.cardEl, ib = this.infoBtn; if (!c || !ib) return; const st = this.globe.stage, W = st.clientWidth, H = st.clientHeight;
@@ -7336,9 +7923,12 @@ class Space {
   _cardLay() {
     const c = this.cardEl, ib = this.infoBtn, hd = this.gripEl; if (!c || !hd) return; const st = this.globe.stage, W = st.clientWidth, H = st.clientHeight;
     const w0 = c.offsetWidth, h0 = c.offsetHeight; if (!w0 || !h0) return; const cl = c.offsetLeft, cb = c.offsetTop + h0, B = 24, smin = B / w0;
-    const ix = this._ibX != null ? this._ibX : cl, iy = (this._ibY != null ? this._ibY : cb - B) + B, dx = ix - cl, dy = iy - cb;
+    let ix = this._ibX != null ? this._ibX : cl, iy = (this._ibY != null ? this._ibY : cb - B) + B;
+    // 貓的名牌一定要看得到：手機橫放時舞台比螢幕高，固定在舞台底部的卡會整張落在螢幕外——名牌打開時往上挪進看得到的範圍
+    if (c.classList.contains('sp-name') && this._cardIsOpen()) iy = Math.max(h0 + 8, Math.min(iy, innerHeight - st.getBoundingClientRect().top - 10));
+    const dx = ix - cl, dy = iy - cb;
     const smax = Math.max(0.7, Math.min(1.6, (W - ix - 22) / w0, (iy - (this.compact() ? 50 : 150)) / h0));
-    if (this._cs == null || !this._csDrag) this._cs = this._cardIsOpen() ? clamp(this._csOpen, smin + 0.34, smax) : smin;
+    if (this._cs == null || !this._csDrag) this._cs = this._cardIsOpen() ? clamp(this._cardForce != null ? this._csForce : this._csOpen, smin + 0.34, smax) : smin;
     this._cm = { w0, h0, smin, smax, dx, dy, cl, cb, B }; const s = this._cs = clamp(this._cs, smin, smax), p = this._cardPose(s); this._ck = p.k; this._ckc = p.kc; this._cis = p.is;
     for (const el of [c, ib, hd]) el.classList.toggle('drag', !!this._csDrag);
     c.style.transform = 'translate(' + p.tx.toFixed(1) + 'px,' + p.ty.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
@@ -7363,9 +7953,13 @@ class Space {
     const esc = (t) => String(t).replace(/[&<>]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
     if (notes.length) { const m = document.createElement('div'); m.className = 'sp-hi'; m.innerHTML = notes.map((p) => '<p>' + esc(tr(p)) + '</p>').join(''); const f = R.querySelector('.sp-f'); if (f) R.insertBefore(m, f); else R.appendChild(m); }       // 一兩句亮點，排在數字後面、★ 小知識／來源前面
     const h3 = R.querySelector('h3'), name = h3 ? [...h3.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim() : '';
+    // 貓的小名牌：只有名字、置中。大卡 ↔ 小名牌換大小時，框的寬高用一小段動畫過去（不可以啪一下）
+    const card = this.cardEl, named = String(key).startsWith('egg-'), morph = (named || card.classList.contains('sp-name')) && this.active && (this._ck || 0) > 0.5 && card.animate, w0 = morph ? card.offsetWidth : 0, h0 = morph ? card.offsetHeight : 0;
+    card.classList.toggle('sp-name', named);
     sc.replaceChildren(R); sc.scrollTop = 0; if (this.infoBtn) this.infoBtn.title = name ? LL('看「' + name + '」的說明', 'About ' + name) : LL('看說明', 'Show info');
     if (sc.animate && this.active) { try { sc.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' }); } catch (_) {} }
     this._cardSync(true); sc.classList.toggle('more', sc.scrollHeight > sc.clientHeight + 4);       // 內容比卡片高：底部淡出，提示可以往下滑
+    if (morph) { const w1 = card.offsetWidth, h1 = card.offsetHeight; if (w1 !== w0 || h1 !== h0) { try { card.animate([{ width: w0 + 'px', height: h0 + 'px' }, { width: w1 + 'px', height: h1 + 'px' }], { duration: 260, easing: 'cubic-bezier(.3,.8,.3,1)' }); } catch (_) {} setTimeout(() => { if (this.active) this._cardSync(true); }, 290); } }
   }
   // ---------- 進出舞台 ----------
   // 舞台 B 的鏡頭要怎麼擺，才會跟舞台 A 現在看到的地球一樣：太陽照過來的方向一樣、北方大致朝同一邊
@@ -7921,6 +8515,7 @@ class Space {
     if (this.viaNear) { const t = this.mix || (this.fl && this.fl.st1.matchA) ? this._sdOf(g.Rpx) : this._sdOf(this.rpxMin || 12); if (this.mix && this.mix.dir > 0) this.starD = t; else this.starD += (t - this.starD) * Math.min(1, dt * 1.6); }       // 借來的星星：交接時在地球畫面的位置，之後慢慢移到平常的位置（之後走原本的路回地球畫面才接得上）
     this._curPose = P; this.tgt.copy(P.tgt); this.q0.copy(P.q); this.vo = P.vo; this.fd = P.fd;
     // ---- 往外延伸到銀河系：u = 從全景再往外捏了幾個 e 倍。u ≤ 0（或延伸壞掉）時一切照舊 ----
+    if (this.egg && this.egg.rideStep) this.egg.rideStep(now);       // 彩蛋的過渡區不停留（egg.js）
     let u = (this.gxFail || !this.dS) ? 0 : Math.max(0, Math.log(this.dist / this.dS)); if (this.gxFail && this.dist > this.dS * 4) this.dist = this.dS * 4;
     if (u > 0.25 && !this.gx) { try { this.gx = new Galaxy(this); this.gx.build(); } catch (e) { this.gxFail = true; try { this.gx && this.gx.release(); } catch (_) {} this.gx = null; u = 0; if (this.dist > this.dS * 4) this.dist = this.dS * 4; console.warn('銀河系延伸建立失敗，退回只到太陽系全景', e); } }
     if (u > 0 && this.gx && !this.gx.built) { try { this.gx.build(); } catch (e) { this.gxFail = true; this.gx = null; u = 0; } }
@@ -8024,6 +8619,7 @@ class Space {
     if (this._realPend && this._realPend.length && !this.fl && !this.dragging && !this.mix) { const [k, obj] = this._realPend.shift(); try { this.near.setReal(k, obj, REAL_MODELS[k] && REAL_MODELS[k].std); if (this.focus === k) this._cardFill(); } catch (e) { console.warn('真實模型換不上，繼續用簡化版', e); } }
     this._mixApply(this.mixA);
     if (this.mixA < 1) this._mixRender(cam); else g.renderer.render(this.scene, cam);
+    if (this.egg && this.egg.on) this.egg.draw();       // 彩蛋立體版畫在最上面（自己的鏡頭與燈）
   }
   // 近地層的交接（地球還很大的時候換手）：這裡的地球、月亮、大氣用自己的不透明度 a（0→1 進來、1→0 回去）
   _mixApply(a) {
@@ -8075,9 +8671,14 @@ class Space {
     return best;
   }
   // ---------- 手勢 ----------
+  // 兩指捏合進行中的編號（沒有兩指就是 null）：彩蛋用它分辨「同一次手勢」
+  pinchKey() { return this._pts && this._pts.size >= 2 ? this._pinchSeq : null; }
+  // iPhone 的瀏覽器同一次兩指捏合會送兩種事件（指標事件＋gesturechange），兩邊都縮＝捏一次縮兩次。使用者 2026-12-01 決定只修彩蛋這一層：彩蛋接手期間忽略 gesturechange（globe.js 問這裡）
+  eggPinch() { return this.active && !!this.egg && this.egg.on && !this.egg.flat && this.u > U_UNI && this.pinchKey() != null; }
   // 縮放一步：f > 1 拉遠、f < 1 拉近；(x, y) 是手勢在螢幕上的位置。地球畫面那邊的雙指與滾輪，在太空舞台啟用時也是呼叫這裡。
   zoomBy(f, x, y) {
     if (!this.active) return; const now = performance.now(); this.holdUntil = now + 6000; this.globe.activeUntil = now + 1200; this.globe._kick && this.globe._kick();
+    if (this.egg) { const rest = this.egg.zoom(f); if (rest === null) return; f = rest; }       // 彩蛋那一層：放大整組／拉近的貓是支線（主線不動）；回宇宙要明確的一步（egg.js）
     if (this.fc) return this._fcZoom(f);                        // 正在近看遠方的東西：縮放走支線，主線的 dist 不動
     if (this.fl) { const f0 = this.fl; this.anchor = f0.st1.anchor; this.nearOK = f0.st1.nearOK; this.one = !!f0.st1.one; this.qUser = this.q0.clone(); this.fl = null; }       // 飛到一半被手勢打斷：從現在的樣子接手
     if (this.zl && this.zl.trip) this._tripEnd(); this.zl = null; this.leaving = false;
@@ -8108,6 +8709,7 @@ class Space {
   }
   // 拖曳轉動一步（dx、dy 是螢幕像素）。手指拖曳與放手後的慣性都用這一個
   _rot(dx, dy) {
+    if (this.egg && this.egg.grab(dx, dy)) return;       // 彩蛋站穩之後拖曳＝繞著毛線球轉整組（egg.js）；u ≤ 12.6 照舊
     // 拖 1 像素、表面走 1 像素：用四元數繞螢幕的 X、Y 軸轉（不鎖南北極）。看全景時用固定的手感
     // 近看：拖 1 像素、星球表面走 1 像素；拉遠後改成「拖過半個畫面大約轉 90 度」。兩者用同一條式子隨距離連續變化，
     // 不會在「快到全景」那一段突然變得很靈敏（以前那裡一碰就轉一大圈，看起來像跳了一下）
@@ -8130,21 +8732,24 @@ class Space {
   }
   // 甩一下放手：順著慣性繼續轉、慢慢停下（跟地球畫面一樣的手感）；手指停住再放開就不甩
   _flick(d) {
-    const h = d && d.hist, now = performance.now(); this.spin = null; if (!h || h.length < 2) return;
+    const h = d && d.hist, now = performance.now(); this.spin = null; if (this.egg && this.egg.fling(d)) return; if (!h || h.length < 2) return;       // 彩蛋自己管放手後的慣性（要跟它的自轉接起來）
     const a = h[0], b = h[h.length - 1], dt = b[0] - a[0]; if (dt < 8 || now - b[0] > 70) return;
     let vx = (b[1] - a[1]) / dt * 1000, vy = (b[2] - a[2]) / dt * 1000; const sp = Math.hypot(vx, vy); if (sp < 260) return;
     if (sp > 3200) { vx *= 3200 / sp; vy *= 3200 / sp; } this.spin = { vx, vy }; this.globe.activeUntil = now + 400;
   }
   _bindEvents() {
     const g = this.globe, c = g.canvas, pts = new Map(); let drag = null, pinch = null, lastTap = 0;
+    this._pts = pts;
+    g.stage.addEventListener('gesturestart', (e) => { if (this.active) e.preventDefault(); }, { passive: false });       // 太空舞台裡（按鈕、卡片上也一樣）兩指不要放大整頁（iPhone）
     const stop = (e) => { e.stopImmediatePropagation(); };
     const mine = (e) => pts.has(e.pointerId);
     c.addEventListener('pointerdown', (e) => {
       if (!(pts.size || (this.active && !(g._touches && g._touches.size)))) return;      // 這個手勢是誰開始的就歸誰管到放手為止（中途換舞台也一樣）
       stop(e); g._kick && g._kick();
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { c.setPointerCapture(e.pointerId); } catch (_) {}
+      if (this.egg) this.egg.touchStart();
       if (pts.size === 1) { this.spin = null; drag = { x: e.clientX, y: e.clientY, moved: 0 }; if (this.active) { this.dragging = true; c.classList.add('dragging'); } }
-      else if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) }; if (drag) { drag.moved = 99; drag.pinched = true; } }       // 這次手勢是雙指縮放：放開一指後剩下那指不拿來轉（兩指很少同時離開，不然每次縮放完都會被帶著轉一下）
+      else if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) }; this._pinchSeq = (this._pinchSeq || 0) + 1; if (drag) { drag.moved = 99; drag.pinched = true; } }       // 這次手勢是雙指縮放：放開一指後剩下那指不拿來轉（兩指很少同時離開，不然每次縮放完都會被帶著轉一下）
     }, true);
     c.addEventListener('pointermove', (e) => {
       if (!mine(e)) return; stop(e); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -8162,11 +8767,12 @@ class Space {
     const up = (e) => {
       if (!mine(e)) return; stop(e); const wasDrag = drag; pts.delete(e.pointerId);
       if (pts.size === 1) pinch = null;
-      if (pts.size === 0) { pinch = null; this.dragging = false; c.classList.remove('dragging'); drag = null;
+      if (pts.size === 0) { pinch = null; this.dragging = false; c.classList.remove('dragging'); drag = null; if (this.egg) this.egg.touchEnd();
         if (this.active && wasDrag && !wasDrag.pinched && wasDrag.moved >= 8) this._flick(wasDrag);
         if (this.active && wasDrag && wasDrag.moved < 8 && e.type === 'pointerup') {
           const cr = c.getBoundingClientRect(), nk = this.near && this.u < 0.1 ? this.near.pick(e.clientX - cr.left, e.clientY - cr.top) : null; if (nk) { if (nk !== this.focus) this.goto(nk); return; }
           if (this.fc) return;                                  // 正在近看：點一下不做事（不會把正在看的那顆選掉）
+          if (this.egg && this.egg.tap(e.clientX - cr.left, e.clientY - cr.top)) return;       // 彩蛋：點某隻貓拉近看牠，點毛線球或空白回整組
           { const fk = this._farPick(e.clientX - cr.left, e.clientY - cr.top); if (fk) { this._farGo(fk); return; } }       // 點到航海家 1 號或恆星的名字（或再點一次已經選起來的那顆有名字的恆星）：飛過去近看
           const id = this.pickBody(e.clientX, e.clientY), now = performance.now();
           if (id) { if (id === 'earth' && this.focus === 'earth' && now - lastTap < 450) this.exit(); else if (id !== this.focus) this.goto(id); lastTap = now; }
@@ -8918,10 +9524,10 @@ class Globe {
       this._wheel(e);
     }, { passive: false });
     // Mac 觸控板「捏合」（Safari／WebKit 的手勢事件）：每一步看「這次比上次放大多少」，跟雙指一樣走 zoomStep
-    let gScale = 1;
-    c.addEventListener('gesturestart', (e) => { e.preventDefault(); gScale = 1; wake(); });
-    c.addEventListener('gesturechange', (e) => { e.preventDefault(); wake(); const f = e.scale / gScale; gScale = e.scale; if (f > 0 && isFinite(f)) this.zoomStep(f, e.clientX, e.clientY); });
-    c.addEventListener('gestureend', (e) => e.preventDefault());
+    let gScale = 1, gSkip = false;       // gSkip：這一整段手勢事件不用（彩蛋那一層、兩指的指標事件已經在縮了），放開一指後事件還在送也不用
+    c.addEventListener('gesturestart', (e) => { e.preventDefault(); gScale = 1; gSkip = false; wake(); });
+    c.addEventListener('gesturechange', (e) => { e.preventDefault(); wake(); const f = e.scale / gScale; gScale = e.scale; if (this.space.eggPinch && this.space.eggPinch()) gSkip = true; if (gSkip) return; if (f > 0 && isFinite(f)) this.zoomStep(f, e.clientX, e.clientY); });       // 彩蛋那一層、兩指的指標事件已經在縮了：不重複（其他層照舊）
+    c.addEventListener('gestureend', (e) => { e.preventDefault(); gSkip = false; });
   }
 
   resize() {
@@ -9510,7 +10116,7 @@ function eventsHTML(list, o = {}) {
   shown.forEach((e, i) => {
     const p = localParts(e.ts, off), key = p.y + ' 年 ' + p.mo + ' 月'; if (key !== mon) { mon = key; h += `<div class="as-sec">${key}</div>`; }
     const star = '★'.repeat(e.stars) + '<span class="as-dim">' + '★'.repeat(3 - e.stars) + '</span>', tag = e.vis === 'no' ? '<em class="as-tag no">這裡看不到</em>' : e.vis === 'maybe' ? '<em class="as-tag">不確定</em>' : '';
-    h += `<div class="as-ev${e.vis === 'no' ? ' no' : ''}${e.ts < now ? ' past' : ''}" data-i="${i}"><time>${mdw(e.ts, off)}</time><div><b>${esc(e.title)}</b>${tag}<small>${esc(e.note)}</small></div><span class="as-star">${star}</span></div>`;
+    h += `<div class="as-ev${e.vis === 'no' ? ' no' : ''}${e.ts < now ? ' past' : ''}" data-i="${i}" data-ts="${e.ts}"><time>${mdw(e.ts, off)}</time><div><b>${esc(e.title)}</b>${tag}<small>${esc(e.note)}</small></div><span class="as-star">${star}</span></div>`;
   });
   return h + (o.lat != null ? spotsHTML(o.lat, o.lon) : '');
 }
@@ -9558,6 +10164,36 @@ function scoreCmd(cmd, q) {
   return best;
 }
 
+// ── 面板總搜尋（2026-11-30，工作表 10） ──
+// 比對前先整理：英文不分大小寫、「臺」和「台」當同一個字
+const sNorm = (s) => String(s == null ? '' : s).toLowerCase().replace(/臺/g, '台');
+
+// 一筆資料和查詢的符合程度。e.names 名字（中英文）、e.alias 別名、e.body 內文（只比「包含」，而且查詢夠長 long 才比）。
+// q 要先用 sNorm 整理過。回傳 { s: 3 完全一樣／2 開頭一樣／1 包含／0 不符, exact: 名字（不含別名）完全一樣 }
+function scoreEntry(e, q, long) {
+  let s = 0, exact = false;
+  for (const n of e.names || []) { const v = scoreWord(sNorm(n), q); if (v > s) s = v; if (v === 3) exact = true; }
+  if (s < 3 && e.alias) for (const n of e.alias) { const v = scoreWord(sNorm(n), q); if (v > s) s = v; }
+  if (!s && long && e.body && q && sNorm(e.body).includes(q)) s = 1;
+  return { s, exact };
+}
+
+// 每一種最多 n 筆；名字完全一樣的一定留下；留下來的順序跟給進來的一樣
+function capKind(list, n = 6) {
+  const used = new Map(), keep = new Set();
+  for (const wantExact of [true, false]) for (const r of list) {
+    if (!!r.exact !== wantExact) continue;
+    const c = used.get(r.kind) || 0;
+    if (c < n) { used.set(r.kind, c + 1); keep.add(r); }
+  }
+  return list.filter((r) => keep.has(r));
+}
+
+// 名字完全一樣的浮到最上面，其餘順序不變
+function floatExact(list) {
+  return list.filter((r) => r.exact).concat(list.filter((r) => !r.exact));
+}
+
 // 依分數排序；同分時最近用過的在前，再依清單原本的順序
 function matchCommands(cmds, query, recent = []) {
   const q = String(query || '').trim().toLowerCase();
@@ -9599,7 +10235,7 @@ function nextGroup(results, idx, back) {
   let last = results.length - 1; while (last > 0 && k(last - 1) === k(results.length - 1)) last--; return last;
 }
 
-return { scoreWord, scoreCmd, matchCommands, matchSpoken, pushRecent, nextGroup };
+return { scoreWord, scoreCmd, sNorm, scoreEntry, capKind, floatExact, matchCommands, matchSpoken, pushRecent, nextGroup };
 })();
 // ── scantext.js ──
 const __m_scantext_js = (() => {
@@ -10366,7 +11002,9 @@ const { STARS } = __m_stars_data_js;
 const { skyTonight, skyAt, skyHm, tzOf, bodyAltAz, altAz, dirName, planetMag, moonInfo, localParts, BRIGHT_STARS, riseSet, deviceAim } = __m_sky_js;
 const { almEvents, nextNotable, checkEclipses } = __m_almanac_js;
 const { skySVG, tonightHTML, eventsHTML, launchHTML, launchCd, padZh, SPOTS } = __m_astro_view_js;
-const { matchCommands, matchSpoken, scoreCmd, pushRecent, nextGroup } = __m_palette_js;
+const { matchCommands, matchSpoken, scoreCmd, pushRecent, nextGroup, scoreWord, sNorm, scoreEntry, capKind, floatExact } = __m_palette_js;
+const { COUNTRY_EN, WORD_EN, STAR_EN } = __m_en_data_js;
+const { preloadEgg } = __m_egg_js;
 const { parseBrokerText, joinParts } = __m_scantext_js;
 const { PANELS, PANEL_CODE, PANEL_NAME, BP_COLS, COLS, COL_DEFAULT, SCENES, SCENE_IDS, defaultLayout, sanitizeLayout, visiblePanels, hiddenPanels, layoutDiff, normJoin, rowsOf, ROW_MAX, ROW_BPS } = __m_layout_js;
 const $ = (id) => document.getElementById(id);
@@ -10546,7 +11184,44 @@ if (QS.has('lon')) { globe.viewLon = +QS.get('lon'); globe.viewLat = +(QS.get('l
 if (QS.has('zoom')) { globe.zoom = +QS.get('zoom'); globe.resize(); }
 const ICON_PAUSE = '<svg viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg>';
 const ICON_PLAY = '<svg viewBox="0 0 16 16"><path class="solid" d="M5 3l8 5-8 5z"/></svg>';
-new ResizeObserver(() => { const st = $('stage'), w = st.clientWidth, t = st.classList.contains('tiny'); st.classList.toggle('compact', w < 760); st.classList.toggle('tiny', w < 500); if (t !== (w < 500)) globe.resize(); }).observe($('stage'));
+new ResizeObserver(() => { const st = $('stage'), w = st.clientWidth, t = st.classList.contains('tiny'); st.classList.toggle('compact', w < 760); st.classList.toggle('tiny', w < 500); if (t !== (w < 500)) globe.resize(); stageFit(); }).observe($('stage'));
+// 舞台放不下時讓一讓（iPad、矮視窗）：搜尋框縮窄、圖例收起來、工具列排成兩三欄。放得下的畫面完全不動。
+function stageFit() {
+  const st = $('stage'), q = $('search'), hb = st.querySelector('.hud-br'), tr = st.querySelector('.hud-tr'), sr = st.getBoundingClientRect(); if (!sr.width || !hb) return;
+  const phone = $('grid').classList.contains('m-phone'), has = (c) => st.classList.contains(c);
+  if (has('space-on')) { stageFit.stale = true; if (has('sp-compact')) return; }       // 手機型的太空舞台把這些都收起來了：量不到，回地球再量
+  const box = (el) => { if (!el || !el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') return null; const r = el.getBoundingClientRect(); return { l: r.left - sr.left, r: r.right - sr.left, t: r.top - sr.top, b: r.bottom - sr.top }; };
+  const floorOf = (l, r, els) => els.reduce((m, el) => { const b = box(el); return b && b.l < r && b.r > l ? Math.max(m, b.b) : m; }, 0);       // 這一段左右範圍上方，最低的東西到哪裡
+  // 搜尋框：寬的舞台上情境切換列置中、搜尋框靠右，舞台不到約 860 寬時兩個會疊到
+  st.classList.remove('sq-fit');
+  if (!phone && !has('compact') && !document.body.classList.contains('pal-touch')) {
+    const s = box($('scenes')), room = s ? st.clientWidth - (parseFloat(getComputedStyle(q).right) || 0) - s.r - 10 : Infinity;
+    if (room < (matchMedia('(max-height: 520px)').matches ? 150 : 230)) { st.style.setProperty('--sq-w', Math.max(130, Math.floor(room)) + 'px'); st.classList.add('sq-fit'); }
+  }
+  // 圖例：舞台太矮時整排會頂到時鐘、情境切換列，最上面的「地外空間」甚至跑出畫面（太空舞台裡本來就只剩那一顆，不用量）
+  if (!has('space-on')) {
+    st.classList.remove('legend-tight');
+    const l = !phone && !has('insp-on') && !document.body.classList.contains('flag-standby') ? box($('legend')) : null;
+    if (l && (l.t < floorOf(l.l, l.r, [st.querySelector('.hud-tl'), $('scenes'), q]) - 8 || matchMedia('(max-height: 700px)').matches)) st.classList.add('legend-tight');
+  }
+  // 工具列：往上長到搜尋框、情境切換列、中英切換時，排成兩三欄
+  hb.classList.remove('wrap'); hb.style.gridTemplateRows = ''; if (tr) tr.style.right = '';
+  const t = phone ? null : box(hb); if (!t) return;
+  const above = [q, $('scenes'), $('btn-lang')], n = [...hb.children].filter((el) => el.getClientRects().length).length;
+  if (t.t >= floorOf(t.l, t.r, above) + 4) return;
+  let rows = n, cols = 1;
+  for (let i = 0; i < 3; i++) { const floor = floorOf(t.r - (cols * 34 - 6), t.r, above); rows = Math.max(2, Math.min(n, Math.floor((t.b - floor - 4 + 6) / 34))); cols = Math.ceil(n / rows); }
+  rows = Math.ceil(n / cols);       // 各欄平均分，不要只剩一顆孤零零在第二欄
+  if (rows < n) { hb.style.gridTemplateRows = `repeat(${rows}, auto)`; hb.classList.add('wrap'); if (tr) tr.style.right = Math.max(64, Math.round(st.clientWidth - t.r + cols * 34 + 8)) + 'px'; }
+}
+// 情境、中央內容、舞台寬窄一變就重量；進太空時完全不量（不跟交棒搶那一張畫面），在太空裡改過大小的話回地球後補量
+{ let key = '', inSpace = false; const st = $('stage'), look = () => {
+    if (st.classList.contains('space-on')) { inSpace = true; return; }
+    const k = ['compact', 'tiny', 'sp-compact', 'insp-on'].map((c) => (st.classList.contains(c) ? 1 : 0)).join('') + document.body.className.replace(/\b(palette|pal-touch|resizing)\b/g, '');
+    if (k !== key || (inSpace && stageFit.stale)) { const wait = inSpace ? 400 : 0; key = k; stageFit.stale = false; setTimeout(() => requestAnimationFrame(stageFit), wait); }
+    inSpace = false; };
+  const mo = new MutationObserver(look); mo.observe(st, { attributes: true, attributeFilter: ['class'] }); mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('resize', () => requestAnimationFrame(stageFit)); setTimeout(stageFit, 1500); }
 $('btn-rotate').innerHTML = ICON_PAUSE;
 $('btn-rotate').onclick = () => { globe.setAuto(!globe.auto); $('btn-rotate').innerHTML = globe.auto ? ICON_PAUSE : ICON_PLAY; };
 $('btn-home').onclick = () => globe.goHome();
@@ -12298,10 +12973,235 @@ async function routeOnly(cs) {
   airportLabels = [globe.addLabel('airport', r.origin.lat, r.origin.lon, { text: r.origin.iata || '', pri: 94, r: 1.006 }), globe.addLabel('airport', r.destination.lat, r.destination.lon, { text: r.destination.iata || '', pri: 94, r: 1.006 })];
   flyPlace(r.origin.lat, r.origin.lon, 1.6);
 }
+// ───────────────────────── 搜尋：面板上的所有東西（工作表 10） ─────────────────────────
+// 全部在本機比對、不連網：把面板上已經有的資料整理成一張對照表，打字時只比對這張表。資料還沒載入的那一類就沒有東西。
+// 每一筆：{ kind 小標, names 名字（中英文）, alias 別名, body 內文, title, sub, run, globe 要看得到地球, … }
+const onGlobe = (fn) => () => { if (stageMode === 'insp') setStageMode('globe'); fn(); };       // 地球類的目標：中央如果是靈感大圖，先換回地球
+// 朋友版：使用者在設定裡關掉的區塊、這個版本沒有的區塊，不可以出現在結果裡（沒顯示的分頁不算沒有）
+function panelGone(id) {
+  const p = $(id); if (!p) return true;
+  if (!isStandalone()) return false;
+  const tab = p.classList.contains('tabbed') && !p.classList.contains('tab-on');
+  if (tab) p.classList.add('tab-on');
+  const gone = getComputedStyle(p).display === 'none';
+  if (tab) p.classList.remove('tab-on');
+  return gone;
+}
+// 清單裡的某一筆在視窗裡面（早報、天象、持股新聞）：等它畫出來，把視窗裡的清單捲過去、閃兩下
+function flashIn(boxId, find) {
+  const t0 = performance.now();
+  const iv = setInterval(() => {
+    const box = $(boxId), el = box && find(box);
+    if (!el) { if (performance.now() - t0 > 2500) clearInterval(iv); return; }
+    clearInterval(iv);
+    const sc = [box, box.parentElement].find((x) => x && x.scrollHeight > x.clientHeight + 4) || box;       // 只捲視窗裡的清單，不捲整頁
+    sc.scrollTop += el.getBoundingClientRect().top - sc.getBoundingClientRect().top - sc.clientHeight / 3;
+    el.classList.remove('q-hit'); void el.offsetWidth; el.classList.add('q-hit');
+  }, 90);
+}
+function rowGuide(find, panel) { guideTo(() => find() || $(panel), $(panel)); }
+
+// 太空：「地外空間」列表上的每一樣（內容固定，只組一次）
+let spaceIdx = null;
+function spaceEntries() {
+  if (spaceIdx) return spaceIdx;
+  const out = [], en = (zh) => WORD_EN[zh] || '';
+  const put = (key, names, title, sub, o = {}) => out.push({ kind: '太空', key, cmdId: 'space:' + key.replace('astro:', 'astro-'), names: names.filter(Boolean), title, sub, globe: !key.startsWith('astro:'),
+    run: key.startsWith('astro:') ? () => spGo(key) : onGlobe(() => spGo(key)), ...o });
+  put('system', ['太陽系全景', '太陽系', en('太陽系全景'), 'Solar System'], '太陽系全景', '飛過去看');
+  const more = { sun: ['太陽'], moon: ['月球'] };
+  for (const b of SPACE_BODIES) put(b.id, [b.name, b.en, ...(more[b.id] || [])], b.name, '飛過去看');
+  const model = { iss: ['ISS', 'International Space Station', '太空站'], css: ['天宮', 'Tiangong'], hubble: ['哈伯', 'Hubble'], starlink: ['星鏈', 'Starlink'], gps: ['GPS'] };
+  for (const [k, n] of SP_MODELS) put(k, [n, en(n), ...(model[k] || [])], n, '飛過去近看模型');
+  const far = { voyager: ['航海家', '旅行者', 'Voyager'] };
+  for (const [k, n] of SP_FAR) put(k, [n, en(n), ...(far[k] || [])], n, k === 'voyager' ? '飛過去近看' : '飛過去看');
+  for (const [key, zh] of SP_SUB.stars || []) { const e = key.slice(5); put(key, [zh, STAR_EN[e] && STAR_EN[e].name, e], zh, '鄰近恆星・飛過去近看'); }
+  const cosEn = new Map([...LOCAL_GROUP, ...NEARBY, ...WEB_MARKS].map((e) => [e[0], e[2]]));
+  for (const k in SP_SUB) if (k !== 'stars') for (const [key, zh] of SP_SUB[k]) { const id = key.slice(2), ci = farCosInfo(id); put(key, [zh, cosEn.get(id)], zh, (ci ? ci.back : '更遠的地方') + '・飛過去近看'); }
+  for (const [k, n] of [['astro:tonight', '今晚的天空'], ['astro:events', '近期天象'], ['astro:launch', '火箭發射']]) put(k, [n, en(n), ...(k === 'astro:events' ? ['天象日曆'] : [])], n, k === 'astro:launch' ? '打開發射時程' : '打開天文視窗');
+  // 指令列裡指到同一個地方的指令：它的別名也算在這一筆上（之後那個指令就不重複列出來）
+  for (const e of out) for (const c of COMMANDS) if (c.id === e.cmdId && c.name !== '回地球') e.alias = (e.alias || []).concat(c.alias || [], c.name.replace(/^看：/, ''));
+  return (spaceIdx = out);
+}
+
+// 衛星分類、圖示說明的圖層
+const SAT_CATS = [[1, '星鏈衛星', 'Starlink'], [2, '導航衛星', 'Navigation'], [3, '氣象衛星', 'Weather'], [0, '其他衛星', 'Other satellites'], [4, '太空站衛星', 'Space stations']];
+const LAYER_MORE = { flights: ['飛機', '班機'], ships: ['船', '貨船'], pla: ['共機', '共艦'], war: ['戰爭', '戰區', '戰事'], cii: ['指數', '排行'], aurora: ['aurora'], cables: ['海纜', '電纜'], launch: ['發射場'],
+  city: ['我的位置'], news: ['新聞地點'], quake: ['最近的地震'], iss: ['國際太空站'], sun: ['直射點'] };
+const GO_NAME = { city: '城市', news: '新聞', quake: '地震', iss: '太空站', sun: '太陽直射點' };
+const layerOn = (k) => !!document.querySelector(`#legend [data-layer="${k}"]`)?.classList.contains('on');
+function goToast(k) { const name = goTarget(k); toast(name ? '地球轉到' + name : '現在沒有這類資料可以看'); }
+function layerRun(k) {
+  if (k in GO_NAME) return onGlobe(() => goToast(k));
+  if (k === 'cii') return () => openCii();
+  const btn = () => document.querySelector(`#legend [data-layer="${k}"]`);
+  if (k === 'pla' || k === 'aurora') return onGlobe(() => { if (!layerOn(k)) btn()?.click(); goToast(k); });       // 跟「圖示說明」那一列一樣：轉過去看（圖層關著就先打開）
+  return onGlobe(() => { btn()?.click(); toast((layerOn(k) ? '顯示：' : '隱藏：') + LAYER_NAME[k]); });
+}
+function layerEntries() {
+  const out = [];
+  for (const k of ['flights', 'ships', 'pla', 'war', 'cii', 'aurora', 'cables', 'launch', 'city', 'news', 'quake', 'iss', 'sun']) {
+    const go = k in GO_NAME;
+    if (!document.querySelector(`#legend [data-${go ? 'go' : 'layer'}="${k}"]`)) continue;
+    const name = go ? GO_NAME[k] : LAYER_NAME[k];
+    const sub = go || k === 'pla' || k === 'aurora' ? '圖示說明・地球轉過去看' : k === 'cii' ? '圖示說明・看最新排行' : () => `圖層・目前${layerOn(k) ? '開著，點一下隱藏' : '關著，點一下顯示'}`;
+    out.push({ kind: '圖層', layer: k, names: [name], alias: ['圖層', ...(LAYER_MORE[k] || [])], title: name, sub, globe: k !== 'cii', run: layerRun(k) });
+  }
+  return out;
+}
+
+// 有資料的那些：資料換了（時間戳不一樣）或搜尋框重新點進去才重組
+let dataIdx = null, dataSig = '';
+function searchData() {
+  const sig = ['quakes', 'conflicts', 'cii', 'launches', 'cal', 'pla', 'film', 'topics', 'mv', 'insp', 'weather', 'brief', 'why'].map((k) => S[k]?.ts || 0).join() + '|' + newsTs + '|' + cfgRev + '|' + (astroCache ? astroCache.at : 0) + '|' + (almCache ? almCache.key : '');
+  if (dataIdx && sig === dataSig) return dataIdx;
+  dataSig = sig;
+  const A = [], B = [], now = astroNow(), off = astroOff();
+  const part = (fn) => { try { fn(); } catch (e) { console.warn('搜尋：某一類資料整理不了，略過', e && e.message); } };
+  const enOf = new Map(COUNTRIES.map((c, i) => [c[0], COUNTRY_EN[i]]));
+  const md = (ms) => { const p = localParts(ms, off); return { t: `${p.mo}/${p.d}`, hm: `${pad(p.h)}:${pad(p.mi)}`, keys: [`${p.mo}/${p.d}`, `${p.mo}月${p.d}日`, `${p.mo} 月 ${p.d} 日`] }; };
+
+  part(() => { for (const [cls, name, en] of SAT_CATS) A.push({ kind: '衛星', names: [name, en], alias: ['衛星', SAT_NAMES_UI[cls]], title: name, sub: '衛星分類・拉遠看它們分布在哪', globe: true, run: onGlobe(() => spHighlight(cls)) }); });
+  // 天象：今晚天空裡看的東西、天象日曆
+  part(() => {
+    const T = astroCache && astroCache.T; if (!T) return;
+    const row = (find) => () => { openAstro('tonight'); flashIn('as-body', (b) => b.querySelector(`[data-find="${CSS.escape(find)}"]`)); };
+    A.push({ kind: '天象', names: ['月亮', 'Moon'], alias: ['月球', '月相'], title: '月亮', sub: '今晚的天空・' + T.moon.name, run: row('moon') });
+    for (const p of T.planets) A.push({ kind: '天象', names: [p.name, WORD_EN[p.name] || p.id], title: p.name, sub: '今晚的天空・' + (p.visible ? '今晚看得到' : '今晚看不到'), run: row(p.id) });
+    for (const x of T.stars) A.push({ kind: '天象', names: [x.name, x.en], title: x.name, sub: `今晚的天空・在${x.dir}方`, run: row(x.en) });
+  });
+  part(() => {
+    const list = almCache && almCache.list; if (!list) return;
+    for (const e of list) {
+      if (e.ts < now - 3 * 3600000) continue;
+      const d = md(e.ts);
+      A.push({ kind: '天象', names: [e.title, ...d.keys], alias: ['天象'], title: e.title, sub: `天象日曆・${d.t}${e.vis === 'no' ? '（這裡看不到）' : ''}`, run: () => {
+        if (e.stars < 2) astroOpts.minor = true; if (e.vis === 'no') astroOpts.hidden = true;
+        openAstro('events'); flashIn('as-body', (b) => b.querySelector(`.as-ev[data-ts="${e.ts}"]`));
+      } });
+    }
+  });
+  // 火箭發射
+  part(() => {
+    for (const x of S.launches?.data?.items || []) {
+      if (!x.net || x.net * 1000 < now - 24 * 3600000) continue;
+      const z = padZh(x.pad), d = md(x.net * 1000), onMap = x.lat != null && x.net * 1000 > now - 6 * 3600000;
+      A.push({ kind: '發射', names: [x.rocket, x.name, x.mission, z && z.name, ...d.keys], alias: ['火箭', x.provider, x.pad, z && z.where].filter(Boolean), title: [x.rocket || x.name, x.mission].filter(Boolean).join('・'),
+        sub: `${d.t} ${d.hm}　${z ? z.name + '（' + z.where + '）' : x.pad || ''}`, globe: onMap, run: onMap ? onGlobe(() => openPad(padKey(x))) : () => { openAstro('launch'); flashIn('as-body', (b) => b.querySelector(`.as-ev[data-id="${CSS.escape(String(x.id))}"]`)); } });
+    }
+  });
+  // 地震：地點是英文的，地點裡提到的國家也可以用中文找
+  part(() => {
+    for (const k of S.quakes?.data || []) {
+      const place = String(k.place || ''), zh = COUNTRIES.filter((c, i) => COUNTRY_EN[i] && place.includes(COUNTRY_EN[i])).map((c) => c[0]);
+      A.push({ kind: '地震', quake: k, names: [place, ...zh], title: `M${k.mag.toFixed(1)}　${place}`, sub: coord(k.lat, k.lon), globe: true, run: onGlobe(() => flyPlace(k.lat, k.lon, 2)) });
+    }
+  });
+  // 戰事區域（以國家為單位）、國家不穩定指數
+  part(() => {
+    const ALIAS = { 'Democratic Republic of the Congo': 'DR Congo', 'Central African Republic': 'Central African Rep.' };
+    for (const [name, level] of Object.entries(S.conflicts?.data?.countries || {})) {
+      const en = ALIAS[name] || name, i = COUNTRY_EN.indexOf(en), p = i >= 0 ? COUNTRIES[i] : null; if (!p) continue;
+      A.push({ kind: '戰事', names: [p[0], name], alias: ['戰爭', '戰事', '戰區', '戰事區域'], title: p[0], sub: level >= 2 ? '戰事區域・大型戰爭的主要戰場' : '戰事區域・有戰事', globe: true,
+        run: onGlobe(() => { if (!layerOn('war')) document.querySelector('#legend [data-layer="war"]')?.click(); flyPlace(p[1], p[2], p[3] >= 3 ? 3 : 1.6); }) });
+    }
+  });
+  part(() => {
+    (S.cii?.data?.top || []).filter((r) => !r.thin).forEach((r, k) => {
+      A.push({ kind: '指數', names: [r.name, enOf.get(r.name)], alias: ['不穩定指數', '國家不穩定指數'], title: r.name, sub: `不穩定指數 ${fmt(r.score, 0)} 分・第 ${k + 1} 名`, run: () => {
+        ciiSel = r.iso; openCii();       // 跟在排行裡點那一列一樣：打開細節、地球轉過去
+        const pl = PLACES.find((p) => p[0] === r.name) || COUNTRIES.find((c) => c[0] === r.name); if (pl) globe.flyTo(pl[1], pl[2], 9000);
+        flashIn('cii-body', (b) => b.querySelector(`.cii-row[data-iso="${CSS.escape(r.iso)}"]`));
+      } });
+    });
+  });
+  A.push(...layerEntries());
+
+  // ── 後面這些排在股票之後、新聞之前 ──
+  const has = (id) => !panelGone(id);
+  part(() => {
+    if (!has('p-cal')) return;
+    (S.cal?.data || []).slice(0, 12).forEach((e, i) => {
+      const d = new Date(e.ts * 1000), t = calTitle(e.title), region = CAL_REGION[e.cur] || e.cur || '';
+      B.push({ kind: '行事曆', content: true, names: [t, e.title], body: `${region} ${d.getMonth() + 1}/${d.getDate()} 財經行事曆`, title: t, sub: `${region}　${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`,
+        run: () => rowGuide(() => $('cal').querySelectorAll('.ev')[i], 'p-cal') });
+    });
+  });
+  part(() => {
+    const L = S.pla?.data?.latest; if (!L || !has('p-strait')) return;
+    const one = (name, title, nth, more) => B.push({ kind: '臺海', content: true, names: [name, ...(more || [])], body: '臺海動態 台海 國防部 軍機 軍艦 解放軍 ' + title, title, sub: '臺海動態', run: () => rowGuide(() => (nth ? $('strait').querySelector(`.st-grid .st:nth-child(${nth})`) : $('strait').querySelector('.st-line')), 'p-strait') });
+    one('共機', `共機 ${L.aircraft} 架次`, 1); one('逾越中線', `逾越中線 ${L.cross} 架次`, 2, ['海峽中線']); one('共艦', `共艦 ${L.ships} 艘`, 3); one('公務船', `公務船 ${L.official} 艘`, 4);
+    one('進入空域', `進入空域：${(L.sectors || []).length ? L.sectors.join('、') : '無'}`, 0, L.sectors || []);
+    if (L.balloons) one('空飄氣球', `空飄氣球 ${L.balloons}`, 0, ['氣球']);
+  });
+  part(() => {
+    if (!has('p-film')) return;
+    for (const t of topicList()) {
+      const list = t.builtin === 'film' ? S.film?.data : S.topics?.data?.[t.name];
+      for (const n of list || []) B.push({ kind: t.builtin === 'film' ? '影視' : '產業', content: true, names: [n.title], body: `${n.source || ''} ${t.name}`, title: n.title, sub: `${t.name}・${n.source || ''}`, run: () => {
+        topicTab = t.name; lsSet('topicTab', topicTab); htmlCache.delete($('film')); renderFilm();
+        rowGuide(() => [...$('film').querySelectorAll('a.fl-row')].find((a) => a.querySelector('b')?.textContent === n.title), 'p-film');
+      } });
+    }
+  });
+  part(() => {
+    if (!has('p-mv')) return;
+    const hide = new Set((CFG.mvHide || []).map((x) => String(x).toLowerCase()));
+    for (const v of S.mv?.data || []) {
+      if (hide.has((v.ch || '').toLowerCase()) || hide.has(String(v.id).toLowerCase())) continue;
+      B.push({ kind: 'MV', content: true, names: [v.title], body: `${v.ch || ''} ${v.pick || ''}`, title: v.title, sub: v.pick || v.ch || '熱門 MV', run: () => rowGuide(() => [...$('mv').querySelectorAll('a.mv-row')].find((a) => a.href.endsWith('v=' + v.id)), 'p-mv') });
+    }
+  });
+  part(() => {
+    if (!has('p-insp')) return;
+    for (const it of inspList()) B.push({ kind: '靈感', content: true, names: [it.title], body: it.source || '', title: it.title || it.source, sub: it.source || '靈感', run: () => {
+      const i = inspList().findIndex((x) => x.img === it.img); if (i < 0) return;
+      inspIdx = i; inspTick = -5; renderInsp();
+      guideTo(() => (stageMode === 'insp' && !$('p-insp').getBoundingClientRect().width ? $('stage-insp') : $('insp').querySelector('.insp-hero')), $('p-insp'));
+    } });
+  });
+  part(() => {
+    if (!has('p-clocks')) return;
+    (CFG.clocks || []).forEach((c, i) => B.push({ kind: '時間', names: [c.name], title: c.name, sub: '世界時間', run: () => rowGuide(() => $('clocks').children[i], 'p-clocks') }));
+  });
+  part(() => {
+    const w = S.weather?.data; if (!w || !has('p-weather')) return;
+    const main = w.location?.name, names = [...new Set([main, ...(CFG.clocks || []).map((c) => c.name).filter((n) => w.more && w.more[n])].filter(Boolean))];
+    for (const n of names) B.push({ kind: '天氣', names: [n], alias: [n + '天氣'], title: n, sub: '天氣與空氣' + (n === main ? '・主要地點' : ''), run: () => rowGuide(() => (n === $('wx-place').textContent ? $('weather').querySelector('.wx-main') : [...$('weather').querySelectorAll('.wx-c')].find((b) => b.dataset.wxmain === n)), 'p-weather') });
+  });
+  // 早報（自己的版本各自那一份；只在這台裝置上比對）
+  part(() => {
+    const d = S.brief?.data; if (!d || d.off || !(d.world || []).length || !has('p-news')) return;
+    const secs = [['市場與你的持股', d.market || []], ['今日世界重點', d.world || []]].filter((x) => x[1].length);
+    secs.forEach(([name, lines], si) => {
+      const sec = (b) => b.querySelectorAll('.br-sec')[si];
+      B.push({ kind: '早報', content: true, names: [name], body: '早報 今日早報', title: name, sub: '今日早報', run: () => { openBrief(); flashIn('br-body', sec); } });
+      lines.forEach((x, k) => B.push({ kind: '早報', content: true, names: [], body: String(x), title: String(x), sub: '今日早報・' + name, run: () => { openBrief(); flashIn('br-body', (b) => sec(b)?.querySelectorAll('p')[k]); } }));
+    });
+  });
+  // 持股配新聞：只看清單裡有的股票
+  part(() => {
+    if (!has('p-watch')) return;
+    for (const tab of ['tw', 'us']) for (const it of CFG.watchlist?.[tab] || []) {
+      const id = String(tab === 'tw' ? it.code : it.sym || '').toUpperCase();
+      for (const n of whyFor(tab, id) || []) B.push({ kind: '持股新聞', content: true, names: [n.title], body: `${n.orig || ''} ${it.name || ''} ${id}`, title: n.title, sub: `${it.name || id}　${id}・${n.source || ''}`, run: () => {
+        openWhyNews(tab, id); flashIn('wn-body', (b) => [...b.querySelectorAll('.st-why a')].find((a) => a.firstChild && a.firstChild.textContent === n.title));
+      } });
+    }
+  });
+  return (dataIdx = { A, B });
+}
+// 今晚的天空與天象日曆要算一下：搜尋框一點進去就先在背景算好（打字時不算）
+function searchPrewarm() {
+  setTimeout(() => { try { astroTonight(); astroEventsList(true); } catch (e) { /* 缺資料就略過 */ } }, 60);
+}
+
 function runSearch(raw) {
-  const q = raw.trim().slice(0, 80), ql = q.toLowerCase(), out = [];
-  const add = (kind, title, sub, run) => { if (out.length < 40) out.push({ kind, title, sub, run }); };
-  const addCmd = (c, kind = '指令') => add(kind, kind === '情境' ? c.name.replace(/^情境：/, '') : c.name, c.hint || '', () => runCmd(c));
+  const q = raw.trim().slice(0, 80), ql = q.toLowerCase(), nq = sNorm(q), out = [];
+  const add = (kind, title, sub, run, more) => { const r = { kind, title, sub, run, ...more }; out.push(r); return r; };
+  const same = (...a) => a.some((x) => x && sNorm(x) === nq);       // 名字完全一樣
+  const cmdGlobe = (id) => /^(space:(?!astro)|layer:(?!cii)|strait$|home$|rotate$)/.test(id);
+  const addCmd = (c, kind = '指令') => add(kind, kind === '情境' ? c.name.replace(/^情境：/, '') : c.name, c.hint || '', () => runCmd(c), { globe: cmdGlobe(c.id), exact: !!q && same(c.name.replace(/^(情境|看|圖層)：/, ''), c.name) });
   if (!q) {
     if (!paletteOpen()) return out;
     const seen = new Set();
@@ -12309,8 +13209,32 @@ function runSearch(raw) {
     for (const id of COMMON) { const c = cmdById(id); if (c && !seen.has(id)) { seen.add(id); addCmd(c, '常用'); } }
     return out;
   }
+  let hits = matchCommands(COMMANDS, q, RECENT);
+  const long = q.length >= 2, nameOK = long || hasCJK(q);       // 一個字：內文類（新聞、早報、行事曆、影視…）不比對；一個英文字母連名字類的新種類也不比
+  const issOld = /^iss$|太空站/i.test(q) && S.iss?.data;
+
+  // 面板上其他的東西：先挑出來（指令列裡指到同一個地方的指令才知道要不要拿掉）
+  const pick = (entries) => {
+    const got = [];
+    for (const e of entries) {
+      if (e.content ? !long : !nameOK) continue;
+      const m = scoreEntry(e, nq, long); if (m.s) got.push({ e, ...m });
+    }
+    const order = [...new Set(entries.map((e) => e.kind))];
+    got.sort((a, b) => order.indexOf(a.e.kind) - order.indexOf(b.e.kind) || b.exact - a.exact || b.s - a.s);       // 同一種裡面：完全一樣、開頭一樣、包含
+    return capKind(got.map(({ e, exact }) => ({ ...e, sub: typeof e.sub === 'function' ? e.sub() : e.sub, exact })), 6);
+  };
+  const data = nameOK ? searchData() : { A: [], B: [] };
+  let space = nameOK ? pick(spaceEntries()) : [];
+  const haveCmd = (id) => hits.some((c) => c.id === id);
+  const oldQuake = /地震/.test(q) && S.quakes?.data?.length ? S.quakes.data.slice(0, 3) : [];
+  const groupA = pick(data.A.filter((e) => !(e.layer === 'iss' && issOld) && !(e.layer === 'cii' && haveCmd('cii')) && !(e.layer === 'city' && haveCmd('home')) && !(e.quake && oldQuake.includes(e.quake))));
+  const groupB = pick(data.B);
+  // 同一個東西不要出現兩次：太空的那一筆（直接飛過去）取代指令列裡同一個地方的指令；開關類的圖層取代「圖層：…」
+  const drop = new Set(space.map((r) => r.cmdId));
+  for (const r of groupA) if (r.layer && ['flights', 'ships', 'war', 'cables', 'launch'].includes(r.layer)) drop.add('layer:' + r.layer);
+  hits = hits.filter((c) => !(drop.has(c.id) && c.name !== '回地球'));
   // 指令分兩組：情境、其他指令；分數高的那組排前面（Tab 可以在組之間跳）
-  const hits = matchCommands(COMMANDS, q, RECENT);
   const grp = [hits.filter((c) => c.id.startsWith('scene:')), hits.filter((c) => !c.id.startsWith('scene:'))];
   const top = (g) => (g.length ? scoreCmd(g[0], ql) : -1);
   if (top(grp[1]) > top(grp[0])) grp.reverse();
@@ -12318,15 +13242,16 @@ function runSearch(raw) {
   const wl = CFG.watchlist || {};
   // 股票（自選股）：純數字的查詢多半是股票代號，所以排在航班前面
   const stocks = () => {
-    for (const tab of ['tw', 'us']) for (const it of wl[tab] || []) {
+    if (!panelGone('p-watch')) for (const tab of ['tw', 'us']) for (const it of wl[tab] || []) {
       const id = String(tab === 'tw' ? it.code : it.sym || '').toUpperCase(), name = it.name || '';
       if (id.toLowerCase().includes(ql) || name.toLowerCase().includes(ql)) add('股票', `${name || id}　${id}`, `自選股（${tab === 'tw' ? '台股' : '美股'}）`, () => {
         watchTab = tab; htmlCache.delete($('watch')); renderWatch();
         setTimeout(() => guideTo(() => document.querySelector(`#watch .w[data-id="${CSS.escape(id)}"]`), $('p-watch')), 60);
-      });
+      }, { exact: same(id, name) });
     }
     for (const [key, label, words] of FIXED_ROWS) if (ql.length >= 2 && (words.includes(ql) || label.toLowerCase().includes(ql))) {
-      add('行情', label, '面板上的固定報價', () => guideTo(() => document.querySelector(`[data-key="${key}"]`), () => document.querySelector(`[data-key="${key}"]`)?.closest('.panel') || $(key.startsWith('tx') || ['taiex', 'otc', 'tsmc'].includes(key) ? 'p-tw' : 'p-us')));
+      if (isStandalone() && panelGone(document.querySelector(`[data-key="${key}"]`)?.closest('.panel')?.id || (key.startsWith('tx') || ['taiex', 'otc', 'tsmc'].includes(key) ? 'p-tw' : 'p-us'))) continue;       // 朋友版關掉的區塊不列
+      add('行情', label, '面板上的固定報價', () => guideTo(() => document.querySelector(`[data-key="${key}"]`), () => document.querySelector(`[data-key="${key}"]`)?.closest('.panel') || $(key.startsWith('tx') || ['taiex', 'otc', 'tsmc'].includes(key) ? 'p-tw' : 'p-us')), { exact: same(label) });
     }
   };
   const digitsOnly = /^\d+$/.test(q);
@@ -12340,55 +13265,152 @@ function runSearch(raw) {
     const m3 = norm.match(/^([A-Z]{3})0*(\d{1,4}[A-Z]?)$/);
     if (m3) cands.add(m3[1] + m3[2]);
     const t = globe.traffic, seen = new Set();
-    for (const c of cands) { const k = flightIndex(c); if (k >= 0 && !seen.has(c)) { seen.add(c); add('航班', c, `飛行中　地速 ${Math.round(t.spd[k] * 3.6)} km/h　點選後轉過去並顯示航線`, () => goFlight(c)); } }
-    for (let k = 0; k < t.n && seen.size < 6; k++) { const c = t.cs[k]; if (c && c.includes(norm) && !seen.has(c)) { seen.add(c); add('航班', c, `飛行中　地速 ${Math.round(t.spd[k] * 3.6)} km/h`, () => goFlight(c)); } }
-    if (!seen.size) { const c = [...cands].pop(); if (/^[A-Z]{3}\d/.test(c)) add('航班', c, '目前不在空中資料裡，查詢它的航線', () => routeOnly(c)); }
+    for (const c of cands) { const k = flightIndex(c); if (k >= 0 && !seen.has(c)) { seen.add(c); add('航班', c, `飛行中　地速 ${Math.round(t.spd[k] * 3.6)} km/h　點選後轉過去並顯示航線`, () => goFlight(c), { globe: true, exact: same(c) }); } }
+    for (let k = 0; k < t.n && seen.size < 6; k++) { const c = t.cs[k]; if (c && c.includes(norm) && !seen.has(c)) { seen.add(c); add('航班', c, `飛行中　地速 ${Math.round(t.spd[k] * 3.6)} km/h`, () => goFlight(c), { globe: true }); } }
+    if (!seen.size) { const c = [...cands].pop(); if (/^[A-Z]{3}\d/.test(c)) add('航班', c, '目前不在空中資料裡，查詢它的航線', () => routeOnly(c), { globe: true }); }
   }
   // 座標
   const co = q.match(/^\s*(-?\d{1,2}(?:\.\d+)?)\s*[,，\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/);
-  if (co && Math.abs(+co[1]) <= 90 && Math.abs(+co[2]) <= 180) add('座標', coord(+co[1], +co[2]), '轉過去並開啟衛星影像', () => { flyPlace(+co[1], +co[2], 2.2); openSat(+co[1], +co[2]); });
+  if (co && Math.abs(+co[1]) <= 90 && Math.abs(+co[2]) <= 180) add('座標', coord(+co[1], +co[2]), '轉過去並開啟衛星影像', () => { flyPlace(+co[1], +co[2], 2.2); openSat(+co[1], +co[2]); }, { globe: true });
   // 城市、國家
   const cityQ = CITY_EN[ql] || q;
-  for (const c of CITIES) if (c[0].includes(cityQ)) add('城市', c[0], coord(c[1], c[2]), () => flyPlace(c[1], c[2], 2.4));
-  for (const p of PLACES) if (p[0].includes(q) || p.slice(4).some((k) => typeof k === 'string' && k === q)) add('地區', p[0], coord(p[1], p[2]), () => flyPlace(p[1], p[2], 1.5));
-  for (const c of COUNTRIES) if (c[0].includes(q) && !PLACES.some((p) => p[0] === c[0])) add('地區', c[0], coord(c[1], c[2]), () => flyPlace(c[1], c[2], c[3] >= 3 ? 3 : 1.6));
-  // 特殊目標
-  if (/^iss$|太空站/i.test(q) && S.iss?.data) add('太空', '國際太空站', coord(S.iss.data.lat, S.iss.data.lon), () => flyPlace(S.iss.data.lat, S.iss.data.lon, 1.4));
-  if (/地震/.test(q) && S.quakes?.data?.length) for (const k of S.quakes.data.slice(0, 3)) add('地震', `M${k.mag.toFixed(1)}　${k.place || ''}`, coord(k.lat, k.lon), () => flyPlace(k.lat, k.lon, 2));
+  for (const c of CITIES) if (c[0].includes(cityQ)) add('城市', c[0], coord(c[1], c[2]), () => flyPlace(c[1], c[2], 2.4), { globe: true, exact: same(c[0]) || c[0] === cityQ });
+  for (const p of PLACES) if (p[0].includes(q) || p.slice(4).some((k) => typeof k === 'string' && k === q)) add('地區', p[0], coord(p[1], p[2]), () => flyPlace(p[1], p[2], 1.5), { globe: true, exact: same(p[0]) });
+  for (const c of COUNTRIES) if (c[0].includes(q) && !PLACES.some((p) => p[0] === c[0])) add('地區', c[0], coord(c[1], c[2]), () => flyPlace(c[1], c[2], c[3] >= 3 ? 3 : 1.6), { globe: true, exact: same(c[0]) });
+  // 國家的英文名（Japan…）：兩個字母以上才比
+  if (long && !hasCJK(q)) {
+    const have = new Set(out.filter((r) => r.kind === '地區').map((r) => r.title));
+    const found = [];
+    COUNTRIES.forEach((c, i) => { const en = String(COUNTRY_EN[i] || '').toLowerCase(), v = scoreWord(en, ql); if (v && !have.has(c[0]) && (v >= 2 || en.split(/[^a-z]+/).some((w) => w.startsWith(ql)))) found.push([v, c, COUNTRY_EN[i]]); });       // 只比整個名字或其中一個字的開頭（打 iss 不要跑出 Guinea-Bissau）
+    found.sort((a, b) => b[0] - a[0]);
+    for (const [v, c, en] of found.slice(0, 6)) add('地區', c[0], `${en}　${coord(c[1], c[2])}`, () => flyPlace(c[1], c[2], c[3] >= 3 ? 3 : 1.6), { globe: true, exact: v === 3 });
+  }
+  // 太空、衛星、天象、發射、地震、戰事、指數、圖層
+  out.push(...space);
+  if (issOld) add('太空', '國際太空站現在的位置', coord(S.iss.data.lat, S.iss.data.lon), () => flyPlace(S.iss.data.lat, S.iss.data.lon, 1.4), { globe: true });
+  const quakeAt = groupA.findIndex((r) => r.kind === '地震' || r.kind === '戰事' || r.kind === '指數' || r.kind === '圖層');
+  out.push(...(quakeAt < 0 ? groupA : groupA.slice(0, quakeAt)));
+  for (const k of oldQuake) add('地震', `M${k.mag.toFixed(1)}　${k.place || ''}`, coord(k.lat, k.lon), () => flyPlace(k.lat, k.lon, 2), { globe: true });
+  if (quakeAt >= 0) out.push(...groupA.slice(quakeAt));
   if (!digitsOnly) stocks();
+  out.push(...groupB);
   // 新聞：記住的是新聞本身（連結），不是當下的排序位置，新聞更新後也指得到同一則
-  for (const n of NEWS) if (ql.length >= 2 && n.title.toLowerCase().includes(ql)) {
+  if (!panelGone('p-news')) for (const n of NEWS) if (ql.length >= 2 && n.title.toLowerCase().includes(ql)) {
     const link = n.link;
     add('新聞', n.title, `${n.source}${n.geo ? '　◆ ' + n.geo.name : ''}`, () => {
       const i = NEWS.findIndex((x) => x.link === link); if (i < 0) return;
       showHeadline(i); guideTo($('headline')); if (NEWS[i].geo) flyPlace(NEWS[i].geo.lat, NEWS[i].geo.lon, 1.3);
     });
   }
-  // 面板
-  for (const [id, words] of PANEL_WORDS) if (words.includes(ql) && ql.length >= 2) add('面板', $(id).querySelector('h2').firstChild.textContent.trim(), '帶你看這個區塊', () => guideTo($(id)));
-  if (out.length < 3) add('網路', `在 Google 搜尋「${q}」`, '用瀏覽器開啟', () => window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener'));
-  return out;
+  // 面板：名字或關鍵字「包含」就算（一個中文字也算；英文要兩個字母以上）
+  if (nameOK) for (const [id, words] of PANEL_WORDS) {
+    if (panelGone(id) || haveCmd('tab:' + id)) continue;
+    const title = $(id).querySelector('h2').firstChild.textContent.trim();
+    const m = scoreEntry({ names: [title, PANEL_NAME[id]], alias: words.split(' ') }, nq, long);
+    if (m.s || (ql.length >= 2 && words.includes(ql))) add('面板', title, '帶你看這個區塊', () => guideTo($(id)), { exact: m.exact });
+  }
+  const list = capKind(out, 6);
+  if (list.length < 3) list.push({ kind: '網路', title: `在 Google 搜尋「${q}」`, sub: '用瀏覽器開啟', run: () => window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener') });
+  return floatExact(list).slice(0, 60);
 }
 let results = [], resIdx = 0;
+// ── 觸控裝置（手機、平板）：點進搜尋框就進入「手機搜尋模式」。①電腦版（滑鼠）完全不走這裡。測試用 ?touch=1 強制打開（只有電腦版／測試環境） ──
+const SV = window.visualViewport;
+const touchUI = () => { try { if (matchMedia('(pointer: coarse)').matches) return true; } catch (e) { /* 舊瀏覽器 */ } return !window.WP_BOOT && QS.get('touch') === '1'; };
+const syncTouch = () => document.documentElement.classList.toggle('wp-touch', touchUI());
+syncTouch();
+try { matchMedia('(pointer: coarse)').addEventListener('change', syncTouch); } catch (e) { /* 舊瀏覽器 */ }
+const palTouch = () => document.body.classList.contains('pal-touch');
+// iPhone／iPad：不要因為點輸入框就把整頁放大（使用者自己兩指縮放照樣可以）。Android 不加。
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+const vpMeta = document.querySelector('meta[name="viewport"]'), vpBase = String(vpMeta?.getAttribute('content') || '').replace(/,\s*maximum-scale=[\d.]+/, '');
+if (IOS && vpMeta) vpMeta.setAttribute('content', vpBase + ', maximum-scale=1');
+function vpReset() {       // 萬一畫面已經被放大了：關掉搜尋時把那一句重寫一次，讓畫面回到 1 倍
+  if (!IOS || !vpMeta || !SV || SV.scale <= 1.01) return;
+  vpMeta.setAttribute('content', vpBase + ', maximum-scale=1.0');
+  requestAnimationFrame(() => vpMeta.setAttribute('content', vpBase + ', maximum-scale=1'));
+}
+// 清單的高度：從搜尋框下面到「看得見的畫面」底端（鍵盤上緣）。測試用 window.__kbTest＝假的鍵盤高度（只有電腦版）
+let palFull = 0;
+function palFit() {
+  if (!palTouch()) return;
+  const vh = SV ? SV.height : innerHeight, ot = SV ? SV.offsetTop : 0;
+  const kb = !window.WP_BOOT && window.__kbTest > 0 && document.activeElement === $('q') ? +window.__kbTest : 0;
+  document.documentElement.style.setProperty('--pal-ot', Math.round(ot) + 'px');
+  const box = $('results'); if (box.hidden) return;
+  box.style.maxHeight = Math.max(80, Math.floor(ot + vh - kb - box.getBoundingClientRect().top - 8)) + 'px';
+}
+if (SV) { SV.addEventListener('resize', palFit); SV.addEventListener('scroll', palFit); }
+addEventListener('resize', () => setTimeout(palFit, 60));
+function qClearSync() { $('q-clear').classList.toggle('on', !!$('q').value); }
+function enterPalTouch() {
+  if (!palTouch()) {
+    if (editing) exitEdit();
+    palFull = Math.max(SV ? SV.height : 0, innerHeight);
+    setSp(false); setKey(false); $('stage').classList.remove('legend-open');
+    document.body.classList.add('palette', 'pal-touch');
+  }
+  qClearSync();
+}
+function palLeft() {       // 離開手機搜尋模式之後的收尾
+  document.documentElement.style.removeProperty('--pal-ot');
+  vpReset();
+}
+function leaveSearch(clear) {
+  if (clear) $('q').value = '';
+  closeResults(); closePalette(); $('q').blur();
+}
+// 鍵盤收完（看得見的畫面回到原本高度），或最多 350 毫秒，才做下一步：不然「帶你看那個區塊」的捲動會算錯位置
+function afterKeyboard(fn) {
+  const t0 = performance.now(), full = palFull || innerHeight;
+  const go = () => { if (!SV || SV.height >= full - 80 || performance.now() - t0 >= 350) fn(); else setTimeout(go, 30); };
+  setTimeout(go, 40);
+}
+// 手機直式版面：地球類的目標，先把頁面捲回看得到地球的位置再飛
+function showGlobe(fn) {
+  if (stageMode === 'insp') setStageMode('globe');
+  if (!document.body.classList.contains('tall')) return fn();
+  const r = $('stage').getBoundingClientRect();
+  if (r.top >= 0 && r.top < innerHeight * 0.4) return fn();
+  const els = dlgScrollers().filter((el) => el.scrollTop > 0);
+  if (!els.length) return fn();
+  for (const el of els) el.scrollTo({ top: 0, behavior: 'smooth' });
+  const t0 = performance.now();
+  const wait = () => { if (els.every((el) => el.scrollTop < 2) || performance.now() - t0 > 700) { for (const el of els) el.scrollTop = 0; fn(); } else setTimeout(wait, 40); };
+  setTimeout(wait, 60);
+}
 function closeResults() { $('results').hidden = true; }
 function drawResults() {
   const box = $('results');
   if (!results.length) { box.hidden = true; return; }
   box.style.maxHeight = (paletteOpen() ? Math.max(180, Math.min(520, innerHeight * 0.62)) : Math.max(110, Math.min(360, $('stage').clientHeight - $('search').offsetTop - 60))) + 'px';
-  box.innerHTML = results.map((r, i) => `<div class="res${i === resIdx ? ' on' : ''}" data-i="${i}"><i>${esc(r.kind)}</i><div><b>${esc(r.title)}</b><small>${esc(r.sub || '')}</small></div></div>`).join('');
+  const none = results.length === 1 && results[0].kind === '網路';
+  box.innerHTML = (none ? `<div class="res-empty">找不到「${esc($('q').value.trim().slice(0, 40))}」</div>` : '')
+    + results.map((r, i) => `<div class="res${i === resIdx ? ' on' : ''}" data-i="${i}"><i${r.kind.length > 3 && /[㐀-鿿]/.test(r.kind) ? ' class="k4"' : ''}>${esc(r.kind)}</i><div><b>${esc(r.title)}</b><small>${esc(r.sub || '')}</small></div></div>`).join('');
   box.hidden = false;
+  if (palTouch()) palFit();
   // 只捲動結果清單本身（用 scrollIntoView 會連舞台一起捲）
   const on = box.querySelector('.res.on');
   if (on) { if (on.offsetTop < box.scrollTop) box.scrollTop = on.offsetTop - 4; else if (on.offsetTop + on.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = on.offsetTop + on.offsetHeight - box.clientHeight + 4; }
 }
 function pickResult(i) {
   const r = results[i]; if (!r) return;
+  const touch = palTouch();
   closeResults(); closePalette(); $('q').blur();
-  safe(r.run);
+  if (!touch || r.kind === '網路') return void safe(r.run);       // 開網頁要馬上做（晚一點手機會當成跳出視窗擋掉）
+  afterKeyboard(() => { if (r.globe) showGlobe(() => safe(r.run)); else safe(r.run); });
 }
-$('q').addEventListener('input', () => { results = runSearch($('q').value); resIdx = 0; drawResults(); });
-$('q').addEventListener('focus', () => { if ($('q').value || paletteOpen()) { results = runSearch($('q').value); drawResults(); } });
-$('q').addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== $('q')) { closeResults(); closePalette(); } }, 160));
+function searchNow() { results = runSearch($('q').value); resIdx = 0; $('results').scrollTop = 0; drawResults(); qClearSync(); }
+$('q').addEventListener('input', searchNow);
+$('q').addEventListener('focus', () => {
+  syncTouch(); dataIdx = null; searchPrewarm();
+  if (touchUI()) enterPalTouch();
+  if ($('q').value || paletteOpen()) { results = runSearch($('q').value); if (resIdx >= results.length) resIdx = 0; drawResults(); }
+});
+$('q').addEventListener('blur', () => setTimeout(() => {
+  if (palTouch()) { palFit(); return; }       // 手機搜尋模式：收鍵盤看清單，不可以因此關掉
+  if (document.activeElement !== $('q')) { closeResults(); closePalette(); }
+}, 160));
 $('q').addEventListener('keydown', (e) => {
   e.stopPropagation();
   if (e.isComposing || e.keyCode === 229) return;          // 注音等輸入法選字中：Enter 是「確認選字」，不是送出搜尋
@@ -12401,13 +13423,57 @@ $('q').addEventListener('keydown', (e) => {
     else if (!$('results').hidden) closeResults(); else { $('q').value = ''; $('q').blur(); }   // 第一次關清單，第二次清空
   }
 });
-$('results').addEventListener('pointerdown', (e) => { const el = e.target.closest('.res'); if (el) { e.preventDefault(); pickResult(+el.dataset.i); } });
-document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#search')) closeResults(); });
+// 滑鼠：按下就選（輸入框不失去焦點）。觸控與手寫筆：按下→放開、中間沒移動、清單沒被捲動才算選
+let tap = null, lastScroll = 0;
+const tapMoved = () => {
+  if (!tap || tap.moved) return;
+  tap.moved = true; tap.el.classList.remove('press');
+  if (palTouch() && document.activeElement === $('q')) $('q').blur();       // 手指一開始捲清單就收鍵盤，清單跟著長高
+};
+$('results').addEventListener('pointerdown', (e) => {
+  const el = e.target.closest('.res');
+  if (e.pointerType !== 'touch' && e.pointerType !== 'pen') { tap = null; if (el) { e.preventDefault(); pickResult(+el.dataset.i); } return; }
+  tap = el ? { el, x: e.clientX, y: e.clientY, top: $('results').scrollTop, moved: performance.now() - lastScroll < 90 } : null;       // 清單還在滑的時候按下去＝只是要停住它
+  if (tap && !tap.moved) el.classList.add('press');
+});
+$('results').addEventListener('pointermove', (e) => { if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) >= 10) tapMoved(); });
+$('results').addEventListener('pointerup', (e) => { if (!tap) return; if (Math.hypot(e.clientX - tap.x, e.clientY - tap.y) >= 10) tapMoved(); const el = tap.el; setTimeout(() => el.classList.remove('press'), 120); });
+$('results').addEventListener('pointercancel', () => tapMoved());
+$('results').addEventListener('touchmove', (e) => { const t = e.touches[0]; if (tap && t && Math.hypot(t.clientX - tap.x, t.clientY - tap.y) >= 10) tapMoved(); }, { passive: true });
+$('results').addEventListener('scroll', () => { lastScroll = performance.now(); if (tap && Math.abs($('results').scrollTop - tap.top) > 1) tapMoved(); }, { passive: true });
+$('results').addEventListener('click', (e) => {
+  const t = tap; tap = null; if (!t) return;
+  t.el.classList.remove('press');
+  const el = e.target.closest('.res');
+  if (!el || el !== t.el || t.moved || Math.abs($('results').scrollTop - t.top) > 1) return;
+  pickResult(+el.dataset.i);
+});
+// 手機搜尋模式裡，手指在清單以外（或清單不用捲的時候）滑動：後面的頁面不可以跟著捲
+document.addEventListener('touchmove', (e) => {
+  if (!palTouch() || !e.cancelable) return;
+  const box = $('results');
+  if (box.contains(e.target) && box.scrollHeight > box.clientHeight + 1) return;
+  e.preventDefault();
+}, { passive: false });
+for (const id of ['q-clear', 'q-cancel']) $(id).addEventListener('pointerdown', (e) => e.preventDefault());       // 按這兩顆不要先讓輸入框失去焦點
+$('q-clear').addEventListener('click', () => { $('q').value = ''; $('q').focus(); searchNow(); });
+$('q-cancel').addEventListener('click', () => leaveSearch(true));
+document.addEventListener('pointerdown', (e) => { if (!palTouch() && !e.target.closest('#search')) closeResults(); });
 document.addEventListener('keydown', (e) => {
   if (!$('lightbox').hidden) return;
   if (document.querySelector('.dlg-back:not([hidden])')) return;
+  if (e.key === 'Escape' && palTouch()) { leaveSearch(true); return; }
   if ((e.key === '/' && !e.metaKey && !e.ctrlKey && !typingIn(e.target)) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); openPalette(); }
 });
+// 提示字：放得下就寫完整的一句，窄的時候只寫「搜尋…」
+function phFit() {
+  const q = $('q'), w = q.clientWidth; if (!w) return;
+  const long = '搜尋面板上的任何東西…', cs = getComputedStyle(q), c = (phFit.c || (phFit.c = document.createElement('canvas').getContext('2d')));
+  c.font = `${cs.fontSize} ${cs.fontFamily}`;
+  const t = c.measureText(long).width <= w - 2 ? long : '搜尋…';
+  if (q.placeholder !== t) q.placeholder = t;
+}
+if (window.ResizeObserver) new ResizeObserver(phFit).observe($('q'));
 
 // ───────────────────────── 戰事區域 ─────────────────────────
 let warTs = 0, warCount = 0;
@@ -14572,8 +15638,9 @@ function openPalette(q = '') {
   $('q').value = q; $('q').focus();
   results = runSearch(q); resIdx = 0; drawResults();
 }
-function closePalette() { document.body.classList.remove('palette'); }
-$('pal-back').addEventListener('pointerdown', (e) => { e.preventDefault(); closeResults(); closePalette(); $('q').blur(); });
+function closePalette() { const t = document.body.classList.contains('pal-touch'); document.body.classList.remove('palette', 'pal-touch'); if (t) palLeft(); }
+$('pal-back').addEventListener('pointerdown', (e) => { e.preventDefault(); if (!palTouch()) leaveSearch(false); });
+$('pal-back').addEventListener('click', () => { if (palTouch()) leaveSearch(false); });       // 觸控：放開才算（不然那一下會點到後面的東西）
 
 // 朋友版：分享者的電腦沒開時，這幾區塊會停在最後一批資料。超過門檻就在標題旁標明「資料停在 M/D」，免得誤以為是最新的。
 // 門檻：臺海動態 36 小時、財經行事曆 7 天、其他 3 天。只在朋友版做（電腦版與自己的手機資料都是即時的）。
@@ -14703,6 +15770,7 @@ layoutReady = true; applyLayout();
 PANELS.forEach((id, i) => { const h = $(id).querySelector('h2'); if (h && !h.querySelector('.pcode')) h.insertBefore(Object.assign(document.createElement('span'), { className: 'pcode', textContent: `${PANEL_CODE[id]}·${pad(i + 1)}` }), h.childNodes[1] || null); });
 fx.crosshair(globe, coord);
 let booted = QS.get('boot') === '0' ? true : !fx.boot(visiblePanels(LAY).map((id) => $(id)));
+preloadEgg(globe, globe.space);       // 三體的四個模型：打開後閒下來在背景先抓進快取（egg.js）
 let countedUp = booted;
 if (countedUp) setTimeout(() => { fxSweep = (el) => fx.sweep(el.closest('.panel')); }, 3000);
 second(); poll();
@@ -14820,15 +15888,37 @@ if (QS_TEST && QS.has('wall')) setTimeout(() => $('insp-wall').click(), 9000);
 document.querySelector('.topbar .brand')?.addEventListener('click', (e) => { if (!document.documentElement.classList.contains('standalone') || !document.body.classList.contains('tall') || e.target.closest('button')) return; (document.scrollingElement || document.documentElement).scrollTop = 0; document.body.scrollTop = 0; });
 // 測試用的內部入口：只有電腦版（QS_TEST）而且網址帶 ?hook=1 才有（tests/*.js 用）。朋友的網頁（WP_BOOT）沒有。
 if (QS.has('probe') && !window.WP_BOOT) import('./probe.js').then((m) => m.start(globe)).catch(() => {});       // 測試用的小數字（?probe=1）：在這台裝置上量交棒前後每張畫面的間隔，只顯示在角落；朋友網站沒有
-if (QS_HOOK && QS.has('hook')) window.__app = { SPOTS, openAstro, drawAstro, renderLaunches, openPad, closePad, cmp, compassStart, compassStop, compassOrient, deviceAim, padZh, sky: { skyTonight, skyAt, skyHm, tzOf, bodyAltAz, altAz, dirName, planetMag, moonInfo, localParts, BRIGHT_STARS, riseSet, almEvents, nextNotable, checkEclipses, astroTonight, astroEventsList, astroCloud, openAstro, drawAstro }, banner, onAlerts, openAlerts, showSurgeNews, S, globe, get CFG() { return CFG; }, renderWatch, drawBriefDlg, renderClocks, applyLayout, setStageMode, setKey, pauseNews, get hlPaused() { return hlPaused; }, partsIn };
+if (QS_HOOK && QS.has('hook')) window.__app = { runSearch, SPOTS, openAstro, drawAstro, renderLaunches, openPad, closePad, cmp, compassStart, compassStop, compassOrient, deviceAim, padZh, sky: { skyTonight, skyAt, skyHm, tzOf, bodyAltAz, altAz, dirName, planetMag, moonInfo, localParts, BRIGHT_STARS, riseSet, almEvents, nextNotable, checkEclipses, astroTonight, astroEventsList, astroCloud, openAstro, drawAstro }, banner, onAlerts, openAlerts, showSurgeNews, S, globe, get CFG() { return CFG; }, renderWatch, drawBriefDlg, renderClocks, applyLayout, setStageMode, setKey, pauseNews, get hlPaused() { return hlPaused; }, partsIn };
 
-// ───────────────────────── 朋友版：「面板更新了」小卡（2026-11-29；只有朋友的手機網頁版有） ─────────────────────────
-// 內容來自打包時帶進來的 WP_BOOT.news（mobile/release-notes.json）。同一個 id 只跳一次；第一次用的人（還沒有任何資料）不跳。只記在這台裝置上，不連網。
-(() => {
-  const N = window.WP_BOOT && window.WP_BOOT.news; if (!isStandalone() || !N || !N.id || !Array.isArray(N.items) || !N.items.length) return;
+// ───────────────────────── 更新通知：置中大框（三個版本）／「面板更新了」小卡（只有朋友版） ─────────────────────────
+// 內容只有一份：mobile/release-notes.json。朋友版打包時帶進 WP_BOOT.news；電腦版與手機連 Mac 版讀打包時複製進 App 的靜態檔 release-notes.json（沒有這個檔就什麼都不跳）。
+// 同一個 id 只跳一次，記在這台裝置的 localStorage 'wp.newsSeen'（關掉時才記）。'off'：自動測試用，什麼都不跳。
+// style 'center'：畫面正中央的大框，三個版本都顯示。沒寫 style：下方的小卡，只有朋友版顯示。朋友版第一次用的人（還沒有任何資料）兩種都不跳。
+(async () => {
+  const friend = isStandalone();
+  let N = window.WP_BOOT && window.WP_BOOT.news;
+  if (!window.WP_BOOT) { try { const r = await fetch('release-notes.json', { cache: 'no-store' }); N = r.ok ? await r.json() : null; } catch (e) { return; } }
+  if (!N || !N.id || !Array.isArray(N.items) || !N.items.length || (!friend && N.style !== 'center')) return;
   let seen = null, used = false; try { seen = localStorage.getItem('wp.newsSeen'); used = !!localStorage.getItem('wp.data.v1'); } catch (e) { return; }
   const mark = () => { try { localStorage.setItem('wp.newsSeen', N.id); } catch (e) { /* 存不了就算了 */ } };
-  if (seen === N.id || seen === 'off') return; if (!used) { mark(); return; }       // 'off'：自動測試用（tests/friend_stack.sh 會設），小卡不要擋到測試要點的地方
+  if (seen === N.id || seen === 'off') return; if (friend && !used) { mark(); return; }       // 'off'：自動測試用（tests/friend_stack.sh 會設），不要擋到測試要點的地方
+  // 置中大框：後面壓暗，只放那一兩句話；點框外、「×」或 Esc 關掉。等開機動畫、啟用碼畫面、其他對話框都結束了才出現
+  const busy = () => document.hidden || document.body.classList.contains('booting') || document.body.classList.contains('palette') || document.getElementById('wp-gate') || document.querySelector('.dlg-back:not([hidden]), .lightbox:not([hidden])');
+  const centre = () => {
+    if (document.querySelector('.wp-news')) return;
+    if (busy()) { setTimeout(centre, 500); return; }
+    const back = document.createElement('div'); back.className = 'wp-news-back';
+    const el = document.createElement('div'); el.className = 'wp-news center'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', N.items.join(' '));
+    for (const t of N.items) { const p = document.createElement('p'); p.textContent = t; el.appendChild(p); }
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'wp-x'; x.textContent = '×'; x.setAttribute('aria-label', '關閉'); el.appendChild(x); back.appendChild(el);
+    const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+    const close = () => { mark(); back.classList.remove('on'); document.removeEventListener('keydown', key, true); setTimeout(() => back.remove(), 380); };
+    x.addEventListener('click', close); back.addEventListener('click', (e) => { if (e.target === back) close(); });
+    for (const t of ['pointerdown', 'pointermove', 'pointerup', 'wheel', 'touchmove']) back.addEventListener(t, (e) => { e.stopPropagation(); if (t === 'wheel' || t === 'touchmove') e.preventDefault(); }, { passive: false });       // 框開著時手勢不穿到後面的面板
+    document.addEventListener('keydown', key, true);
+    document.body.appendChild(back); requestAnimationFrame(() => requestAnimationFrame(() => back.classList.add('on')));
+  };
+  if (N.style === 'center') { setTimeout(centre, 2600); return; }
   setTimeout(() => {
     if (document.querySelector('.wp-news')) return;
     const el = document.createElement('div'); el.className = 'wp-news'; el.setAttribute('role', 'dialog');
