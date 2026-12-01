@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-TMtDYCOXDavmQVXhWQ5QxaaD6dzbJfiKowZJktnadB4=' 'sha256-P3llWxfHiNtvrpRme4yaUm3Jp2v/pNk5QwyAQNMvGqY=' 'sha256-HqoRdoVEAjV1thQK35Dd9eAVQgH/BmyMYcwOMY3/HZc='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; font-src 'self' data:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com https://api.wheretheiss.at https://api.adsbdb.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://maps.google.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-7lICh6iskIHEIBBHqRJTYK+dHrUgmu6ah4cGWsLuEKA=' 'sha256-P3llWxfHiNtvrpRme4yaUm3Jp2v/pNk5QwyAQNMvGqY=' 'sha256-SxafjsePC+GOGUflmc4FPbNcj5FfDisw2QyZtEgqsdM='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; font-src 'self' data:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com https://api.wheretheiss.at https://api.adsbdb.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://maps.google.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06090d">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1778,6 +1778,16 @@ html.standalone .stale-mark { margin-left: 8px; font-size: 10.5px; font-weight: 
 .spcard .sp-sc::-webkit-scrollbar { width: 4px; } .spcard .sp-sc::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 3px; }
 .spcard h3 { margin: 0 0 4px; font-size: 15.5px; color: var(--ink); letter-spacing: .08em; font-weight: 600; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
 .spcard h3 i { font-style: normal; font-size: 10.5px; color: var(--ink-3); letter-spacing: .12em; font-weight: 400; }
+/* 朗讀（2026-12-01）：標題列右上角的小喇叭，點了念、再點停；固定在卡片角落、不跟著內文捲（定位跟著 .spcard），收卡片時跟字一起淡掉 */
+.spcard.can-say h3 { padding-right: 24px; }
+.spcard .sp-say { position: absolute; top: 9px; right: 9px; width: 24px; height: 24px; padding: 0; border-radius: 7px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); color: var(--ink-3); display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .2s, border-color .2s, background .2s; }
+.spcard .sp-say svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.spcard .sp-say svg path:first-child { fill: currentColor; fill-opacity: .25; }
+.spcard .sp-say:hover { color: var(--ink); border-color: rgba(255,255,255,.26); }
+.spcard .sp-say.on { color: var(--accent); border-color: rgba(127,227,242,.5); background: rgba(127,227,242,.08); }
+.spcard .sp-say.on .w1 { animation: spSay 1.1s ease-in-out infinite alternate; }
+.spcard .sp-say.on .w2 { animation: spSay 1.1s ease-in-out .35s infinite alternate; }
+@keyframes spSay { from { opacity: .25; } to { opacity: 1; } }
 .spcard .sp-tag { margin-left: auto; font-size: 10px; color: var(--accent); border: 1px solid rgba(127,227,242,.4); border-radius: 8px; padding: 0 6px; letter-spacing: .06em; font-weight: 400; }
 .spcard .sp-b { margin: 0 0 6px; color: var(--ink); }
 .spcard ul { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 1px; }
@@ -1800,7 +1810,9 @@ html.standalone .stale-mark { margin-left: 8px; font-size: 10.5px; font-weight: 
 .stage.sp-cardover .spnote { opacity: 0 !important; transform: translateX(-50%) translateY(9px) scale(.9); transition: opacity .22s ease, transform .3s ease; }       /* 打開的說明卡蓋到比例尺時，比例尺讓開 */
 .stage.sp-compact .spcard { left: 12px; bottom: 54px; width: 252px; font-size: 11.5px; }
 .spcard.sp-name, .stage.sp-compact .spcard.sp-name { width: max-content; min-width: 128px; }       /* 彩蛋裡三隻貓的小名牌（2026-11-30）：只有名字、置中、字大一點 */
-.spcard.sp-name .sp-sc { display: flex; align-items: center; justify-content: center; padding: 16px 24px; }
+.spcard.sp-name .sp-sc { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px 38px 14px; }       /* 左右各留 38：右上角的喇叭不壓到置中的名字 */
+.spcard.sp-name .sp-sub { margin: 3px 0 0; text-align: center; white-space: nowrap; font-size: 12.5px; letter-spacing: .14em; color: #cfe0f2; }
+html.lang-en .spcard.sp-name .sp-sub { letter-spacing: .04em; }
 .spcard.sp-name h3 { margin: 0; justify-content: center; text-align: center; white-space: nowrap; font-size: 21px; line-height: 1.3; }
 .grid.m-phone .stage.space-on.sp-gone #btn-sp { left: 12px; }       /* 手機：進太空後其他按鈕收掉，「太陽系」列表按鈕滑到最左下角，旁邊接「i」小方塊 */
 .grid.m-phone #btn-sp { transition: left .25s ease; }
@@ -2455,7 +2467,7 @@ html.lang-en .stage.sp-compact.sp-cardover .spnote { transform: translateY(9px) 
   </section>
 </div>
 
-<script>window.WP_BOOT={"relay": "https://script.google.com/macros/s/AKfycbzLugRpEa9xaAhAai0sY0j411v24-2Lo_toQYWmwdejUd1V7RCBCQRhfgqPhs8PqtKf/exec", "site": true, "build": "ab6e625d82", "news": {"id": "2026-12-01b", "title": "", "items": ["\u5b87\u5b99\u4e4b\u5916\u662f\uff1f"], "style": "center"}, "models": true};</script>
+<script>window.WP_BOOT={"relay": "https://script.google.com/macros/s/AKfycbzLugRpEa9xaAhAai0sY0j411v24-2Lo_toQYWmwdejUd1V7RCBCQRhfgqPhs8PqtKf/exec", "site": true, "build": "a7e6d451f6", "news": {"id": "2026-12-01b", "title": "", "items": ["\u5b87\u5b99\u4e4b\u5916\u662f\uff1f"], "style": "center"}, "models": true};</script>
 <script>
 // 全球面板・手機獨立版：把面板原本向「你的 Mac」要資料的地方，改成在這支手機上完成。
 //   個人資料（持股、均價、買賣紀錄、設定）只存在這支手機的瀏覽器裡（localStorage），不會送出去。
@@ -5015,7 +5027,7 @@ const EGG_AXES = {
 };
 
 // 三隻貓的介紹卡：只放名字（使用者 2026-11-30）。中文改這裡，英文改 en-data.js 的 EGG_EN
-const EGG_CATS = { orange: { name: '大懶泡' }, mid: { name: '精神小波' }, right: { name: 'S.nono' } };
+const EGG_CATS = { orange: { name: '大懶泡', sub: '吞噬型重力黑洞' }, mid: { name: '精神小波', sub: '曲速流星暴' }, right: { name: 'S.nono', sub: '幽洞．奇異點' } };       // sub：名字下面那行註解（使用者 2026-12-01）
 
 return { EGG_VER, EGG_FILES, EGG_POSE, EGG_AXES, EGG_CATS };
 })();
@@ -5302,7 +5314,7 @@ const WORD_EN = {
 };
 
 // 彩蛋「三體」三隻貓的名字（中文在 egg3d-data.js 的 EGG_CATS）
-const EGG_EN = { orange: { name: 'Dalanpao' }, mid: { name: 'Jingshen Xiaobo' }, right: { name: 'S.nono' } };
+const EGG_EN = { orange: { name: 'Dalanpao', sub: 'Devouring Gravitational Black Hole' }, mid: { name: 'Jingshen Xiaobo', sub: 'Warp-Speed Meteor Storm' }, right: { name: 'S.nono', sub: 'Phantom Hollow · Singularity' } };
 
 return { COUNTRY_EN, BODY_EN, MODEL_EN, STAR_EN, FARSTAR_EN, COS_EN, CAV_EN, CAVX_EN, HI_EN, WORD_EN, EGG_EN };
 })();
@@ -5342,7 +5354,7 @@ function build() {
   for (const t in FAR_COS_CAV) put(FAR_COS_CAV[t], CAV_EN[t]);
   for (const k in FAR_COS) if (FAR_COS[k].cav) put(FAR_COS[k].cav, CAVX_EN[k]);
   for (const k in HI) (HI[k] || []).forEach((p, i) => put(p, HI_EN[k] && HI_EN[k][i]));
-  for (const k in EGG_CATS) put(EGG_CATS[k].name, EGG_EN[k] && EGG_EN[k].name);
+  for (const k in EGG_CATS) { put(EGG_CATS[k].name, EGG_EN[k] && EGG_EN[k].name); if (EGG_CATS[k].sub) put(EGG_CATS[k].sub, EGG_EN[k] && EGG_EN[k].sub); }
   return M;
 }
 // 查表：找不到就原樣回傳（畫面上會是中文，tests/lang_test.js 會列出來）
@@ -5383,7 +5395,7 @@ function missing() {
   for (const t in FAR_COS_CAV) if (!CAV_EN[t]) out.push('示意說明 ' + t);
   for (const k in FAR_COS) if (FAR_COS[k].cav && !CAVX_EN[k]) out.push('示意補充 ' + k);
   for (const k in HI) if (!HI_EN[k] || HI_EN[k].length !== HI[k].length) out.push('亮點 ' + k);
-  for (const k in EGG_CATS) if (!EGG_EN[k] || !EGG_EN[k].name) out.push('彩蛋的貓 ' + k);
+  for (const k in EGG_CATS) if (!EGG_EN[k] || !EGG_EN[k].name || (EGG_CATS[k].sub && !EGG_EN[k].sub)) out.push('彩蛋的貓 ' + k);
   return out;
 }
 // 說明卡的標題：中文版「木星 Jupiter」、英文版「Jupiter 木星」（另一種語言放後面的小字，方便對照）。en 沒給就查表；both=false 時中文版不放英文小字（本來就沒有的那幾張）
@@ -7653,6 +7665,102 @@ class FarClose {
 
 return { RS, VSZ, buildVoyager, FarClose };
 })();
+// ── say.js ──
+const __m_say_js = (() => {
+// 說明卡朗讀（使用者 2026-12-01）。跟著「中｜EN」走：中文用台灣口音，英文用英文的聲音。同一時間只念一張；
+// 換卡片、換語言、收起卡片、離開太空、切到背景就停（停的時機在 space.js）。文字不送到任何外部服務。
+// 兩種念法：
+//  1. Mac 的好聽聲音（①電腦版、②手機連 Mac）：Mac 上有「高音質／增強」的美佳、Ava 時，由 Mac 念成音檔給面板播（`/api/say`）。
+//     網頁本身拿不到這些聲音（Safari 與面板的網頁元件只給精簡版），所以要繞 Mac 一手。
+//  2. 裝置內建的聲音（朋友版③，或 Mac 沒有好聲音、音檔出錯時）：瀏覽器的 speechSynthesis。
+const S = typeof window !== 'undefined' && window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null;
+const HAS_AUDIO = typeof Audio !== 'undefined';
+const canSay = !!S || HAS_AUDIO;
+let cur = null; const subs = [];
+const tell = () => { for (const f of subs) { try { f(); } catch (_) {} } };
+function onSay(fn) { subs.push(fn); }
+function sayingId() { return cur ? cur.id : ''; }
+
+// ── Mac 的好聽聲音：開面板時問一次有沒有（朋友版這個請求由手機端回「沒有這個功能」） ──
+let srv = null;       // { zh: 聲音名稱或 null, en: ... }；null＝還不知道或沒有
+let srvAsk = null;
+function askSrv() {
+  if (srvAsk || typeof fetch === 'undefined' || (typeof window !== 'undefined' && window.__sayNoSrv)) return srvAsk;
+  srvAsk = fetch('/api/say', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).then((j) => { srv = j && j.ok ? { zh: j.zh || null, en: j.en || null } : null; }).catch(() => { srv = null; });
+  return srvAsk;
+}
+function sayMode(lang) { return srv && srv[lang] ? 'mac:' + srv[lang] : S ? 'device' : ''; }
+const _ready = () => askSrv() || Promise.resolve();
+const _test = { get: () => srv, set: (v) => { srv = v; } };       // 只給自動測試用：切換兩種念法
+
+// ── 裝置內建的聲音：挑最好聽的那個（高級＞增強＞一般＞精簡），不用 Mac 那些搞笑聲音、不用要連網的聲音 ──
+const FUNNY = /speech\.synthesis\.voice\.|^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Deranged|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Zarvox|Fred|Junior|Ralph|Kathy|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/i;
+const grade = (v) => { const s = (v.voiceURI || '') + ' ' + v.name; return /premium|高級|高品質|高音質/i.test(s) ? 3 : /enhanced|增強|優化/i.test(s) ? 2 : /super-compact/i.test(s) ? 0 : /compact|精簡/i.test(s) ? 0.5 : 1; };
+function voiceFor(lang) {
+  const vs = (S.getVoices() || []).filter((x) => x.localService !== false), pref = lang === 'en' ? [/^en[-_]US/i, /^en[-_]GB/i, /^en/i] : [/^zh[-_]TW/i, /^zh[-_](HK|Hant)/i, /^zh/i];
+  for (const re of pref) {
+    const c = vs.filter((x) => re.test(x.lang)); if (!c.length) continue;
+    const ok = c.filter((x) => !FUNNY.test(x.name) && !FUNNY.test(x.voiceURI || '')), pool = ok.length ? ok : c;
+    return pool.slice().sort((a, b) => grade(b) - grade(a) || (b.default ? 1 : 0) - (a.default ? 1 : 0) || (/Meijia|美佳|Samantha|Ava/i.test(b.name) ? 1 : 0) - (/Meijia|美佳|Samantha|Ava/i.test(a.name) ? 1 : 0))[0];
+  }
+  return null;
+}
+function voiceInfo(lang) { if (!S) return null; const v = voiceFor(lang); return v ? { name: v.name, grade: grade(v) } : null; }
+
+// 切成一段一段：第一段短一點（標題＋第一句），按下去很快就有聲音；之後每段不超過約 140 字
+function pieces(text, firstShort) {
+  const raw = String(text).replace(/\s+/g, ' ').split(/(?<=[。！？；!?;])\s*|(?<=\.)\s+(?=[A-Z0-9“"(])/), out = [];
+  for (const p of raw) {
+    const t = p.trim(); if (!t) continue; const last = out[out.length - 1], cap = firstShort && out.length === 1 ? 40 : 140;
+    if (last != null && last.length + t.length < cap) out[out.length - 1] += (/[　-鿿＀-￯]$/.test(last) ? '' : ' ') + t; else out.push(t);
+  }
+  return out;
+}
+const srvUrl = (lang, t) => '/api/say?l=' + lang + '&t=' + encodeURIComponent(t);
+
+let audio = null;
+function playSrv(me, parts, lang) {
+  // 同一個播放器一段接一段：第一段在按下去的那一刻就開始播（手機要「使用者按了才能出聲」），後面的段落趁播放時先請 Mac 念好
+  const a = audio || (audio = new Audio()); a.preload = 'auto';
+  let i = 0;
+  const warm = (k) => { if (parts[k]) fetch(srvUrl(lang, parts[k]), { credentials: 'same-origin' }).catch(() => {}); };
+  const next = () => {
+    if (cur !== me) return;
+    if (i >= parts.length) { cur = null; tell(); return; }
+    a.src = srvUrl(lang, parts[i]); i++; warm(i);
+    const p = a.play(); if (p && p.catch) p.catch(() => fallback());
+  };
+  const fallback = () => { if (cur !== me) return; a.onended = a.onerror = null; try { a.pause(); } catch (_) {} playDevice(me, parts.slice(Math.max(0, i - 1)), lang); };
+  a.onended = next; a.onerror = fallback;
+  next();
+}
+function playDevice(me, parts, lang) {
+  if (!S) { if (cur === me) { cur = null; tell(); } return; }
+  const v = voiceFor(lang), done = () => { if (cur === me) { cur = null; tell(); } };
+  parts.forEach((p, i) => {
+    const u = new SpeechSynthesisUtterance(p); u.lang = lang === 'en' ? 'en-US' : 'zh-TW'; if (v) u.voice = v; u.rate = lang === 'en' ? 0.98 : 1;
+    if (i === parts.length - 1) u.onend = done; u.onerror = done; S.speak(u);
+  });
+}
+function say(id, text, lang) {
+  stop(true);
+  const mac = !!(srv && srv[lang] && HAS_AUDIO), parts = pieces(text, mac); if (!parts.length) return;
+  const me = cur = { id };
+  if (mac) playSrv(me, parts, lang); else playDevice(me, parts, lang);
+  tell();
+}
+function stop(quiet) {
+  const was = !!cur; cur = null;
+  if (audio) { audio.onended = audio.onerror = null; try { audio.pause(); audio.removeAttribute('src'); audio.load(); } catch (_) {} }
+  if (S && (was || S.speaking || S.pending)) S.cancel();
+  if (was && !quiet) tell();
+}
+if (S) { try { S.getVoices(); if (S.addEventListener) S.addEventListener('voiceschanged', () => {}); } catch (_) {} }
+if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+if (typeof window !== 'undefined') setTimeout(askSrv, 1500);       // 面板打開後問一次（不搶開機那幾秒）
+
+return { canSay, onSay, sayingId, sayMode, _ready, _test, voiceInfo, say, stop };
+})();
 // ── space.js ──
 const __m_space_js = (() => {
 // 太空舞台（舞台 B）：太陽、8 大行星、冥王星、月亮，還有太空站等示意模型的觀賞。
@@ -7672,6 +7780,7 @@ const { FarClose } = __m_far_js;
 const { FAR_STARS, VOYAGER, voyagerAU, sizeText, FAR_COS, FAR_COS_CAV, farCosInfo } = __m_far_data_js;
 const { LOCAL_GROUP, NEARBY, WEB_MARKS } = __m_cosmos_data_js;
 const { L: LL, tr, isEn, onLang, H3, bodyTag } = __m_i18n_js;
+const { canSay, say, stop: sayStop, onSay, sayingId } = __m_say_js;
 const D2R = Math.PI / 180, TAU = Math.PI * 2;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const ll2v = (lat, lon, r = 1) => { const la = lat * D2R, lo = lon * D2R; return new THREE.Vector3(r * Math.cos(la) * Math.cos(lo), r * Math.sin(la), -r * Math.cos(la) * Math.sin(lo)); };
@@ -7834,7 +7943,8 @@ class Space {
     const ib = this.infoBtn = document.createElement('button'); ib.className = 'sp-info'; ib.type = 'button'; ib.title = LL('看說明', 'Show info'); ib.setAttribute('aria-label', LL('看說明', 'Show info')); ib.textContent = 'i'; ib.hidden = true; st.appendChild(ib);
     const hd = this.gripEl = document.createElement('div'); hd.className = 'sp-grip'; hd.title = '拖曳調整說明卡的大小（點一下收起／打開）'; hd.setAttribute('role', 'slider'); hd.setAttribute('aria-label', '說明卡大小'); hd.hidden = true; hd.innerHTML = '<i></i>'; st.appendChild(hd);
     ib.addEventListener('click', (e) => { e.stopPropagation(); this._cardOpenSet(true); });
-    this._cardSc.addEventListener('click', (e) => { const fa = e.target.closest && e.target.closest('[data-far]'); if (fa) { if (fa.dataset.far) this._farGo(fa.dataset.far); else this._fcOut(); return; }       // 「靠近看／回去」
+    this._cardSc.addEventListener('click', (e) => { const sb = e.target.closest && e.target.closest('.sp-say'); if (sb) { if (sayingId() && sayingId() === this._sayId) sayStop(); else say(this._sayId, this._cardSpeech(), isEn() ? 'en' : 'zh'); return; }       // 喇叭：念這張卡／再按一下停
+      const fa = e.target.closest && e.target.closest('[data-far]'); if (fa) { if (fa.dataset.far) this._farGo(fa.dataset.far); else this._fcOut(); return; }       // 「靠近看／回去」
       const t = e.target.closest && e.target.closest('[data-one]'); if (t && MODEL_INFO[this.focus]) this.goto(this.focus, t.dataset.one === '1'); });       // 星鏈、GPS 的卡片：切換「看一整群／看單顆」
     // 說明卡裡的手勢歸卡片自己：滑動、滾輪、雙指都只捲卡片裡的文字，不傳給後面的太空舞台
     for (const el of [c, ib, hd]) for (const t of ['pointerdown', 'pointermove', 'pointerup', 'wheel', 'touchstart', 'touchmove', 'click']) el.addEventListener(t, (e) => { e.stopPropagation(); }, { passive: true });
@@ -7861,6 +7971,7 @@ class Space {
     const tn = this.tripEl = document.createElement('div'); tn.className = 'sp-trip-name'; st.appendChild(tn);       // 自動飛行經過每一站時，在上方輕輕顯示那一站的名字
     const n = this.noteEl = document.createElement('div'); n.className = 'spnote'; n.textContent = tr('距離與大小經過調整，方便觀看'); st.appendChild(n);
     onLang(() => this._langSync());
+    onSay(() => { const b = this.cardEl.querySelector('.sp-say'); if (b) this._sayLook(b); });
     window.addEventListener('scroll', () => { if (this.active && this._cardForce != null) this._cardSync(true); }, { passive: true });       // 拉近看貓時捲動頁面：名牌跟著留在看得到的地方
   }
   // 中英切換：太空舞台上所有的字原地換一種語言（名字、回地球、比例尺、途經站名、說明卡）；鏡頭與縮放都不動
@@ -7882,7 +7993,7 @@ class Space {
     else if (f === 'local') h = H3('仙女座與本星系群', 'Andromeda and the Local Group', '', false) + '<p class="sp-b">' + LL('銀河系、仙女座星系、三角座星系，加上幾十個小星系，用重力綁成「本星系群」，直徑約 1,000 萬光年。仙女座正朝我們靠近，大約 40 億年後會跟銀河系合在一起。', 'The Milky Way, the Andromeda Galaxy, the Triangulum Galaxy and dozens of small galaxies are bound by gravity into the Local Group, about 10 million light-years across. Andromeda is heading our way and will merge with the Milky Way in about 4 billion years.') + '</p><p class="sp-f">' + LL('畫面寬度大約 1,200 萬光年。位置大概對，星系的樣子是示意。', 'The view is about 12 million light-years wide. Positions are roughly right; the look of each galaxy is illustrative.') + '</p>';
     else if (f === 'nearby') h = H3('鄰近的星系', 'Nearby Galaxies', '', false) + '<p class="sp-b">' + LL('再拉遠，每一個光點都是一個星系。它們聚成一團一團的星系團，中間隔著空洞。左右那條空空的帶子，是被我們自己銀河的盤面擋住、看不到的方向。', 'Pull back farther and every dot of light is a galaxy. They gather into clusters, with empty voids in between. The empty band running left to right is the direction hidden from us by the disk of our own Milky Way.') + '</p><p class="sp-f">' + LL('畫面寬度大約 3 億光年。依觀測資料畫的示意圖。', 'The view is about 300 million light-years wide. An illustration based on observations.') + '</p>';
     else if (f === 'web') h = H3('宇宙網', 'Cosmic Web', '', false) + '<p class="sp-b">' + LL('在這個尺度，星系排成長長的絲和牆，交會的地方是巨大的星系團，絲與絲之間是幾乎什麼都沒有的空洞，整體像一張立體的網。', 'At this scale, galaxies line up in long threads and walls. Giant galaxy clusters sit where they cross, and between the threads are voids with almost nothing in them. Together they look like a three-dimensional web.') + '</p><p class="sp-f">' + LL('畫面寬度大約 40 億光年。依大尺度結構的樣子畫的示意圖，不是真實的每一個星系。', 'The view is about 4 billion light-years wide. An illustration of what large-scale structure looks like, not every real galaxy.') + '</p>';
-    else if (f === 'threebody' && this.egg && this.egg.fk) h = '<h3>' + tr(EGG_CATS[this.egg.fk].name) + '</h3>';       // 彩蛋裡拉近看某隻貓：只放名字（使用者 2026-11-30；文字在 egg3d-data.js／en-data.js）
+    else if (f === 'threebody' && this.egg && this.egg.fk) { const C = EGG_CATS[this.egg.fk]; h = '<h3>' + tr(C.name) + '</h3>' + (C.sub ? '<p class="sp-sub">' + tr(C.sub) + '</p>' : ''); }       // 彩蛋裡拉近看某隻貓：名字＋一行註解（使用者 2026-11-30 只放名字；2026-12-01 加註解、中英、朗讀；文字在 egg3d-data.js／en-data.js）
     else if (f === 'threebody') h = H3('三體', 'Three-Body', '', false) + '<p class="sp-b">' + LL('宇宙的外面，是三隻貓在玩一顆毛線球。三個天體用重力互相拉扯時，運動沒有通用的公式可以解，起點差一點點，後來就完全不同——這就是物理學有名的難題「三體問題」。', 'Outside the universe, three cats are playing with a ball of yarn. When three bodies pull on one another with gravity, no general formula can solve their motion, and the tiniest difference at the start leads somewhere completely different. That is the famous three-body problem of physics.') + '</p>';
     else if (f === 'universe') h = H3('可觀測宇宙', 'Observable Universe', '', false) + '<p class="sp-b">' + LL('我們在正中間，最外面那一層是宇宙微波背景——宇宙大約 38 萬歲時發出的光，現在才到我們這裡。可觀測的範圍半徑約 465 億光年，裡面大約有 2 兆個星系。', 'We are at the very center. The outermost layer is the cosmic microwave background: light released when the universe was about 380,000 years old, only now reaching us. The observable universe reaches about 46.5 billion light-years in every direction and holds roughly 2 trillion galaxies.') + '</p><p class="sp-f">' + LL('宇宙年齡 138 億年，但空間一直在膨脹，所以範圍比 138 億光年大得多。我們在正中間，只是因為「看得到的範圍」本來就以觀察者為中心。示意圖。', 'The universe is 13.8 billion years old, but space keeps expanding, so the range is far larger than 13.8 billion light-years. We are at the center only because “what can be seen” is always centered on the observer. An illustration.') + '</p>';
     else if (f === 'stars' && this.starPick && this.gx && this.gx.built) h = this._starCard(this.starPick, false);
@@ -7904,6 +8015,7 @@ class Space {
   _cardIsOpen() { return this._cardForce != null ? this._cardForce : this._cardOpen == null ? !this.compact() && !(this.egg && this.egg.cardShut) : this._cardOpen; }
   // _cardForce：彩蛋裡拉近看某隻貓時名牌一定自己展開（使用者 2026-11-30：手機預設收成 i，被當成「名牌跳不出來」）。這段期間收起／打開只算這一次，不改使用者對一般說明卡的偏好
   _cardOpenSet(on) {
+    if (!on) sayStop();       // 收成 i 小方塊：不要在看不到卡片時還在念
     if (this._cardForce != null) this._cardForce = !!on; else { this._cardOpen = !!on; try { localStorage.setItem('wp.spcard', on ? '1' : '0'); } catch (_) {} }
     this._cs = null; this._cardSync(true);
   }
@@ -7944,6 +8056,20 @@ class Space {
     return { k, kc, is, tx, ty, gx: m.cl + tx + Math.max(m.B, m.w0 * s) + 7, gy: m.cb + ty - (m.B * (1 - k) + m.h0 * s * k) - 7 };
   }
   _cardOp() { const u = parseFloat(this._ui == null ? 1 : this._ui), k = this._ck == null ? 1 : this._ck; if (this.cardEl) this.cardEl.style.opacity = String(Math.round(u * k * 100) / 100); if (this._cardSc) this._cardSc.style.opacity = String(Math.round((this._ckc == null ? 1 : this._ckc) * 100) / 100); if (this.infoBtn) { this.infoBtn.style.opacity = String(Math.round(u * (1 - k) * 100) / 100); this.infoBtn.style.transform = 'scale(' + (this._cis || 1).toFixed(3) + ')'; } if (this.gripEl) this.gripEl.style.opacity = String(u); }
+  _sayLook(b) { const on = !!sayingId() && sayingId() === this._sayId; b.classList.toggle('on', on); const t = on ? LL('停止朗讀', 'Stop reading') : LL('朗讀這張說明', 'Read this aloud'); b.title = t; b.setAttribute('aria-label', t); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  // 要念的稿子：標題（不念對照用的另一種語言小字與標籤）、短說明、數字、亮點、★ 小知識；不念按鈕、連結、出處與授權那類小字
+  _cardSpeech() {
+    const sc = this._cardSc; if (!sc) return ''; const en = isEn(), out = [], end = (t) => { t = t.replace(/^[★✦\s]+/, '').replace(/([A-Za-z])\.([A-Za-z])/g, '$1 $2').replace(/\s*[．·・]\s*/g, en ? ', ' : '，').replace(/\s+/g, ' ').trim();       // 「S.nono」念成 S nono、「幽洞．奇異點」中間的點念成停頓
+      return !t ? '' : /[。！？.!?…」』）)]$/.test(t) ? t : t + (en ? '.' : '。'); };
+    const c = sc.cloneNode(true); c.querySelectorAll('.sp-say, h3 i, .sp-tag, a, button, [data-far], [data-one]').forEach((x) => x.remove());
+    for (const el of c.children) {
+      if (el.matches('.sp-f') && !/^\s*★/.test(el.textContent)) continue;
+      if (el.matches('ul, ol')) { for (const li of el.children) { const b = li.querySelector('b'), k = b ? b.textContent.trim() : ''; if (b) b.remove(); const v = li.textContent.trim(); const t = end(k && v ? k + (en ? ': ' : '，') + v : k || v); if (t) out.push(t); } continue; }
+      if (el.matches('.sp-hi')) { for (const p of el.children) { const t = end(p.textContent); if (t) out.push(t); } continue; }
+      const t = end(el.textContent); if (t) out.push(t);
+    }
+    return out.join(en ? ' ' : '');
+  }
   // 卡片內容：原本的名稱、短說明、數字，接著是 space-notes.js 的幾段介紹，最後是來源／小知識
   _cardRender(h, key) {
     // 剛進太空舞台的那幾張畫面很擠（交棒、第一次畫整個場景）：上字與排版晚約 0.15 秒再做，卡片本來就是淡入的，看不出差別
@@ -7956,6 +8082,9 @@ class Space {
     // 貓的小名牌：只有名字、置中。大卡 ↔ 小名牌換大小時，框的寬高用一小段動畫過去（不可以啪一下）
     const card = this.cardEl, named = String(key).startsWith('egg-'), morph = (named || card.classList.contains('sp-name')) && this.active && (this._ck || 0) > 0.5 && card.animate, w0 = morph ? card.offsetWidth : 0, h0 = morph ? card.offsetHeight : 0;
     card.classList.toggle('sp-name', named);
+    const sid = key + '|' + (isEn() ? 'en' : 'zh'); if (sayingId() && sayingId() !== sid) sayStop(); this._sayId = sid;       // 換了卡片或換了語言：正在念的就停（同一張卡只是重畫——例如模型載好了——就繼續念）
+    const canS = canSay && !!R.querySelector('h3'); card.classList.toggle('can-say', canS);       // 貓的名牌也可以念（2026-12-01）
+    if (canS) { const b = document.createElement('button'); b.type = 'button'; b.className = 'sp-say'; b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6h2.2L8 3.3v9.4L4.7 10H2.5z"/><path class="w1" d="M10.4 6.1a2.6 2.6 0 0 1 0 3.8"/><path class="w2" d="M12.2 4.3a5.1 5.1 0 0 1 0 7.4"/></svg>'; this._sayLook(b); R.insertBefore(b, R.firstChild); }
     sc.replaceChildren(R); sc.scrollTop = 0; if (this.infoBtn) this.infoBtn.title = name ? LL('看「' + name + '」的說明', 'About ' + name) : LL('看說明', 'Show info');
     if (sc.animate && this.active) { try { sc.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' }); } catch (_) {} }
     this._cardSync(true); sc.classList.toggle('more', sc.scrollHeight > sc.clientHeight + 4);       // 內容比卡片高：底部淡出，提示可以往下滑
@@ -8052,7 +8181,7 @@ class Space {
   // 交還給地球畫面：這時鏡頭已經擺成舞台 A 的樣子
   handOut(extra = 1) {
     if (!this.active) return; const g = this.globe, st = g.stage; this.spin = null; if (this.fc) this._fcEnd();
-    this.active = false; this.leaving = false; this.fl = this.zl = null; this.stage_trip(false); st.classList.remove('space-on'); this._uiFade(false); this._giveStars(); if (g.stars) { g.stars.material.opacity = 0.5; g.stars2.material.opacity = 0.8; }
+    sayStop(); this.active = false; this.leaving = false; this.fl = this.zl = null; this.stage_trip(false); st.classList.remove('space-on'); this._uiFade(false); this._giveStars(); if (g.stars) { g.stars.material.opacity = 0.5; g.stars2.material.opacity = 0.8; }
     this.lbBox.style.display = 'none'; this.cardEl.hidden = true; if (this.infoBtn) this.infoBtn.hidden = this.gripEl.hidden = true; this.noteEl.style.display = 'none'; if (this.gx && this.gx.built) this.gx.show(false); this.leftAt = performance.now(); clearTimeout(this.relTimer); this.relTimer = setTimeout(() => this.releaseTex(), 5 * 60 * 1000);
     g.fly = null; g.zoom = clamp(ZMIN * Math.max(1, extra), ZMIN, 9); g.resize(); g.holdUntil = performance.now() + 4000; g._kick && g._kick();
     this.focus = 'earth'; this.viaNear = 0; this.mix = null; this.mixA = 1; this._mixApply(1); if (this.onChange) this.onChange('earth', false);
@@ -8179,7 +8308,7 @@ class Space {
     this.zl = { trip: true, t0: this._t0(), tb, l1, o, done: o.done, dur: tb.T * 1000, fast: false }; this.stage_trip(true); this.holdUntil = performance.now() + 6000; this.globe._kick && this.globe._kick();
   }
   _tripFast() { const z = this.zl; if (!z || !z.trip || z.fast) return; this.hurry = true; const l = Math.log(this.dist), tb = this._tripTable(l, z.l1, Object.assign({}, z.o, { noIn: true, tmin: 0.3, tmax: 1.5 })), T = Math.min(tb.T, 1.5); this.zl = Object.assign(z, { t0: performance.now(), tb, dur: T * 1000, fast: true }); }
-  stage_trip(on) { this.globe.stage.classList.toggle('sp-trip', on); if (!on && this.tripEl) { this.tripEl.classList.remove('on'); this._tripName = ''; } }
+  stage_trip(on) { if (on) sayStop(); this.globe.stage.classList.toggle('sp-trip', on); if (!on && this.tripEl) { this.tripEl.classList.remove('on'); this._tripName = ''; } }
   _tripEnd() { this.stage_trip(false); if (this.active) this._cardFill(); }
   _tripCaption(u, on) {          // 經過哪一站：上方一行小字，用文字自己的淡入淡出
     let name = ''; if (on) { let best = 0.5; for (const [k, ui] of TRIP_NAMES) if (Math.abs(u - ui) < best) { best = Math.abs(u - ui); name = k; } }
