@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-p8pAvU/ypIeCtaAjXRHgU2Y/EI1It8JPwp9g6fs9dlM=' 'sha256-P3llWxfHiNtvrpRme4yaUm3Jp2v/pNk5QwyAQNMvGqY=' 'sha256-HqoRdoVEAjV1thQK35Dd9eAVQgH/BmyMYcwOMY3/HZc='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; font-src 'self' data:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com https://api.wheretheiss.at https://api.adsbdb.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://maps.google.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-TMtDYCOXDavmQVXhWQ5QxaaD6dzbJfiKowZJktnadB4=' 'sha256-P3llWxfHiNtvrpRme4yaUm3Jp2v/pNk5QwyAQNMvGqY=' 'sha256-HqoRdoVEAjV1thQK35Dd9eAVQgH/BmyMYcwOMY3/HZc='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; font-src 'self' data:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com https://api.wheretheiss.at https://api.adsbdb.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://maps.google.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06090d">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1973,7 +1973,7 @@ html.standalone .wp-news button { display: block; width: 100%; padding: 9px 0; b
 .lang-btn:hover { border-color: rgba(255,255,255,.34); }
 .stage.tiny .lang-btn, .grid.m-phone .lang-btn, .stage.sp-compact .lang-btn { top: 10px; right: 12px; }
 .stage:not(.tiny) .search { right: 100px; }       /* 搜尋框往左讓一格給中英切換（窄的舞台搜尋框本來就在下一行，不用讓） */
-.stage.insp-on .lang-btn, body.flag-standby .lang-btn { display: none; }
+/* 中英切換在每個情境都要看得到（使用者 2026-12-01：待機、創作／靈感圖也要有）；原本這兩種藏起來 */
 html.lang-en .lb-country { letter-spacing: .1em; }
 html.lang-en .lb-sp { letter-spacing: .03em; }
 html.lang-en .spp button { grid-template-columns: 18px auto minmax(0, 1fr) auto; }
@@ -2455,7 +2455,7 @@ html.lang-en .stage.sp-compact.sp-cardover .spnote { transform: translateY(9px) 
   </section>
 </div>
 
-<script>window.WP_BOOT={"relay": "https://script.google.com/macros/s/AKfycbzLugRpEa9xaAhAai0sY0j411v24-2Lo_toQYWmwdejUd1V7RCBCQRhfgqPhs8PqtKf/exec", "site": true, "build": "bd7907d75e", "news": {"id": "2026-12-01b", "title": "", "items": ["\u5b87\u5b99\u4e4b\u5916\u662f\uff1f"], "style": "center"}, "models": true};</script>
+<script>window.WP_BOOT={"relay": "https://script.google.com/macros/s/AKfycbzLugRpEa9xaAhAai0sY0j411v24-2Lo_toQYWmwdejUd1V7RCBCQRhfgqPhs8PqtKf/exec", "site": true, "build": "ab6e625d82", "news": {"id": "2026-12-01b", "title": "", "items": ["\u5b87\u5b99\u4e4b\u5916\u662f\uff1f"], "style": "center"}, "models": true};</script>
 <script>
 // 全球面板・手機獨立版：把面板原本向「你的 Mac」要資料的地方，改成在這支手機上完成。
 //   個人資料（持股、均價、買賣紀錄、設定）只存在這支手機的瀏覽器裡（localStorage），不會送出去。
